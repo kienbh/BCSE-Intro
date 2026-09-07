@@ -3,6 +3,14 @@
 > Lập 25/8/2026 theo chỉ đạo thầy: **khung cũ 152 TC** (K2025 trở về trước) · **khung mới 135 TC**
 > (BCSE2026 vận hành). Chi tiết khung 135 đã duyệt **thầy sẽ cung cấp sau** — file này là bản đồ
 > mọi chỗ phải thay để khi có tài liệu là đổ vào được ngay, không sót.
+>
+> ✅ **CẬP NHẬT 07/9/2026 — ĐỒNG BỘ BẢN CHỐT CUỐI** (`CTDT_BCSE_2026-final_BCSE_bancuoi.docx`,
+> QA trình BGH): `curriculum-135.ts` + `curriculum-flow.ts` đã đổi **toàn bộ mã cũ 22/8 → mã bản cuối**
+> (3034→3081 · 3015→3080 · 3012→3079 · 3033→3082 · 3010→3083 · 3041→3084 · 3050→3085 · 3065→3086;
+> Dự án 3079/3080/3081→4003/4004/4005; thực tập 4001→4006; mô đun 3051→3087, 3082→3088, 3083→3089,
+> 3084→3090, 3085→3091, 3086→3092, 3073→3093, 3075→3094, 3076→3095, 3087→3096; TN I/II→4007/4008),
+> cấu trúc creditBlocks về đúng I=41/II=73/III=21 (II.2 35, III 11), **BỎ ràng buộc Nhóm A**, tên văn bằng mới.
+> `next build` PASS. Nguồn sự thật: skill `bcse-khung-135tc` + memory `bcse-khung-135tc-ban-cuoi`.
 
 ## Nguyên tắc hiển thị — ✅ THẦY CHỐT 26/8: 2 khung SONG HÀNH
 - **Landing / tuyển sinh (sv08)** → hiển thị **CẢ HAI khung song hành**: 135 TC (K2026+) và

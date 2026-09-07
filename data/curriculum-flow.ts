@@ -130,8 +130,8 @@ export const terms: Term[] = [
     ],
     opt: [
       {
-        grp: 'Tự chọn I.2.2 — khuyến nghị Nhóm A',
-        items: [{ mark: '', name: '1 học phần (2 TC) · thỏa điều kiện ≥1 Nhóm A', tc: '' }],
+        grp: 'Tự chọn I.2.2 — Nhóm A–E (tự do)',
+        items: [{ mark: '', name: '1 học phần (2 TC) · tự do chọn nhóm A–E', tc: '' }],
       },
     ],
   },
@@ -151,7 +151,7 @@ export const terms: Term[] = [
     ],
     opt: [
       {
-        grp: 'Tự chọn I.2.2 — khuyến nghị Nhóm B–E',
+        grp: 'Tự chọn I.2.2 — Nhóm A–E (tự do)',
         items: [{ mark: '', name: '1 học phần (2 TC)', tc: '' }],
       },
     ],
@@ -166,13 +166,13 @@ export const terms: Term[] = [
       { code: 'VJU2001', name: 'Phương pháp luận nghiên cứu khoa học', tc: 2, k: 'dc' },
       { code: 'CSE3003', name: 'Toán rời rạc', tc: 3, k: 'toan' },
       { code: 'CSE3013', name: 'Xác suất – Thống kê', tc: 3, k: 'toan' },
-      { code: 'CSE3034', name: 'Cấu trúc dữ liệu và giải thuật', tc: 2, k: 'cs' },
+      { code: 'CSE3081', name: 'Cấu trúc dữ liệu và giải thuật', tc: 2, k: 'cs' },
       { code: 'CSE3014', name: 'Phương pháp số', tc: 2, k: 'cs' },
       { code: '—', name: 'Giáo dục thể chất', tc: 'ĐK', k: 'dc' },
     ],
     opt: [
       {
-        grp: 'Tự chọn I.2.2 — Nhóm B–E',
+        grp: 'Tự chọn I.2.2 — Nhóm A–E (tự do)',
         items: [{ mark: '', name: '1–2 học phần (2–4 TC)', tc: '' }],
       },
     ],
@@ -182,14 +182,14 @@ export const terms: Term[] = [
     hk: 'Học kỳ 4',
     req: [
       { code: 'HIS1001', name: 'Lịch sử Đảng Cộng sản Việt Nam', tc: 2, k: 'dc' },
-      { code: 'CSE3015', name: 'Lập trình hướng đối tượng', tc: 2, k: 'cs' },
+      { code: 'CSE3080', name: 'Lập trình hướng đối tượng', tc: 2, k: 'cs' },
       { code: 'CSE3032', name: 'Kiến trúc máy tính', tc: 3, k: 'cs' },
-      { code: 'CSE3012', name: 'Nhập môn cơ sở dữ liệu', tc: 2, k: 'cs' },
-      { code: 'CSE3041', name: 'Công nghệ phần mềm', tc: 2, k: 'nen' },
+      { code: 'CSE3079', name: 'Nhập môn cơ sở dữ liệu', tc: 2, k: 'cs' },
+      { code: 'CSE3084', name: 'Công nghệ phần mềm', tc: 2, k: 'nen' },
     ],
     opt: [
       {
-        grp: 'Tự chọn I.2.2 — Nhóm B–E',
+        grp: 'Tự chọn I.2.2 — Nhóm A–E (tự do)',
         items: [{ mark: '', name: '1–2 học phần (2–4 TC)', tc: '' }],
       },
       {
@@ -215,10 +215,10 @@ export const terms: Term[] = [
     req: [
       { code: 'POL1001', name: 'Tư tưởng Hồ Chí Minh', tc: 2, k: 'dc' },
       { code: 'CSE3030', name: 'Mạng máy tính và truyền thông', tc: 3, k: 'cs' },
-      { code: 'CSE3033', name: 'Nguyên lý hệ điều hành', tc: 2, k: 'cs' },
-      { code: 'CSE3010', name: 'Lập trình nâng cao', tc: 2, k: 'nen' },
-      { code: 'CSE3050', name: 'Trí tuệ nhân tạo', tc: 2, k: 'nen' },
-      { code: 'CSE3079', name: 'Dự án I — củng cố nền tảng chung', tc: 2, k: 'nen' },
+      { code: 'CSE3082', name: 'Nguyên lý hệ điều hành', tc: 2, k: 'cs' },
+      { code: 'CSE3083', name: 'Lập trình nâng cao', tc: 2, k: 'nen' },
+      { code: 'CSE3085', name: 'Trí tuệ nhân tạo', tc: 2, k: 'nen' },
+      { code: 'CSE4003', name: 'Dự án I — củng cố nền tảng chung', tc: 2, k: 'nen' },
     ],
     opt: [
       {
@@ -240,12 +240,12 @@ export const terms: Term[] = [
     hk: 'Học kỳ 6',
     req: [
       { code: 'CSE3040', name: 'Khoa học dữ liệu', tc: 3, k: 'nen' },
-      { code: 'CSE3057', name: 'Học máy', tc: 3, k: 'nen', pre: 'CSE3050' },
-      { code: 'CSE3065', name: 'Phân tích và thiết kế hệ thống', tc: 2, k: 'nen' },
-      { code: 'CSE3080', name: 'Dự án II — đào sâu định hướng (SE / DS·AI)', tc: 2, k: 'nen' },
+      { code: 'CSE3057', name: 'Học máy', tc: 3, k: 'nen', pre: 'CSE3085' },
+      { code: 'CSE3086', name: 'Phân tích và thiết kế hệ thống', tc: 2, k: 'nen' },
+      { code: 'CSE4004', name: 'Dự án II — đào sâu định hướng (SE / DS·AI)', tc: 2, k: 'nen' },
       { code: 'CSE3021', name: 'An ninh thông tin', tc: 3, k: 'nen' },
     ],
-    summer: [{ code: 'CSE4001', name: 'Thực tập nghề nghiệp', tc: 5 }],
+    summer: [{ code: 'CSE4006', name: 'Thực tập nghề nghiệp', tc: 5 }],
     opt: [
       {
         grp: 'Tự chọn cốt lõi — (3–6 TC)',
@@ -259,7 +259,7 @@ export const terms: Term[] = [
   {
     yr: 'Năm 4',
     hk: 'Học kỳ 7',
-    req: [{ code: 'CSE3081', name: 'Dự án III — bước đệm tốt nghiệp', tc: 2, k: 'nen' }],
+    req: [{ code: 'CSE4005', name: 'Dự án III — bước đệm tốt nghiệp', tc: 2, k: 'nen' }],
     opt: [
       {
         grp: 'Tự chọn cốt lõi — 12 TC (4 học phần)',
@@ -281,9 +281,10 @@ export const terms: Term[] = [
       pa2: {
         items: [
           { code: 'CSE4051', name: 'Dự án tốt nghiệp', tc: '4 TC' },
-          { code: '', name: '2 học phần tự chọn tốt nghiệp', tc: '6 TC' },
+          { code: 'CSE4007', name: 'Chuyên đề TN: Phát triển phần mềm', tc: '3 TC' },
+          { code: 'CSE4008', name: 'Chuyên đề TN: Dữ liệu và trí tuệ nhân tạo', tc: '3 TC' },
         ],
-        note: 'Không trùng các học phần đã chọn trong Tự chọn cốt lõi',
+        note: 'Hai chuyên đề tốt nghiệp có tên cố định (QA chốt 07/9)',
       },
     },
   },
@@ -388,14 +389,14 @@ export const branches: Branch[] = [
     desc: 'Mở tiếp từ nền bắt buộc — không cần cửa ngõ.',
     gate: null,
     courses: [
-      ['CSE3051', 'Kỹ nghệ AI và MLOps', '3 TC'],
+      ['CSE3087', 'Kỹ nghệ AI và MLOps', '3 TC'],
       ['CSE3062', 'Thị giác máy tính', '3 TC'],
-      ['CSE3082', 'Xử lý ngôn ngữ tự nhiên', '3 TC'],
-      ['CSE3083', 'Học tăng cường', '3 TC'],
-      ['CSE3084', 'Học máy trên đồ thị', '3 TC'],
+      ['CSE3088', 'Xử lý ngôn ngữ tự nhiên', '3 TC'],
+      ['CSE3089', 'Học tăng cường', '3 TC'],
+      ['CSE3090', 'Học máy trên đồ thị', '3 TC'],
       ['CSE3060', 'Tính toán song song', '3 TC'],
       ['CSE3064', 'Vận trù học', '3 TC'],
-      ['CSE3085', 'Khoa học nhận thức', '3 TC'],
+      ['CSE3091', 'Khoa học nhận thức', '3 TC'],
     ],
   },
   {
@@ -411,7 +412,7 @@ export const branches: Branch[] = [
       ['CSE3061', 'Tương tác người – máy', '3 TC'],
       ['CSE3066', 'Đánh giá hiệu năng hệ thống', '3 TC'],
       ['CSE3077', 'Đảm bảo chất lượng phần mềm', '3 TC'],
-      ['CSE3086', 'Lập trình với trí tuệ nhân tạo', '3 TC'],
+      ['CSE3092', 'Lập trình với trí tuệ nhân tạo', '3 TC'],
     ],
   },
   {
@@ -422,9 +423,9 @@ export const branches: Branch[] = [
     courses: [
       ['CSE3069', 'Phát triển ứng dụng IoT', '3 TC'],
       ['CSE3070', 'Mạng cảm biến không dây', '3 TC'],
-      ['CSE3073', 'Lập trình nhúng nâng cao (RTOS/STM32)', '3 TC'],
-      ['CSE3075', 'Điện toán biên và AIoT (Edge AI)', '3 TC'],
-      ['CSE3076', 'An toàn hệ thống nhúng và IoT', '3 TC'],
+      ['CSE3093', 'Lập trình nhúng nâng cao (RTOS/STM32)', '3 TC'],
+      ['CSE3094', 'Điện toán biên và AIoT (Edge AI)', '3 TC'],
+      ['CSE3095', 'An toàn hệ thống nhúng và IoT', '3 TC'],
     ],
   },
   {
@@ -450,7 +451,7 @@ export const branches: Branch[] = [
       ['CSE3054', 'Quản lý và phân tích dữ liệu tài chính', '3 TC'],
       ['CSE3055', 'Công nghệ tài chính và ứng dụng', '3 TC'],
       ['CSE3067', 'Học máy trong kinh tế và tài chính', '3 TC'],
-      ['CSE3087', 'Mật mã ứng dụng và an toàn giao dịch', '3 TC'],
+      ['CSE3096', 'Mật mã ứng dụng và an toàn giao dịch', '3 TC'],
     ],
   },
 ];
@@ -479,26 +480,26 @@ export const BLK: Record<string, string> = {
   VJU2005: 'I.3',
   VJU2006: 'I.3',
   AET2014: 'I.3',
-  CSE3012: 'II.1',
-  CSE3015: 'II.1',
-  CSE3034: 'II.1',
+  CSE3079: 'II.1',
+  CSE3080: 'II.1',
+  CSE3081: 'II.1',
   CSE3030: 'II.1',
   CSE3032: 'II.1',
-  CSE3033: 'II.1',
+  CSE3082: 'II.1',
   CSE3014: 'II.1',
   CSE3016: 'II.1',
   CSE3017: 'II.1',
-  CSE3010: 'II.2',
+  CSE3083: 'II.2',
   CSE3040: 'II.2',
-  CSE3041: 'II.2',
-  CSE3050: 'II.2',
+  CSE3084: 'II.2',
+  CSE3085: 'II.2',
   CSE3057: 'II.2',
   CSE3021: 'II.2',
-  CSE3065: 'II.2',
-  CSE3079: 'II.2',
-  CSE3080: 'II.2',
-  CSE3081: 'II.2',
-  CSE4001: 'III',
+  CSE3086: 'II.2',
+  CSE4003: 'III',
+  CSE4004: 'III',
+  CSE4005: 'III',
+  CSE4006: 'III',
 };
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -582,7 +583,7 @@ export const stripHeading = {
   swatchColor: 'var(--c-daicuong)',
   main: 'Tự chọn I.2.2 — Đại cương VJU (Nhóm A–E)',
   note:
-    '· tích lũy 8 TC (4 học phần × 2 TC), rải Năm 1–2 · bắt buộc ≥1 học phần Nhóm A',
+    '· tích lũy 8 TC (4 học phần × 2 TC), rải Năm 1–2 · tự do chọn nhóm A–E',
 };
 
 export const branchesSection = {
@@ -604,7 +605,7 @@ export const noteCards: NoteCard[] = [
     dotColor: 'var(--c-nen)',
     title: 'Nền bắt buộc phủ 2 trụ (mọi sinh viên)',
     paragraphs: [
-      'Mọi cử nhân BCSE bắt buộc học <b>cả hai trụ</b>: <b>Công nghệ phần mềm (SE)</b> và <b>Khoa học dữ liệu / Trí tuệ nhân tạo (DS/AI)</b>. Cốt lõi bắt buộc phủ hai trụ: <code>CSE3040</code> Khoa học dữ liệu, <code>CSE3050</code> Trí tuệ nhân tạo, <code>CSE3057</code> Học máy, <code>CSE3041</code> Công nghệ phần mềm, cùng ba học phần Project. <b>Dự án II</b> sinh viên thực hiện theo hướng đã chọn — <b>SE hoặc DS/AI</b>. Học sâu tích hợp trong Học máy; Thị giác máy tính &amp; NLP ở tự chọn mô đun DS/AI.',
+      'Mọi cử nhân BCSE bắt buộc học <b>cả hai trụ</b>: <b>Công nghệ phần mềm (SE)</b> và <b>Khoa học dữ liệu / Trí tuệ nhân tạo (DS/AI)</b>. Cốt lõi bắt buộc phủ hai trụ: <code>CSE3040</code> Khoa học dữ liệu, <code>CSE3085</code> Trí tuệ nhân tạo, <code>CSE3057</code> Học máy, <code>CSE3084</code> Công nghệ phần mềm, cùng ba học phần Project. <b>Dự án II</b> sinh viên thực hiện theo hướng đã chọn — <b>SE hoặc DS/AI</b>. Học sâu tích hợp trong Học máy; Thị giác máy tính &amp; NLP ở tự chọn mô đun DS/AI.',
     ],
   },
   {
