@@ -357,7 +357,7 @@ export const daicuongGroups: DaicuongGroup[] = [
     n: 'Tư duy học thuật & nghiên cứu',
     c: [
       'VJU2034 Viết học thuật',
-      'VJU2045 Thí nghiệm trong KH&KT',
+      'VJU2045 Giới thiệu về thí nghiệm trong KH&KT',
       'VJU2046 AI, tri thức & đạo đức học thuật',
       'VJU2047 Phân tích dữ liệu liên ngành',
       'VJU2048 Tư duy tính toán & lập trình',
