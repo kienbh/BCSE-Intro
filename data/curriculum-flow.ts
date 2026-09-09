@@ -1,9 +1,9 @@
 /**
- * Sơ đồ tiến trình BCSE 135 — dữ liệu chuyển thể VERBATIM từ
- * "Ke_hoach_hoc_tap_BCSE_135TC.html" (bản Nộp QA 22 Aug).
+ * Sơ đồ tiến trình BCSE 135 — mã học phần theo BẢN BAN HÀNH:
+ * PL QĐ 1278/QĐ-ĐHVN ngày 03/9/2026 (mã đánh tuần tự CSE3079–CSE3122;
+ * CSE3078 & CSE3055 giữ mã cũ; cửa ngõ CSE3110/3115/3119).
  *
- * Toàn bộ mã học phần, tên, tín chỉ (TC), tiên quyết, nhãn nhóm và văn bản ghi
- * chú được giữ nguyên character-for-character (kể cả dấu tiếng Việt).
+ * Tên, tín chỉ (TC), tiên quyết, nhãn nhóm giữ theo văn bản ban hành.
  * Component CurriculumFlow.tsx render toàn bộ trang từ các export dưới đây.
  */
 
@@ -58,7 +58,7 @@ export interface ReqCourse {
 }
 
 export interface OptItem {
-  /** ký hiệu đầu dòng (vd '◇ CSE3069' hoặc '') */
+  /** ký hiệu đầu dòng (vd '◇ CSE3110' hoặc '') */
   mark: string;
   /** tên học phần / mô tả */
   name: string;
@@ -124,7 +124,7 @@ export const terms: Term[] = [
       { code: 'VJU2031', name: 'Tiếng Nhật sơ cấp 1', tc: 3, k: 'dc' },
       { code: 'VJU2002', name: 'Giải tích 1', tc: 2, k: 'toan' },
       { code: 'VJU2005', name: 'Vật lý 1', tc: 2, k: 'toan' },
-      { code: 'AET2014', name: 'Nhập môn lập trình', tc: 2, k: 'toan' },
+      { code: 'CSE3080', name: 'Nhập môn lập trình', tc: 2, k: 'toan' },
       { code: '—', name: 'Giáo dục thể chất', tc: 'ĐK', k: 'dc' },
       { code: '—', name: 'Kỹ năng bổ trợ', tc: 'ĐK', k: 'dc' },
     ],
@@ -164,10 +164,10 @@ export const terms: Term[] = [
     req: [
       { code: 'PHI1002', name: 'Chủ nghĩa xã hội khoa học', tc: 2, k: 'dc', pre: 'PHI1006' },
       { code: 'VJU2001', name: 'Phương pháp luận nghiên cứu khoa học', tc: 2, k: 'dc' },
-      { code: 'CSE3003', name: 'Toán rời rạc', tc: 3, k: 'toan' },
+      { code: 'CSE3079', name: 'Toán rời rạc', tc: 3, k: 'toan' },
       { code: 'CSE3013', name: 'Xác suất – Thống kê', tc: 3, k: 'toan' },
-      { code: 'CSE3081', name: 'Cấu trúc dữ liệu và giải thuật', tc: 2, k: 'cs' },
-      { code: 'CSE3014', name: 'Phương pháp số', tc: 2, k: 'cs' },
+      { code: 'CSE3083', name: 'Cấu trúc dữ liệu và giải thuật', tc: 2, k: 'cs' },
+      { code: 'CSE3086', name: 'Phương pháp số', tc: 2, k: 'cs' },
       { code: '—', name: 'Giáo dục thể chất', tc: 'ĐK', k: 'dc' },
     ],
     opt: [
@@ -182,10 +182,10 @@ export const terms: Term[] = [
     hk: 'Học kỳ 4',
     req: [
       { code: 'HIS1001', name: 'Lịch sử Đảng Cộng sản Việt Nam', tc: 2, k: 'dc' },
-      { code: 'CSE3080', name: 'Lập trình hướng đối tượng', tc: 2, k: 'cs' },
-      { code: 'CSE3032', name: 'Kiến trúc máy tính', tc: 3, k: 'cs' },
-      { code: 'CSE3079', name: 'Nhập môn cơ sở dữ liệu', tc: 2, k: 'cs' },
-      { code: 'CSE3084', name: 'Công nghệ phần mềm', tc: 2, k: 'nen' },
+      { code: 'CSE3082', name: 'Lập trình hướng đối tượng', tc: 2, k: 'cs' },
+      { code: 'CSE3084', name: 'Kiến trúc máy tính', tc: 3, k: 'cs' },
+      { code: 'CSE3081', name: 'Nhập môn cơ sở dữ liệu', tc: 2, k: 'cs' },
+      { code: 'CSE3089', name: 'Công nghệ phần mềm', tc: 2, k: 'nen' },
     ],
     opt: [
       {
@@ -202,9 +202,9 @@ export const terms: Term[] = [
       {
         grp: '◇ Cửa ngõ mô đun định hướng — chọn 1–2 học phần',
         items: [
-          { mark: '◇ CSE3069', name: 'Phát triển ứng dụng IoT · ', mod: 'AIoT', tc: '3 TC' },
-          { mark: '◇ CSE3043', name: 'Mạch logic và kỹ thuật số · ', mod: 'Vi mạch', tc: '3 TC' },
-          { mark: '◇ CSE3042', name: 'Công nghệ tài chính · ', mod: 'Fintech', tc: '3 TC' },
+          { mark: '◇ CSE3110', name: 'Phát triển ứng dụng IoT · ', mod: 'AIoT', tc: '3 TC' },
+          { mark: '◇ CSE3115', name: 'Mạch logic và kỹ thuật số · ', mod: 'Vi mạch', tc: '3 TC' },
+          { mark: '◇ CSE3119', name: 'Công nghệ tài chính · ', mod: 'Fintech', tc: '3 TC' },
         ],
       },
     ],
@@ -215,9 +215,9 @@ export const terms: Term[] = [
     req: [
       { code: 'POL1001', name: 'Tư tưởng Hồ Chí Minh', tc: 2, k: 'dc' },
       { code: 'CSE3030', name: 'Mạng máy tính và truyền thông', tc: 3, k: 'cs' },
-      { code: 'CSE3082', name: 'Nguyên lý hệ điều hành', tc: 2, k: 'cs' },
-      { code: 'CSE3083', name: 'Lập trình nâng cao', tc: 2, k: 'nen' },
-      { code: 'CSE3085', name: 'Trí tuệ nhân tạo', tc: 2, k: 'nen' },
+      { code: 'CSE3085', name: 'Nguyên lý hệ điều hành', tc: 2, k: 'cs' },
+      { code: 'CSE3087', name: 'Lập trình nâng cao', tc: 2, k: 'nen' },
+      { code: 'CSE3090', name: 'Trí tuệ nhân tạo', tc: 2, k: 'nen' },
       { code: 'CSE4003', name: 'Dự án I — củng cố nền tảng chung', tc: 2, k: 'nen' },
     ],
     opt: [
@@ -228,9 +228,9 @@ export const terms: Term[] = [
       {
         grp: '◇ Cửa ngõ mô đun định hướng — chọn 1–2 học phần',
         items: [
-          { mark: '◇ CSE3069', name: 'Phát triển ứng dụng IoT · ', mod: 'AIoT', tc: '3 TC' },
-          { mark: '◇ CSE3043', name: 'Mạch logic và kỹ thuật số · ', mod: 'Vi mạch', tc: '3 TC' },
-          { mark: '◇ CSE3042', name: 'Công nghệ tài chính · ', mod: 'Fintech', tc: '3 TC' },
+          { mark: '◇ CSE3110', name: 'Phát triển ứng dụng IoT · ', mod: 'AIoT', tc: '3 TC' },
+          { mark: '◇ CSE3115', name: 'Mạch logic và kỹ thuật số · ', mod: 'Vi mạch', tc: '3 TC' },
+          { mark: '◇ CSE3119', name: 'Công nghệ tài chính · ', mod: 'Fintech', tc: '3 TC' },
         ],
       },
     ],
@@ -239,11 +239,11 @@ export const terms: Term[] = [
     yr: 'Năm 3',
     hk: 'Học kỳ 6',
     req: [
-      { code: 'CSE3040', name: 'Khoa học dữ liệu', tc: 3, k: 'nen' },
-      { code: 'CSE3057', name: 'Học máy', tc: 3, k: 'nen', pre: 'CSE3085' },
-      { code: 'CSE3086', name: 'Phân tích và thiết kế hệ thống', tc: 2, k: 'nen' },
+      { code: 'CSE3088', name: 'Khoa học dữ liệu', tc: 3, k: 'nen' },
+      { code: 'CSE3091', name: 'Học máy', tc: 3, k: 'nen' },
+      { code: 'CSE3093', name: 'Phân tích và thiết kế hệ thống', tc: 2, k: 'nen' },
       { code: 'CSE4004', name: 'Dự án II — đào sâu định hướng (SE / DS·AI)', tc: 2, k: 'nen' },
-      { code: 'CSE3021', name: 'An ninh thông tin', tc: 3, k: 'nen' },
+      { code: 'CSE3092', name: 'An ninh thông tin', tc: 3, k: 'nen' },
     ],
     summer: [{ code: 'CSE4006', name: 'Thực tập nghề nghiệp', tc: 5 }],
     opt: [
@@ -345,11 +345,11 @@ export const daicuongGroups: DaicuongGroup[] = [
     L: 'D',
     n: 'Khoa học thông tin',
     c: [
-      'AET2012 Khoa học thông tin',
       'AET2013 Phân tích dữ liệu khoa học',
       'INE1052 Kinh tế lượng',
       'VJU2050 Thuật toán',
       'VJU2051 Mô phỏng toán học',
+      'VJU2052 Khoa học thông tin',
     ],
   },
   {
@@ -389,14 +389,14 @@ export const branches: Branch[] = [
     desc: 'Mở tiếp từ nền bắt buộc — không cần cửa ngõ.',
     gate: null,
     courses: [
-      ['CSE3087', 'Kỹ nghệ AI và MLOps', '3 TC'],
-      ['CSE3062', 'Thị giác máy tính', '3 TC'],
-      ['CSE3088', 'Xử lý ngôn ngữ tự nhiên', '3 TC'],
-      ['CSE3089', 'Học tăng cường', '3 TC'],
-      ['CSE3090', 'Học máy trên đồ thị', '3 TC'],
-      ['CSE3060', 'Tính toán song song', '3 TC'],
-      ['CSE3064', 'Vận trù học', '3 TC'],
-      ['CSE3091', 'Khoa học nhận thức', '3 TC'],
+      ['CSE3094', 'Kỹ nghệ AI và MLOps', '3 TC'],
+      ['CSE3096', 'Thị giác máy tính', '3 TC'],
+      ['CSE3098', 'Xử lý ngôn ngữ tự nhiên', '3 TC'],
+      ['CSE3099', 'Học tăng cường', '3 TC'],
+      ['CSE3100', 'Học máy trên đồ thị', '3 TC'],
+      ['CSE3095', 'Tính toán song song', '3 TC'],
+      ['CSE3097', 'Vận trù học', '3 TC'],
+      ['CSE3101', 'Khoa học nhận thức', '3 TC'],
     ],
   },
   {
@@ -405,53 +405,53 @@ export const branches: Branch[] = [
     desc: 'Mở tiếp từ nền bắt buộc — không cần cửa ngõ.',
     gate: null,
     courses: [
-      ['CSE3052', 'Phát triển ứng dụng Web', '3 TC'],
-      ['CSE3053', 'Phát triển ứng dụng di động', '3 TC'],
-      ['CSE3056', 'Phát triển ứng dụng nâng cao', '3 TC'],
-      ['CSE3059', 'Điện toán đám mây', '3 TC'],
-      ['CSE3061', 'Tương tác người – máy', '3 TC'],
-      ['CSE3066', 'Đánh giá hiệu năng hệ thống', '3 TC'],
-      ['CSE3077', 'Đảm bảo chất lượng phần mềm', '3 TC'],
-      ['CSE3092', 'Lập trình với trí tuệ nhân tạo', '3 TC'],
+      ['CSE3102', 'Phát triển ứng dụng Web', '3 TC'],
+      ['CSE3103', 'Phát triển ứng dụng di động', '3 TC'],
+      ['CSE3104', 'Phát triển ứng dụng nâng cao', '3 TC'],
+      ['CSE3105', 'Điện toán đám mây', '3 TC'],
+      ['CSE3106', 'Tương tác người – máy', '3 TC'],
+      ['CSE3107', 'Đánh giá hiệu năng hệ thống', '3 TC'],
+      ['CSE3108', 'Đảm bảo chất lượng phần mềm', '3 TC'],
+      ['CSE3109', 'Lập trình với trí tuệ nhân tạo', '3 TC'],
     ],
   },
   {
     key: 'iot',
     name: 'AIoT — Trí tuệ nhân tạo vạn vật',
-    desc: 'Qua cửa ngõ CSE3069 trước khi học chuyên sâu.',
-    gate: 'CSE3069',
+    desc: 'Qua cửa ngõ CSE3110 trước khi học chuyên sâu.',
+    gate: 'CSE3110',
     courses: [
-      ['CSE3069', 'Phát triển ứng dụng IoT', '3 TC'],
-      ['CSE3070', 'Mạng cảm biến không dây', '3 TC'],
-      ['CSE3093', 'Lập trình nhúng nâng cao (RTOS/STM32)', '3 TC'],
-      ['CSE3094', 'Điện toán biên và AIoT (Edge AI)', '3 TC'],
-      ['CSE3095', 'An toàn hệ thống nhúng và IoT', '3 TC'],
+      ['CSE3110', 'Phát triển ứng dụng IoT', '3 TC'],
+      ['CSE3111', 'Mạng cảm biến không dây', '3 TC'],
+      ['CSE3112', 'Lập trình nhúng nâng cao (RTOS/STM32)', '3 TC'],
+      ['CSE3113', 'Điện toán biên và AIoT (Edge AI)', '3 TC'],
+      ['CSE3114', 'An toàn hệ thống nhúng và IoT', '3 TC'],
     ],
   },
   {
     key: 'ic',
     name: 'Vi mạch — Thiết kế vi mạch (IC Design)',
-    desc: 'Qua cửa ngõ CSE3043 trước khi học chuyên sâu.',
-    gate: 'CSE3043',
+    desc: 'Qua cửa ngõ CSE3115 trước khi học chuyên sâu.',
+    gate: 'CSE3115',
     courses: [
-      ['CSE3043', 'Mạch logic và kỹ thuật số', '3 TC'],
-      ['CSE3036', 'Thiết kế luận lý số (FPGA)', '3 TC'],
-      ['CSE3047', 'Thiết kế hệ thống số với HDL', '3 TC'],
-      ['CSE3048', 'Thiết kế hệ thống SoC', '3 TC'],
+      ['CSE3115', 'Mạch logic và kỹ thuật số', '3 TC'],
+      ['CSE3116', 'Thiết kế luận lý số (FPGA)', '3 TC'],
+      ['CSE3117', 'Thiết kế hệ thống số với HDL', '3 TC'],
+      ['CSE3118', 'Thiết kế hệ thống SoC', '3 TC'],
       ['CSE3078', 'Thiết kế vi mạch số', '3 TC'],
     ],
   },
   {
     key: 'ft',
     name: 'Fintech — Công nghệ tài chính',
-    desc: 'Qua cửa ngõ CSE3042 trước khi học chuyên sâu.',
-    gate: 'CSE3042',
+    desc: 'Qua cửa ngõ CSE3119 trước khi học chuyên sâu.',
+    gate: 'CSE3119',
     courses: [
-      ['CSE3042', 'Công nghệ tài chính', '3 TC'],
-      ['CSE3054', 'Quản lý và phân tích dữ liệu tài chính', '3 TC'],
+      ['CSE3119', 'Công nghệ tài chính', '3 TC'],
+      ['CSE3120', 'Quản lý và phân tích dữ liệu tài chính', '3 TC'],
       ['CSE3055', 'Công nghệ tài chính và ứng dụng', '3 TC'],
-      ['CSE3067', 'Học máy trong kinh tế và tài chính', '3 TC'],
-      ['CSE3096', 'Mật mã ứng dụng và an toàn giao dịch', '3 TC'],
+      ['CSE3121', 'Học máy trong kinh tế và tài chính', '3 TC'],
+      ['CSE3122', 'Mật mã ứng dụng và an toàn giao dịch', '3 TC'],
     ],
   },
 ];
@@ -475,27 +475,27 @@ export const BLK: Record<string, string> = {
   VJU2002: 'I.3',
   CSE3001: 'I.3',
   VJU2030: 'I.3',
-  CSE3003: 'I.3',
+  CSE3079: 'I.3',
   CSE3013: 'I.3',
   VJU2005: 'I.3',
   VJU2006: 'I.3',
-  AET2014: 'I.3',
-  CSE3079: 'II.1',
-  CSE3080: 'II.1',
+  CSE3080: 'I.3',
   CSE3081: 'II.1',
-  CSE3030: 'II.1',
-  CSE3032: 'II.1',
   CSE3082: 'II.1',
-  CSE3014: 'II.1',
+  CSE3083: 'II.1',
+  CSE3030: 'II.1',
+  CSE3084: 'II.1',
+  CSE3085: 'II.1',
+  CSE3086: 'II.1',
   CSE3016: 'II.1',
   CSE3017: 'II.1',
-  CSE3083: 'II.2',
-  CSE3040: 'II.2',
-  CSE3084: 'II.2',
-  CSE3085: 'II.2',
-  CSE3057: 'II.2',
-  CSE3021: 'II.2',
-  CSE3086: 'II.2',
+  CSE3087: 'II.2',
+  CSE3088: 'II.2',
+  CSE3089: 'II.2',
+  CSE3090: 'II.2',
+  CSE3091: 'II.2',
+  CSE3092: 'II.2',
+  CSE3093: 'II.2',
   CSE4003: 'III',
   CSE4004: 'III',
   CSE4005: 'III',
@@ -605,7 +605,7 @@ export const noteCards: NoteCard[] = [
     dotColor: 'var(--c-nen)',
     title: 'Nền bắt buộc phủ 2 trụ (mọi sinh viên)',
     paragraphs: [
-      'Mọi cử nhân BCSE bắt buộc học <b>cả hai trụ</b>: <b>Công nghệ phần mềm (SE)</b> và <b>Khoa học dữ liệu / Trí tuệ nhân tạo (DS/AI)</b>. Cốt lõi bắt buộc phủ hai trụ: <code>CSE3040</code> Khoa học dữ liệu, <code>CSE3085</code> Trí tuệ nhân tạo, <code>CSE3057</code> Học máy, <code>CSE3084</code> Công nghệ phần mềm, cùng ba học phần Project. <b>Dự án II</b> sinh viên thực hiện theo hướng đã chọn — <b>SE hoặc DS/AI</b>. Học sâu tích hợp trong Học máy; Thị giác máy tính &amp; NLP ở tự chọn mô đun DS/AI.',
+      'Mọi cử nhân BCSE bắt buộc học <b>cả hai trụ</b>: <b>Công nghệ phần mềm (SE)</b> và <b>Khoa học dữ liệu / Trí tuệ nhân tạo (DS/AI)</b>. Cốt lõi bắt buộc phủ hai trụ: <code>CSE3088</code> Khoa học dữ liệu, <code>CSE3090</code> Trí tuệ nhân tạo, <code>CSE3091</code> Học máy, <code>CSE3089</code> Công nghệ phần mềm, cùng ba học phần Project. <b>Dự án II</b> sinh viên thực hiện theo hướng đã chọn — <b>SE hoặc DS/AI</b>. Học sâu tích hợp trong Học máy; Thị giác máy tính &amp; NLP ở tự chọn mô đun DS/AI.',
     ],
   },
   {
@@ -619,9 +619,9 @@ export const noteCards: NoteCard[] = [
     dotColor: 'var(--gateway)',
     title: 'Cửa ngõ (gateway) từng mô đun',
     list: [
-      '<b>AIoT:</b> <code>CSE3069</code> Phát triển ứng dụng IoT ◇ → Mạng cảm biến, LT nhúng nâng cao, Edge AI, An toàn IoT',
-      '<b>Vi mạch:</b> <code>CSE3043</code> Mạch logic và kỹ thuật số ◇ → Luận lý số → HDL → SoC → Vi mạch số',
-      '<b>Fintech:</b> <code>CSE3042</code> Công nghệ tài chính ◇ → nâng cao',
+      '<b>AIoT:</b> <code>CSE3110</code> Phát triển ứng dụng IoT ◇ → Mạng cảm biến, LT nhúng nâng cao, Edge AI, An toàn IoT',
+      '<b>Vi mạch:</b> <code>CSE3115</code> Mạch logic và kỹ thuật số ◇ → Luận lý số → HDL → SoC → Vi mạch số',
+      '<b>Fintech:</b> <code>CSE3119</code> Công nghệ tài chính ◇ → nâng cao',
     ],
   },
   {
@@ -634,4 +634,4 @@ export const noteCards: NoteCard[] = [
 ];
 
 export const footerHtml =
-  'Bản dựng khung điều chỉnh 2026 — <b>135 tín chỉ</b> · Nhóm 2 (giữ 15 chuẩn đầu ra, tái cấu trúc 5 khối → 3 thành phần) · Đồng bộ với Quyển Khung 135 TC, Bản đặc tả Mẫu 952 và Bảng tương đương học phần. Học phần tự chọn hiển thị đại diện theo mô đun; danh mục đầy đủ xem Quyển Khung. Lộ trình là <b>gợi ý chuẩn</b> — sinh viên điều chỉnh theo tư vấn học tập.';
+  'Khung điều chỉnh 2026 — <b>135 tín chỉ</b>, ban hành theo <b>Quyết định số 1278/QĐ-ĐHVN ngày 03/9/2026</b> của Hiệu trưởng Trường Đại học Việt Nhật (mã học phần theo Phụ lục Quyết định). Học phần tự chọn hiển thị đại diện theo mô đun; danh mục đầy đủ xem Phụ lục. Lộ trình là <b>gợi ý chuẩn</b> — sinh viên điều chỉnh theo tư vấn học tập.';

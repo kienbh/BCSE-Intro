@@ -4,6 +4,15 @@
 > (BCSE2026 vận hành). Chi tiết khung 135 đã duyệt **thầy sẽ cung cấp sau** — file này là bản đồ
 > mọi chỗ phải thay để khi có tài liệu là đổ vào được ngay, không sót.
 >
+> ✅ **CẬP NHẬT 09/9/2026 — ĐỒNG BỘ BẢN BAN HÀNH (QĐ 1278/QĐ-ĐHVN ngày 03/9/2026)**:
+> QĐ đánh lại TOÀN BỘ mã học phần mới **tuần tự CSE3079–CSE3122** (khác hệ mã 07/9 bên dưới —
+> ⚠ dải CSE3079–3086 đổi nghĩa: nay 3079=Toán rời rạc, 3080=Nhập môn LT, 3081=CSDL, 3082=OOP,
+> 3083=CTDL&GT, 3084=Kiến trúc, 3085=HĐH, 3086=PP số). Cửa ngõ AIoT/Vi mạch/Fintech =
+> **CSE3110/3115/3119**; CSE3078 + CSE3055 giữ mã cũ; nhóm D đại cương: bỏ AET2012, thêm VJU2052;
+> AET2014 Nhập môn LT → CSE3080. `curriculum-135.ts` + `curriculum-flow.ts` đã theo QĐ 1278,
+> `next build` PASS, deploy sv08 qua CF tunnel (`deploy_bcse_intro_cf.py` — jump host cũ chết 08/9).
+> Nguồn sự thật: skill `bcse-khung-135tc` (đã cập nhật theo QĐ). Đoạn 07/9 dưới giữ làm lịch sử.
+>
 > ✅ **CẬP NHẬT 07/9/2026 — ĐỒNG BỘ BẢN CHỐT CUỐI** (`CTDT_BCSE_2026-final_BCSE_bancuoi.docx`,
 > QA trình BGH): `curriculum-135.ts` + `curriculum-flow.ts` đã đổi **toàn bộ mã cũ 22/8 → mã bản cuối**
 > (3034→3081 · 3015→3080 · 3012→3079 · 3033→3082 · 3010→3083 · 3041→3084 · 3050→3085 · 3065→3086;
