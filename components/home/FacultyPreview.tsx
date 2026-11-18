@@ -53,7 +53,7 @@ export default function FacultyPreview() {
 
         <div className="text-center mt-10">
           <Link href="/faculty" className="inline-flex items-center gap-2 text-sm text-sky-400 hover:text-sky-300 transition-colors">
-            Xem đội ngũ đầy đủ ({coreFaculty.length} cơ hữu + 30+ thỉnh giảng) <ArrowRight className="w-4 h-4" />
+            Xem đội ngũ đầy đủ ({coreFaculty.length} cơ hữu + giảng viên thỉnh giảng) <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

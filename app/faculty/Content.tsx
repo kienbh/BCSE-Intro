@@ -1,6 +1,6 @@
 'use client';
 
-import { coreFaculty, japaneseFaculty, affiliatedFaculty, FacultyMember } from '@/data/faculty';
+import { coreFaculty, japaneseFaculty, FacultyMember } from '@/data/faculty';
 import SectionTitle from '@/components/shared/SectionTitle';
 import { Mail, Building, Star } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
@@ -55,19 +55,6 @@ function FacultyCard({ member, badgeJP }: { member: FacultyMember; badgeJP: stri
   );
 }
 
-function FacultyMatrixCell({ member }: { member: FacultyMember }) {
-  return (
-    <div className="p-3 rounded-lg bg-surface-2/30 border border-line/[0.04] hover:border-line/[0.12] hover:bg-surface-2/50 transition-colors">
-      <p className="text-xs text-ink font-medium leading-tight mb-0.5">
-        {member.title} {member.name}
-      </p>
-      {member.affiliation && (
-        <p className="text-[10px] text-ink-5 leading-snug">{member.affiliation}</p>
-      )}
-    </div>
-  );
-}
-
 export default function FacultyContent() {
   const { t } = useLang();
   const badgeJP = t('faculty.badgeJP');
@@ -98,11 +85,8 @@ export default function FacultyContent() {
 
           <h3 className="text-lg font-bold text-ink mb-4 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-indigo-400" />
-            {t('faculty.affiliated')} ({affiliatedFaculty.length})
+            {t('faculty.affiliated')}
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 mb-8">
-            {affiliatedFaculty.map((m) => <FacultyMatrixCell key={m.id} member={m} />)}
-          </div>
         </div>
       </section>
     </div>

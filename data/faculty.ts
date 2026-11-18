@@ -168,40 +168,8 @@ export const japaneseFaculty: FacultyMember[] = [
   },
 ];
 
-// === GIẢNG VIÊN THỈNH GIẢNG (từ file Excel) ===
-export const affiliatedFaculty: FacultyMember[] = [
-  { id: 'gv-01', name: 'Lương Trâm Anh', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'tramanh@vnu.edu.vn', affiliation: 'ĐH Kinh tế, ĐHQGHN' },
-  { id: 'gv-02', name: 'Đỗ Xuân Chợ', title: 'PGS.TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'chodx@ptit.edu.vn', affiliation: 'Học viện CNBCVT' },
-  { id: 'gv-03', name: 'Lê Cường', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'cuongle@epu.edu.vn', affiliation: 'ĐH Điện lực Hà Nội' },
-  { id: 'gv-04', name: 'Trần Thị Điểm', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'diemtt@uit.edu.vn', affiliation: 'ĐH CNTT, ĐHQG TP.HCM' },
-  { id: 'gv-05', name: 'Nguyễn Ngọc Điệp', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'diepnguyenngoc@ptit.edu.vn', affiliation: 'Học viện CNBCVT' },
-  { id: 'gv-06', name: 'Nguyễn Ngọc Đỉnh', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'nguyenngocdinh@hus.edu.vn', affiliation: 'ĐH KHTN, ĐHQGHN' },
-  { id: 'gv-07', name: 'Vũ Hoàng Gia', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'giavh@lqdtu.edu.vn', affiliation: 'Học viện KTQS' },
-  { id: 'gv-08', name: 'Phạm Đăng Hải', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'haipd@soict.hust.edu.vn', affiliation: 'ĐH Bách khoa Hà Nội' },
-  { id: 'gv-09', name: 'Nguyễn Thế Hùng', title: 'ThS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'nthungmta@gmail.com', affiliation: 'Học viện KTQS' },
-  { id: 'gv-10', name: 'Nguyễn Tài Hưng', title: 'PGS.TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'hung.nguyentai@hust.edu.vn', affiliation: 'ĐH Bách Khoa Hà Nội' },
-  { id: 'gv-11', name: 'Trần Đăng Hưng', title: 'PGS.TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'Hungtd@haui.edu.vn', affiliation: 'ĐH Sư phạm Hà Nội' },
-  { id: 'gv-12', name: 'Đặng Thị Hương', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'huongdthvn@gmail.com', affiliation: 'ĐH Kinh tế, ĐHQGHN' },
-  { id: 'gv-13', name: 'Phạm Văn Khánh', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'khanhvietdm@gmail.com', affiliation: 'Viện CNTT, Viện HLKHCNVN' },
-  { id: 'gv-14', name: 'Tô Văn Khánh', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'khanhtv@vnu.edu.vn', affiliation: 'ĐH Công nghệ, ĐHQGHN' },
-  { id: 'gv-15', name: 'Đỗ Trung Kiên', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'kiendt@hnue.edu.vn', affiliation: 'ĐH Sư phạm Hà Nội' },
-  { id: 'gv-16', name: 'Phạm Hoài Luân', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'luanph@uit.edu.vn', affiliation: 'ĐH CNTT, ĐHQG TP.HCM' },
-  { id: 'gv-17', name: 'Đinh Đức Mạnh', title: 'ThS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'manh.dev.2010@gmail.com', affiliation: 'ĐH FPT' },
-  { id: 'gv-18', name: 'Lê Chí Ngọc', title: 'PGS.TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'lechingoc@yahoo.com', affiliation: 'ĐH Bách Khoa Hà Nội' },
-  { id: 'gv-19', name: 'Trần Thị Oanh', title: 'PGS.TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'tranthioanh@vnu.edu.vn', affiliation: 'Trường Quốc tế, ĐHQGHN' },
-  { id: 'gv-20', name: 'Trần Hữu Phi', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'huuphi.tran88@gmail.com', affiliation: 'Học viện KTQS' },
-  { id: 'gv-21', name: 'Lê Hồng Thái', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'thailh@vnu.edu.vn', affiliation: 'ĐH Kinh tế, ĐHQGHN' },
-  { id: 'gv-22', name: 'Lê Xuân Thanh', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'lxthanh@math.ac.vn', affiliation: 'Viện Toán học, Viện HLKHCNVN' },
-  { id: 'gv-23', name: 'Nguyễn Văn Tình', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'take@lqdtu.edu.vn', affiliation: 'Học viện KTQS' },
-  { id: 'gv-24', name: 'Phạm Doãn Tĩnh', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'tinh.phamdoan@hust.edu.vn', affiliation: 'ĐH Bách khoa Hà Nội' },
-  { id: 'gv-25', name: 'Nguyễn Thùy Trang', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'Nguyenthuytrang@hus.edu.vn', affiliation: 'ĐH KHTN, ĐHQGHN' },
-  { id: 'gv-26', name: 'Lưu Quang Trung', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'trung.luuquang@hust.edu.vn', affiliation: 'ĐH Bách Khoa Hà Nội' },
-  { id: 'gv-27', name: 'Giang Thành Trung', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'trunggt@hnue.edu.vn', affiliation: 'ĐH Sư phạm Hà Nội' },
-  { id: 'gv-28', name: 'Nguyễn Văn Vinh', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'vinhnv@vnu.edu.vn', affiliation: 'ĐH Công nghệ, ĐHQGHN' },
-  { id: 'gv-29', name: 'Nguyễn Cảnh Việt', title: 'ThS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'vietncp@gmail.com', affiliation: 'ĐH KHTN, ĐHQGHN' },
-  { id: 'gv-30', name: 'Phạm Văn Việt', title: 'TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'v.v.pham2012@gmail.com', affiliation: 'Học viện KTQS' },
-  { id: 'gv-31', name: 'Đào Xuân Việt', title: 'PGS.TS.', position: 'Giảng viên thỉnh giảng', positionEN: 'Visiting Lecturer', specialization: [], email: 'viet.daoxuan@hust.edu.vn', affiliation: 'ĐH Bách Khoa Hà Nội' },
-];
+// === GIẢNG VIÊN THỈNH GIẢNG ===
+// 2026-11-18: theo yêu cầu GĐ chương trình, KHÔNG công bố tên/email từng thầy cô thỉnh giảng
+// trên website; trang /faculty chỉ hiển thị tiêu đề mục, không số lượng, không mô tả.
 
-// All faculty combined
-export const faculty = [...coreFaculty, ...japaneseFaculty, ...affiliatedFaculty];
+export const faculty = [...coreFaculty, ...japaneseFaculty];
