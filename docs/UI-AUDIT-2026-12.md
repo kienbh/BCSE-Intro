@@ -132,7 +132,7 @@ Tất cả đã deploy, verify lại trên live, commit + push lên `origin` (re
 | sv01 | 3 | `main` · `3d21b0e` | Chữ <12px 341 → 0; trang 22.511 → 7.528px; thanh nhảy nhanh; thẻ môn dùng bàn phím |
 | sv03 | 3 | platform `master` · `4ddae1b`; landing `feature/robotics-page` · `9a5ac6a` | Chữ <12px 115 → 0; chạm <40px 57 → 0; menu mobile; sửa dữ liệu theo nguồn (Crossref, slide 3/2026); 15 mục cần thầy xác nhận |
 | sv06 | 3 | `main` · `8f82113` | Tương phản tab 2,5 → 5,8:1; nút emoji có nhãn; chữ <12px 8 → 0 |
-| sv18 | 1 | `main` · `df6b995` | Tên môn chạm được; input 16px; form góp ý có nhãn + báo lỗi; cầu nối Compass vẫn 200 |
+| sv18 | 1 | `main` · `b437f2f`, `ec4e420`, `59d0698` (lịch sử viết lại 21/12 để gỡ dữ liệu SV thật) | Tên môn chạm được; input 16px; form góp ý có nhãn + báo lỗi; cầu nối Compass vẫn 200 |
 | sv20 | 1 | `fix/qr-diemdanh-30-09` | Chỉ trang login (7 input có nhãn, h1, bỏ "CSE3062") — code container/host/git lệch 3 phía, KHÔNG build lại |
 
 Widget "Báo lỗi / góp ý" nay chạy trên sv01, sv02, sv03, sv06, sv08, sv09, sv18, id (+ widget riêng sv20). Mọi cổng nâng cấp có `:focus-visible`.
