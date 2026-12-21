@@ -36,7 +36,7 @@ export const rooms: Room[] = [
     description: 'Không gian maker đa năng — Manufacture Machines, Electrical Workbench, Robotic Playground.',
     specs: ['13 máy tính', 'Máy in 3D & Laser', 'Bàn điện tử', 'Robotic Playground'],
     computerCount: 13,
-    image: '/images/facilities/workshop.jpg',
+    image: '/images/facilities/workshop-hd.jpg',
   },
   {
     id: 'md-502',
@@ -46,7 +46,7 @@ export const rooms: Room[] = [
     description: 'Phòng máy tại cơ sở Mỹ Đình, phục vụ giảng dạy.',
     specs: ['15 máy tính'],
     computerCount: 15,
-    image: '/images/facilities/room-502.jpg',
+    image: '/images/facilities/room-502-hd.jpg',
   },
 ];
 
@@ -60,7 +60,7 @@ export const equipmentCategories: EquipmentCategory[] = [
       { name: 'Máy cắt Laser CO2', count: 1, specs: 'gỗ/acrylic/giấy' },
       { name: 'Máy khoan bàn', count: 1 },
     ],
-    image: '/images/facilities/manufacture.jpg',
+    image: '/images/facilities/manufacture-hd.jpg',
   },
   {
     id: 'servers',
@@ -72,7 +72,7 @@ export const equipmentCategories: EquipmentCategory[] = [
       { name: 'NAS Storage', count: 1, specs: '48TB' },
       { name: 'VPS Cluster (Proxmox)', count: 10, specs: 'SV01-SV10' },
     ],
-    image: '/images/facilities/servers.jpg',
+    image: '/images/facilities/servers-hd.jpg',
   },
   {
     id: 'robotics',
@@ -84,7 +84,7 @@ export const equipmentCategories: EquipmentCategory[] = [
       { name: 'Xilinx Kria KV260' },
       { name: 'Drone Tarot 650' },
     ],
-    image: '/images/facilities/robotics.jpg',
+    image: '/images/facilities/robotics-hd.jpg',
   },
   {
     id: 'iot-lab',

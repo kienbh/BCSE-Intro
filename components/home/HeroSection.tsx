@@ -5,12 +5,12 @@ import { useLang } from '@/lib/i18n';
 
 const HERO_SLIDES = [
   { src: '/images/facilities/room-3204.jpg', fit: 'cover' },
-  { src: '/images/facilities/robotics.jpg', fit: 'contain' },
+  { src: '/images/facilities/robotics-hd.jpg', fit: 'contain' },
   { src: '/images/facilities/iot-lab.jpg', fit: 'contain' },
-  { src: '/images/facilities/workshop.jpg', fit: 'cover' },
-  { src: '/images/facilities/manufacture.jpg', fit: 'contain' },
-  { src: '/images/facilities/room-502.jpg', fit: 'cover' },
-  { src: '/images/facilities/servers.jpg', fit: 'contain' },
+  { src: '/images/facilities/workshop-hd.jpg', fit: 'cover' },
+  { src: '/images/facilities/manufacture-hd.jpg', fit: 'contain' },
+  { src: '/images/facilities/room-502-hd.jpg', fit: 'cover' },
+  { src: '/images/facilities/servers-hd.jpg', fit: 'contain' },
 ] as const;
 const ROTATE_MS = 5500;
 
