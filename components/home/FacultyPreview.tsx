@@ -29,21 +29,21 @@ export default function FacultyPreview() {
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-xs font-bold text-ink truncate">{member.title} {member.name}</h3>
-                      <p className="text-[10px] text-sky-400 truncate">{member.position}</p>
+                      <p className="text-xs text-sky-400 truncate">{member.position}</p>
                     </div>
                   </div>
                   {member.founderRole && (
-                    <span className="inline-flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    <span className="inline-flex items-center gap-0.5 text-xs px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
                       <Star className="w-2.5 h-2.5" /> {member.founderRole === 'founder' ? 'Founder' : 'Co-founder'}
                     </span>
                   )}
                   {member.isJapanese && (
-                    <span className="inline-block text-[9px] px-1.5 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
+                    <span className="inline-block text-xs px-1.5 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
                       JP
                     </span>
                   )}
                   {member.specialization.length > 0 && (
-                    <p className="text-[10px] text-ink-6 mt-1.5 line-clamp-1">{member.specialization.join(', ')}</p>
+                    <p className="text-xs text-ink-6 mt-1.5 line-clamp-1">{member.specialization.join(', ')}</p>
                   )}
                 </div>
               );

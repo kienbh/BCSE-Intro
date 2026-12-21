@@ -129,7 +129,7 @@ export default function ResearchInfographic({ icon, color, pattern, topicCount, 
       </div>
       {topicCount !== undefined && (
         <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-surface/70 backdrop-blur-sm border border-line/10">
-          <span className="text-[10px] font-mono text-ink">{topicCount} topics</span>
+          <span className="text-xs font-mono text-ink">{topicCount} topics</span>
         </div>
       )}
     </div>

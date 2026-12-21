@@ -44,10 +44,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['Be Vietnam Pro', 'Inter', 'Noto Sans JP', 'sans-serif'],
-        serif: ['Fraunces', 'Georgia', 'serif'],
-        display: ['Orbitron', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['var(--font-sans)', 'Be Vietnam Pro', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Fraunces', 'Georgia', 'serif'],
+        display: ['var(--font-display)', 'Orbitron', 'sans-serif'],
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out',

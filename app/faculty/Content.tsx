@@ -21,19 +21,19 @@ function FacultyCard({ member, badgeJP }: { member: FacultyMember; badgeJP: stri
 
       <div className="flex flex-wrap gap-1 mb-2">
         {member.founderRole && (
-          <span className="inline-flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          <span className="inline-flex items-center gap-0.5 text-xs px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Star className="w-2.5 h-2.5" /> {member.founderRole === 'founder' ? 'Founder' : 'Co-founder'}
           </span>
         )}
         {member.isJapanese && (
-          <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
+          <span className="text-xs px-1.5 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
             {badgeJP}
           </span>
         )}
       </div>
 
       {member.affiliation && (
-        <p className="flex items-center gap-1 text-[10px] text-ink-5 mb-2">
+        <p className="flex items-center gap-1 text-xs text-ink-5 mb-2">
           <Building className="w-3 h-3" /> {member.affiliation}
         </p>
       )}
@@ -41,7 +41,7 @@ function FacultyCard({ member, badgeJP }: { member: FacultyMember; badgeJP: stri
       {member.specialization.length > 0 && (
         <div className="flex flex-wrap gap-1 mb-2">
           {member.specialization.map((s) => (
-            <span key={s} className="text-[10px] px-2 py-0.5 rounded-full bg-fill/5 text-ink-5">{s}</span>
+            <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-fill/5 text-ink-5">{s}</span>
           ))}
         </div>
       )}

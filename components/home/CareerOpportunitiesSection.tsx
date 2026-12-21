@@ -43,7 +43,7 @@ export default function CareerOpportunitiesSection() {
               <div key={i} className="p-4 rounded-xl bg-surface-2/40 border border-line/[0.06] text-center">
                 <s.icon className="w-5 h-5 text-sky-400 mx-auto mb-2" />
                 <p className="text-sm font-bold text-ink mb-0.5">{s.value}</p>
-                <p className="text-[10px] text-ink-5 leading-tight">{s.label}</p>
+                <p className="text-xs text-ink-5 leading-tight">{s.label}</p>
               </div>
             ))}
           </div>
@@ -59,7 +59,7 @@ export default function CareerOpportunitiesSection() {
                 <h4 className="text-sm font-bold text-ink mb-3">{pickLocalized(tr.name, lang)}</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {tr.roles.map((r) => (
-                    <span key={r} className="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">
+                    <span key={r} className="text-xs px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">
                       {r}
                     </span>
                   ))}
@@ -93,11 +93,11 @@ export default function CareerOpportunitiesSection() {
                     <Icon className={`w-5 h-5 ${c.text}`} />
                   </div>
                   <h4 className="text-sm font-bold text-ink mb-0.5">{pickLocalized(dir.name, lang)}</h4>
-                  <p className={`text-[11px] font-mono ${c.text} mb-2`}>{dir.nameEN}</p>
+                  <p className={`text-xs font-mono ${c.text} mb-2`}>{dir.nameEN}</p>
                   <p className="text-xs text-ink-4 leading-relaxed mb-3">{pickLocalized(dir.description, lang)}</p>
                   <div className="flex flex-wrap gap-1">
                     {dir.roles.map((r) => (
-                      <span key={r} className="text-[10px] px-2 py-0.5 rounded-full bg-fill/5 text-ink-4">{r}</span>
+                      <span key={r} className="text-xs px-2 py-0.5 rounded-full bg-fill/5 text-ink-4">{r}</span>
                     ))}
                   </div>
                 </div>

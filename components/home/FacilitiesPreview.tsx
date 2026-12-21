@@ -63,12 +63,12 @@ export default function FacilitiesPreview() {
                   <h4 className="text-xs font-semibold text-ink mb-1">{cat.name}</h4>
                   <ul className="space-y-0.5">
                     {cat.items.slice(0, 3).map((item, i) => (
-                      <li key={i} className="text-[11px] text-ink-5">
+                      <li key={i} className="text-xs text-ink-5">
                         {item.name}{item.count ? ` (${item.count})` : ''}
                       </li>
                     ))}
                     {cat.items.length > 3 && (
-                      <li className="text-[11px] text-ink-6">+{cat.items.length - 3} more</li>
+                      <li className="text-xs text-ink-6">+{cat.items.length - 3} more</li>
                     )}
                   </ul>
                 </div>

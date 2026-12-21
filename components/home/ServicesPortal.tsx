@@ -41,13 +41,13 @@ export default function ServicesPortal() {
                       <Icon className="w-5 h-5 text-sky-400" />
                     </div>
                     {isActive && (
-                      <span className="flex items-center gap-1 text-[10px] text-emerald-400">
+                      <span className="flex items-center gap-1 text-xs text-emerald-400">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         {t('label.active')}
                       </span>
                     )}
                     {isComingSoon && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
                         {t('label.comingSoon')}
                       </span>
                     )}
@@ -57,7 +57,7 @@ export default function ServicesPortal() {
                   {/* Bullet chi tiết ẩn trên mobile — ít chữ, giữ cỡ chữ đọc được */}
                   <ul className="hidden sm:block space-y-1 mb-4">
                     {features.slice(0, 3).map((f) => (
-                      <li key={f} className="text-[11px] text-ink-6 flex items-center gap-1.5">
+                      <li key={f} className="text-xs text-ink-6 flex items-center gap-1.5">
                         <span className="w-1 h-1 rounded-full bg-sky-500/40" />
                         {f}
                       </li>

@@ -66,7 +66,7 @@ export default function ResearchPreview() {
                 <p className="text-xs text-ink-5 mb-3 line-clamp-2 sm:line-clamp-none">{area.description}</p>
                 <div className="flex flex-wrap gap-1">
                   {area.topics.slice(0, 3).map((t) => (
-                    <span key={t} className="text-[10px] px-2 py-0.5 rounded-full bg-fill/5 text-ink-5">{t}</span>
+                    <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-fill/5 text-ink-5">{t}</span>
                   ))}
                 </div>
               </GlassCard>

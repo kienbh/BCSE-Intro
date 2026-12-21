@@ -69,7 +69,7 @@ export default function StudentProjectsSection() {
                   {p.tags.map((t) => (
                     <span
                       key={t}
-                      className={`text-[10px] px-2 py-0.5 rounded-full border ${tagColors[t] || 'bg-fill/5 text-ink-4 border-line/10'}`}
+                      className={`text-xs px-2 py-0.5 rounded-full border ${tagColors[t] || 'bg-fill/5 text-ink-4 border-line/10'}`}
                     >
                       {t}
                     </span>

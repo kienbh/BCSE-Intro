@@ -73,7 +73,7 @@ export default function PhilosophySection() {
 
         {/* Distinct Features */}
         <ScrollReveal delay={0.2}>
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-ink-5 mb-6 text-center">
+          <p className="font-mono text-xs tracking-[0.22em] uppercase text-ink-5 mb-6 text-center">
             {t('philosophy.distinct')}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

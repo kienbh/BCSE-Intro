@@ -60,7 +60,7 @@ html[data-sv08-preview='new'] .sv08-content h2:not(.cflow *, .cflow152 *) {
 html[data-sv08-preview='new'] .container-max > .mb-16:has(> h2) { text-align: left; margin-bottom: 40px; }
 html[data-sv08-preview='new'] .container-max > .mb-16:has(> h2) > p { margin-left: 0; max-width: 760px; }
 html[data-sv08-preview='new'] .container-max > .mb-16:has(> h2) > .h-px { display: none; }
-html[data-sv08-preview='new'] .sv08-content :is(.text-xs,[class*='text-[9px]'],[class*='text-[10px]'],[class*='text-[11px]']):not(.cflow *, .cflow152 *) {
+html[data-sv08-preview='new'] .sv08-content :is(.text-xs,[class*='text-xs'],[class*='text-xs'],[class*='text-xs']):not(.cflow *, .cflow152 *) {
   font-size: 14px; line-height: 1.6;
 }
 html[data-sv08-preview='new'] .sv08-content .text-sm:not(.cflow *, .cflow152 *) { font-size: 15px; line-height: 1.65; }
@@ -149,7 +149,7 @@ html[data-sv08-preview='new'] .sv08-content {
 @media (min-width: 1280px) {
   html[data-sv08-preview='new'] nav .hidden.lg\:flex { gap: 0; }
   html[data-sv08-preview='new'] nav .hidden.lg\:flex > a { padding-inline: 10px; margin-left: 0; }
-  html[data-sv08-preview='new'] nav a > .flex-col > span:last-child { max-width: 150px; white-space: normal; font-size: 10px; }
+  html[data-sv08-preview='new'] nav a > .flex-col > span:last-child { max-width: 150px; white-space: normal; font-size: 12px; }
 }
 @media (min-width: 1024px) {
   html[data-sv08-preview='new'] #careers .grid:has(> div:nth-child(5):last-child) { grid-template-columns: repeat(6,minmax(0,1fr)); }

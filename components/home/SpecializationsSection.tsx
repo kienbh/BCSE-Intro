@@ -68,7 +68,7 @@ export default function SpecializationsSection() {
                   <p className="text-xs text-ink-4 leading-relaxed mb-3">{pickLocalized(spec.description, lang)}</p>
                   <div className="flex flex-wrap gap-1 justify-center">
                     {spec.careers.slice(0, 2).map((c) => (
-                      <span key={c} className="text-[10px] px-2 py-0.5 rounded-full bg-fill/5 text-ink-5">
+                      <span key={c} className="text-xs px-2 py-0.5 rounded-full bg-fill/5 text-ink-5">
                         {c}
                       </span>
                     ))}

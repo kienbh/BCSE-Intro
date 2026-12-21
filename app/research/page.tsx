@@ -338,7 +338,7 @@ export default function ResearchPage() {
 
           {/* 3-Lab Grid */}
           <div className="mb-14">
-            <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-5 mb-4 text-center">
+            <p className="font-mono text-xs tracking-[0.2em] uppercase text-ink-5 mb-4 text-center">
               {copy.labsEyebrow}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -364,7 +364,7 @@ export default function ResearchPage() {
                         <p className="text-xs text-ink-5 mt-0.5">{lab.fullName}</p>
                         <div className="flex items-center gap-1.5 mt-1">
                           <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${c.dot}`} />
-                          <span className="text-[10px] font-mono text-ink-5 uppercase tracking-wide">{copy.active}</span>
+                          <span className="text-xs font-mono text-ink-5 uppercase tracking-wide">{copy.active}</span>
                         </div>
                       </div>
                     </div>
@@ -377,7 +377,7 @@ export default function ResearchPage() {
                     {/* Focus tags */}
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {lab.focus.map((f) => (
-                        <span key={f} className={`text-[10px] px-2 py-0.5 rounded-full border ${c.pill}`}>{f}</span>
+                        <span key={f} className={`text-xs px-2 py-0.5 rounded-full border ${c.pill}`}>{f}</span>
                       ))}
                     </div>
 
@@ -394,7 +394,7 @@ export default function ResearchPage() {
 
           {/* Research Areas */}
           <div className="mb-2">
-            <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-5 mb-4">
+            <p className="font-mono text-xs tracking-[0.2em] uppercase text-ink-5 mb-4">
               {copy.areasEyebrow}
             </p>
           </div>
@@ -418,7 +418,7 @@ export default function ResearchPage() {
                 <p className="text-xs text-ink-5 mb-3 leading-relaxed">{areaDescription}</p>
                 <div className="flex flex-wrap gap-1">
                   {areaTopics.map((topic) => (
-                    <span key={topic} className="text-[10px] px-2 py-0.5 rounded-full bg-fill/5 text-ink-4">{topic}</span>
+                    <span key={topic} className="text-xs px-2 py-0.5 rounded-full bg-fill/5 text-ink-4">{topic}</span>
                   ))}
                 </div>
               </div>
@@ -459,17 +459,17 @@ export default function ResearchPage() {
                 <div className="text-lg font-mono font-bold text-sky-400">{pub.year}</div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-mono uppercase ${pub.type === 'journal' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded font-mono uppercase ${pub.type === 'journal' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'}`}>
                       {pub.type}
                     </span>
                     {pub.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] px-2 py-0.5 rounded font-mono uppercase bg-fill/5 text-ink-5 border border-line/10">{tag}</span>
+                      <span key={tag} className="text-xs px-2 py-0.5 rounded font-mono uppercase bg-fill/5 text-ink-5 border border-line/10">{tag}</span>
                     ))}
                   </div>
                   <p className="text-sm text-ink font-medium mb-1">{pub.title}</p>
                   <p className="text-xs text-ink-5">{pub.authors}</p>
                   <p className="text-xs text-sky-500 mt-0.5">{pub.venue}</p>
-                  {pub.keywords && <p className="text-[11px] text-ink-6 mt-1">{copy.keywords}: {pub.keywords}</p>}
+                  {pub.keywords && <p className="text-xs text-ink-6 mt-1">{copy.keywords}: {pub.keywords}</p>}
                 </div>
                 <div>
                   {pub.doi ? (
@@ -529,7 +529,7 @@ export default function ResearchPage() {
                 className={`p-6 rounded-2xl border transition-colors ${b.pinned ? 'md:col-span-2 bg-amber-500/[0.04] border-amber-500/20' : 'bg-surface-2/40 border-line/[0.06] hover:border-line/15'}`}
               >
                 {b.pinned && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase text-amber-400 mb-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-mono uppercase text-amber-400 mb-2">
                     <Pin className="w-3 h-3" /> Pinned
                   </span>
                 )}
@@ -538,7 +538,7 @@ export default function ResearchPage() {
                 <p className="text-sm text-ink-4 mb-3 leading-relaxed">{bCopy?.summary ?? b.summary}</p>
                 <div className="flex flex-wrap gap-1">
                   {b.tags.map((tag) => (
-                    <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-fill/5 text-ink-4 border border-line/10">{tag}</span>
+                    <span key={tag} className="text-xs px-2 py-0.5 rounded-full bg-fill/5 text-ink-4 border border-line/10">{tag}</span>
                   ))}
                 </div>
               </div>
@@ -580,7 +580,7 @@ export default function ResearchPage() {
                 <p className="text-xs text-ink-4 leading-relaxed mb-3">{pCopy?.summary ?? p.summary}</p>
                 <div className="flex flex-wrap gap-1">
                   {p.tags.map((tag) => (
-                    <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-fill/5 text-ink-4 border border-line/10">{tag}</span>
+                    <span key={tag} className="text-xs px-2 py-0.5 rounded-full bg-fill/5 text-ink-4 border border-line/10">{tag}</span>
                   ))}
                 </div>
               </div>
