@@ -25,6 +25,7 @@ const SPEC_COLOR: Record<string, Flow152Color> = {
   'financial-technology': 'ft',
 };
 import SectionTitle from '@/components/shared/SectionTitle';
+import MobileFold from '@/components/shared/MobileFold';
 import { Briefcase, GraduationCap, BookOpen, KeyRound } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import { pickLocalized } from '@/lib/localized';
@@ -177,8 +178,13 @@ export default function CurriculumContent() {
             </>
           )}
 
-          <h3 className="text-xl font-bold text-ink mb-6">{t('curriculum.teachingMethods')}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
+          <MobileFold
+            id="phuong-phap"
+            title={t('curriculum.teachingMethods')}
+            summary={teachingMethods.map((m) => m.title).slice(0, 2).join(' · ') + ' …'}
+          >
+          <h3 className="hidden sm:block text-xl font-bold text-ink mb-6">{t('curriculum.teachingMethods')}</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 sm:mb-16">
             {teachingMethods.map((m) => (
               <div key={m.title} className="flex gap-4 p-4 rounded-xl bg-fill/[0.02] border border-line/[0.04]">
                 <GraduationCap className="w-6 h-6 text-sky-400 flex-shrink-0 mt-0.5" />
@@ -190,7 +196,14 @@ export default function CurriculumContent() {
             ))}
           </div>
 
-          <h3 className="text-xl font-bold text-ink mb-6 flex items-center gap-2">
+          </MobileFold>
+
+          <MobileFold
+            id="doi-tac-thuc-tap"
+            title={t('curriculum.internshipPartners')}
+            summary={`${internshipPartners.partners.length} đối tác`}
+          >
+          <h3 className="hidden sm:flex text-xl font-bold text-ink mb-6 items-center gap-2">
             <Briefcase className="w-5 h-5 text-sky-400" /> {t('curriculum.internshipPartners')}
           </h3>
           <div className="p-6 rounded-2xl bg-surface-2/40 border border-line/[0.06]">
@@ -206,6 +219,7 @@ export default function CurriculumContent() {
               ))}
             </div>
           </div>
+          </MobileFold>
         </div>
       </section>
     </div>

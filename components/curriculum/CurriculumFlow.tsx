@@ -14,6 +14,7 @@
  */
 
 import { useRef } from 'react';
+import TermAccordion, { TERM_ACCORDION_CSS } from './TermAccordion';
 import {
   KIND,
   BLK,
@@ -389,7 +390,7 @@ const CFLOW_CSS = `
   .cflow.cf-printing .cf-notes { break-before: page; }
 }
 @media (prefers-reduced-motion: reduce) { .cflow * { transition: none !important; } }
-`;
+` + TERM_ACCORDION_CSS;
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 function tcText(tc: number | 'ĐK'): string {
@@ -501,13 +502,24 @@ function TermColumn({ t }: { t: Term }) {
     ? `${reqTC} TC bắt buộc`
     : 'Chỉ tự chọn';
 
+  const sumParts: string[] = [];
+  if (t.grad) sumParts.push('Tốt nghiệp · 10 TC');
+  else if (t.req.length > 0) sumParts.push(`${t.req.length} môn · ${reqTC} TC bắt buộc`);
+  if (t.opt && t.opt.length > 0) sumParts.push('tự chọn');
+  if (t.summer && t.summer.length > 0) sumParts.push('kỳ hè');
+
   return (
-    <div className="cf-term">
+    <TermAccordion
+      label={`${t.hk} · ${t.yr}`}
+      summary={sumParts.join(' + ') || headTC}
+      head={
       <div className="cf-term-head">
         <div className="yr">{t.yr}</div>
         <div className="hk">{t.hk}</div>
         <div className="tc">{headTC}</div>
       </div>
+      }
+    >
 
       {t.req.length > 0 && <div className="cf-sec-label cf-sec-req">Bắt buộc</div>}
       {t.req.map((c) => (
@@ -535,7 +547,7 @@ function TermColumn({ t }: { t: Term }) {
       )}
 
       {t.grad && <GradBoxBlock g={t.grad} />}
-    </div>
+    </TermAccordion>
   );
 }
 

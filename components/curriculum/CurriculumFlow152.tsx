@@ -18,6 +18,7 @@
  */
 
 import { useRef } from 'react';
+import TermAccordion, { TERM_ACCORDION_CSS } from './TermAccordion';
 import {
   flow152,
   electiveCatalog152,
@@ -326,7 +327,7 @@ const CSS = `
   .cflow152.cf-printing .cf-cat-col { break-inside: avoid; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { .cflow152 * { transition: none !important; } }
-`;
+` + TERM_ACCORDION_CSS;
 
 function CourseChip({ course }: { course: Flow152Course }) {
   const m = M_META[course.block];
@@ -421,6 +422,16 @@ function CreditBox({ blocks, total }: { blocks: CreditBlock[]; total?: number })
   );
 }
 
+// Tóm tắt cho nút học kỳ trên mobile: số môn / TC bắt buộc + có tự chọn/kỳ hè.
+function termSummary152(s: Flow152Term, reqTC: number): string {
+  const parts: string[] = [];
+  if (s.grad) parts.push('Khóa luận · 10 TC');
+  else if (s.required.length > 0) parts.push(`${s.required.length} môn · ${reqTC} TC bắt buộc`);
+  if (s.electives && s.electives.length > 0) parts.push('tự chọn');
+  if (s.summer && s.summer.length > 0) parts.push('kỳ hè');
+  return parts.join(' + ') || 'Chuyên ngành (tự chọn)';
+}
+
 export default function CurriculumFlow152({ creditBlocks, totalCredits, directions }: Props) {
   const sems: Flow152Term[] = flow152;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -468,7 +479,11 @@ export default function CurriculumFlow152({ creditBlocks, totalCredits, directio
           {sems.map((s, i) => {
             const reqTC = s.required.reduce((a, c) => a + c.credits, 0);
             return (
-            <div className="cf-term" key={i}>
+            <TermAccordion
+              key={i}
+              label={`${s.hk} · ${s.year}`}
+              summary={termSummary152(s, reqTC)}
+              head={
               <div className="cf-term-head">
                 <div className="yr">{s.year}</div>
                 <div className="hk">{s.hk}</div>
@@ -476,6 +491,8 @@ export default function CurriculumFlow152({ creditBlocks, totalCredits, directio
                   {s.grad ? 'Tốt nghiệp' : s.required.length > 0 ? `${s.required.length} HP · ${reqTC} TC bắt buộc` : 'Chuyên ngành (tự chọn)'}
                 </div>
               </div>
+              }
+            >
 
               {s.required.length > 0 && !s.grad && (
                 <>
@@ -536,7 +553,7 @@ export default function CurriculumFlow152({ creditBlocks, totalCredits, directio
                   ))}
                 </>
               )}
-            </div>
+            </TermAccordion>
             );
           })}
         </div>
@@ -562,12 +579,14 @@ export default function CurriculumFlow152({ creditBlocks, totalCredits, directio
           }))).map((d, i) => {
             const cvar = d.color ? (d.color === 'ft' ? 'fintech' : d.color) : null;
             return (
-              <div
+              <TermAccordion
                 className="cf-cat-col"
                 key={i}
                 style={cvar ? { ['--cat' as string]: `var(--c-${cvar})`, ['--cat-bg' as string]: `var(--c-${cvar}-bg)` } : undefined}
+                label={d.group}
+                summary={`${d.items.length} học phần`}
+                head={<h4>{d.group}</h4>}
               >
-                <h4>{d.group}</h4>
                 {'nameEN' in d && d.nameEN && <div className="cf-cat-en">{d.nameEN}</div>}
                 {'careers' in d && Array.isArray(d.careers) && d.careers.length > 0 && (
                   <div className="cf-cat-careers">
@@ -587,7 +606,7 @@ export default function CurriculumFlow152({ creditBlocks, totalCredits, directio
                     </div>
                   ))}
                 </div>
-              </div>
+              </TermAccordion>
             );
           })}
         </div>
