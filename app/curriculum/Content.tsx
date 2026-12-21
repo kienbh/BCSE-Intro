@@ -192,10 +192,15 @@ export default function CurriculumContent() {
             <Briefcase className="w-5 h-5 text-sky-400" /> {t('curriculum.internshipPartners')}
           </h3>
           <div className="p-6 rounded-2xl bg-surface-2/40 border border-line/[0.06]">
-            <p className="text-sm text-ink-4 mb-4">{internshipPartners.description}</p>
-            <div className="flex flex-wrap gap-2 mb-4">
+            <p className="text-sm text-ink-4 leading-relaxed max-w-3xl mb-6">{internshipPartners.description}</p>
+            <div className="flex flex-wrap gap-2.5">
               {internshipPartners.partners.map((p) => (
-                <span key={p} className="px-3 py-1.5 text-xs rounded-lg bg-fill/5 text-ink-4 border border-line/[0.06]">{p}</span>
+                <span
+                  key={p}
+                  className="inline-flex items-center rounded-lg border border-line/10 bg-fill/[0.04] px-3.5 py-2 text-sm font-medium text-ink-2 transition hover:border-sky-400/40 hover:text-ink"
+                >
+                  {p}
+                </span>
               ))}
             </div>
           </div>

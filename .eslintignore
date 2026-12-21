@@ -1,0 +1,3 @@
+# Third-party / vendored static assets served as-is (not part of the app bundle)
+public/services-3d/
+app/BCSE-3D/

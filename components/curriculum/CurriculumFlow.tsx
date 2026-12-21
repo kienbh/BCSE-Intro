@@ -233,13 +233,18 @@ const CFLOW_CSS = `
 .cflow .cf-branch tr.gw td { background: color-mix(in srgb, var(--gateway) 9%, transparent); }
 .cflow .cf-gwtag { display: inline-block; font-size: 8.5px; font-weight: 700; letter-spacing: .04em; background: var(--gateway); color: #fff; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
 
-.cflow .cf-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 34px; }
-.cflow .cf-note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 15px 17px; box-shadow: var(--shadow); }
-.cflow .cf-note h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
-.cflow .cf-note h3 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-.cflow .cf-note p, .cflow .cf-note li { font-size: 12.5px; color: var(--ink-soft); margin: 4px 0; }
-.cflow .cf-note ul { margin: 4px 0 0; padding-left: 18px; }
-.cflow .cf-note code { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 11.5px; color: var(--ink); background: var(--line-soft); padding: 1px 5px; border-radius: 4px; }
+.cflow .cf-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 34px; align-items: stretch; }
+.cflow .cf-note { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; box-shadow: var(--shadow); }
+/* Tiêu đề: chấm canh theo dòng đầu (align-items: baseline-ish qua flex-start + nudge), 2 dòng vẫn thẳng */
+.cflow .cf-note h3 { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; line-height: 1.35; letter-spacing: .01em; color: var(--ink); display: flex; align-items: flex-start; gap: 9px; text-wrap: balance; }
+.cflow .cf-note h3 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; margin-top: 5px; }
+.cflow .cf-note p, .cflow .cf-note li { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 8px; text-align: left; }
+.cflow .cf-note p:last-child, .cflow .cf-note li:last-child { margin-bottom: 0; }
+.cflow .cf-note ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.cflow .cf-note li { margin: 0; padding-left: 0; }
+/* dòng chuỗi học phần nối tiếp — thụt vào + chữ nhạt hơn cho dễ quét */
+.cflow .cf-note .cf-chain { display: block; margin-top: 3px; padding-left: 2px; color: var(--ink-soft); opacity: .88; font-size: 12px; }
+.cflow .cf-note code { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 11.5px; color: var(--ink); background: var(--line-soft); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
 
 .cflow .cf-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); }
 

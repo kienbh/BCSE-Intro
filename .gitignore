@@ -35,3 +35,7 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Raw GLB nguon qua lon cho git (ban -opt da commit)
+public/images/logos/sevices/glb/sv10.glb
+public/images/logos/sevices/glb/sv16.glb

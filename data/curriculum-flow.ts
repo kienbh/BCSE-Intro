@@ -603,32 +603,35 @@ export interface NoteCard {
 export const noteCards: NoteCard[] = [
   {
     dotColor: 'var(--c-nen)',
-    title: 'Nền bắt buộc phủ 2 trụ (mọi sinh viên)',
+    title: 'Nền tảng chung — hai trụ cho mọi sinh viên',
     paragraphs: [
-      'Mọi cử nhân BCSE bắt buộc học <b>cả hai trụ</b>: <b>Công nghệ phần mềm (SE)</b> và <b>Khoa học dữ liệu / Trí tuệ nhân tạo (DS/AI)</b>. Cốt lõi bắt buộc phủ hai trụ: <code>CSE3088</code> Khoa học dữ liệu, <code>CSE3090</code> Trí tuệ nhân tạo, <code>CSE3091</code> Học máy, <code>CSE3089</code> Công nghệ phần mềm, cùng ba học phần Project. <b>Dự án II</b> sinh viên thực hiện theo hướng đã chọn — <b>SE hoặc DS/AI</b>. Học sâu tích hợp trong Học máy; Thị giác máy tính &amp; NLP ở tự chọn mô đun DS/AI.',
+      'Mọi cử nhân BCSE đều học vững <b>cả hai trụ</b>: <b>Công nghệ phần mềm (SE)</b> và <b>Khoa học dữ liệu / Trí tuệ nhân tạo (DS/AI)</b>.',
+      'Cốt lõi bắt buộc: <code>CSE3088</code> Khoa học dữ liệu, <code>CSE3090</code> Trí tuệ nhân tạo, <code>CSE3091</code> Học máy, <code>CSE3089</code> Công nghệ phần mềm, cùng ba học phần Project. Ở <b>Dự án II</b>, sinh viên làm theo hướng đã chọn — SE hoặc DS/AI. Học sâu nằm trong Học máy; Thị giác máy tính và NLP ở phần tự chọn của mô đun DS/AI.',
     ],
   },
   {
     dotColor: 'var(--gateway)',
-    title: 'Khai phóng có kỷ luật',
+    title: 'Chọn hướng chuyên sâu linh hoạt',
     paragraphs: [
-      'Sinh viên tự do chọn sâu trong 5 mô đun (không ép). Ba mô đun Kỹ thuật máy tính (AIoT, Vi mạch, Fintech) phải qua <b>học phần cửa ngõ ◇</b> trước khi học chuyên sâu; hai mô đun SE và DS/AI mở tiếp từ nền — không cần cửa ngõ.',
+      'Từ nền tảng chung, sinh viên tự chọn đi sâu vào 5 mô đun định hướng.',
+      'Hai mô đun <b>SE</b> và <b>DS/AI</b> học tiếp thẳng từ nền. Ba mô đun Kỹ thuật máy tính — <b>AIoT, Vi mạch, Fintech</b> — bắt đầu bằng một <b>học phần cửa ngõ ◇</b> trước khi vào chuyên sâu.',
     ],
   },
   {
     dotColor: 'var(--gateway)',
-    title: 'Cửa ngõ (gateway) từng mô đun',
+    title: 'Học phần cửa ngõ của mỗi mô đun',
     list: [
-      '<b>AIoT:</b> <code>CSE3110</code> Phát triển ứng dụng IoT ◇ → Mạng cảm biến, LT nhúng nâng cao, Edge AI, An toàn IoT',
-      '<b>Vi mạch:</b> <code>CSE3115</code> Mạch logic và kỹ thuật số ◇ → Luận lý số → HDL → SoC → Vi mạch số',
-      '<b>Fintech:</b> <code>CSE3119</code> Công nghệ tài chính ◇ → nâng cao',
+      '<b>AIoT</b> — <code>CSE3110</code> Phát triển ứng dụng IoT ◇<br/><span class="cf-chain">→ Mạng cảm biến · Lập trình nhúng nâng cao · Edge AI · An toàn IoT</span>',
+      '<b>Vi mạch</b> — <code>CSE3115</code> Mạch logic và kỹ thuật số ◇<br/><span class="cf-chain">→ Luận lý số → HDL → SoC → Vi mạch số</span>',
+      '<b>Fintech</b> — <code>CSE3119</code> Công nghệ tài chính ◇<br/><span class="cf-chain">→ các học phần nâng cao</span>',
     ],
   },
   {
     dotColor: 'var(--grad)',
-    title: 'Đỉnh tích hợp năng lực (Master)',
+    title: 'Tích hợp năng lực đến tốt nghiệp',
     paragraphs: [
-      'Năng lực làm chủ hội tụ dần: <b>Dự án I → II → III (HK5–6–7) → Thực tập nghề nghiệp 5 TC (kỳ hè sau HK6) → Khóa luận / Dự án tốt nghiệp (HK8)</b>. Thực tập đặt ở kỳ hè để trải nghiệm nghề sớm. Mỗi Project neo hai tiêu chí bắt buộc (tác động xã hội–môi trường–bền vững; đạo đức &amp; bảo vệ dữ liệu) → PLO14, PLO15 cho 100% sinh viên (constructive alignment, AUN-QA).',
+      'Năng lực làm chủ hội tụ dần qua chuỗi dự án: <b>Dự án I → II → III</b> (HK5–6–7) → <b>Thực tập nghề nghiệp</b> 5 TC (kỳ hè sau HK6) → <b>Khóa luận / Dự án tốt nghiệp</b> (HK8). Thực tập đặt ở kỳ hè để sinh viên trải nghiệm nghề sớm.',
+      'Mỗi Project gắn hai tiêu chí bắt buộc — tác động xã hội, môi trường, bền vững; đạo đức và bảo vệ dữ liệu — bảo đảm <b>PLO14</b> và <b>PLO15</b> cho 100% sinh viên (constructive alignment, chuẩn AUN-QA).',
     ],
   },
 ];

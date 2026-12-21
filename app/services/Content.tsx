@@ -111,6 +111,22 @@ export default function ServicesContent() {
             subtitle={t('services.pageSubtitle')}
           />
 
+          {/* Chuyển chế độ xem: 2D (trang này) / 3D (dải ngân hà tương tác) */}
+          <div className="mb-4 flex justify-center">
+            <div className="inline-flex rounded-xl border border-line/10 bg-surface/60 p-0.5 text-sm">
+              <span className="rounded-lg bg-gradient-to-r from-teal-400 to-emerald-500 px-5 py-1.5 font-semibold text-slate-950">
+                2D
+              </span>
+              <a
+                href="/services-3d/"
+                className="rounded-lg px-5 py-1.5 font-semibold text-ink-4 transition hover:text-ink-2"
+                title={lang === 'vi' ? 'Xem dạng 3D tương tác' : lang === 'ja' ? '3Dインタラクティブ表示' : 'Interactive 3D view'}
+              >
+                3D ✦
+              </a>
+            </div>
+          </div>
+
           {/* View mode: theo nhóm tiện ích (mặc định) / bản đồ hành trình 4 năm */}
           <div className="mb-6 flex justify-center">
             <div className="inline-flex rounded-lg border border-line/10 bg-surface/60 p-0.5 text-xs">

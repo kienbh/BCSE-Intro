@@ -1,0 +1,306 @@
+<!doctype html><html lang="vi" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BCSE · Khung 135 tín chỉ</title><link rel="stylesheet" href="curriculum.css"><script src="curriculum.js" defer></script></head><body><nav class="flow-nav"><a href="v3.html#curriculum">← Trở về trang chủ mock</a><span>KHUNG 135 TÍN CHỈ · KẾ THỪA SƠ ĐỒ SV08</span><button id="flow-theme">Đổi sáng / tối</button></nav><main><div class="cflow"><style>
+.cflow {
+  /* Biến khung — ánh xạ về token semantic SV08 */
+  --surface: rgb(var(--surface));
+  --surface2: rgb(var(--surface-2));
+  --ink: rgb(var(--ink));
+  --ink-soft: rgb(var(--ink-5));
+  --line: rgb(var(--line) / 0.14);
+  --line-soft: rgb(var(--line) / 0.08);
+  --accent: #6E97FF;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 2px 8px rgba(0,0,0,.25);
+
+  /* Bảng màu category — LIGHT defaults (bản gốc :root) */
+  --gateway: #D9772B;
+  --c-daicuong: #6B7A99; --c-daicuong-bg: #EEF1F6;
+  --c-toan: #0891B2; --c-toan-bg: #E0F5FB;
+  --c-coso: #3B7A8C; --c-coso-bg: #E4F0F2;
+  --c-nen: #2B5CE6; --c-nen-bg: #E5ECFD;
+  --c-se: #7A56B8; --c-se-bg: #EEE7F8;
+  --c-ai: #C0392B; --c-ai-bg: #FBE9E7;
+  --c-iot: #2E8B57; --c-iot-bg: #E4F3EA;
+  --c-ic: #B8860B; --c-ic-bg: #F7EFDA;
+  --c-fintech: #1F7A8C; --c-fintech-bg: #E0F0F3;
+  --c-totnghiep: #1B2A4A; --c-totnghiep-bg: #E7EAF0;
+  --grad: #6D28D9; --grad-bg: #F3EEFC;
+  /* BB (bắt buộc) = xanh lá đậm; TC (tự chọn) = cam — LIGHT */
+  --cc-req: #167C4A; --cc-opt: #B45309;
+}
+
+/* DARK — theo hệ thống (SV08 mặc định dark khi chưa set data-theme) */
+:root:not([data-theme="light"]) .cflow {
+  --accent: #6E97FF;
+  --gateway: #E8985A;
+  --c-daicuong: #9AA6BE; --c-daicuong-bg: #212a38;
+  --c-toan: #5CC5DE; --c-toan-bg: #0C2A36;
+  --c-coso: #6BB6C7; --c-coso-bg: #1a2e33;
+  --c-nen: #6E97FF; --c-nen-bg: #1a2540;
+  --c-se: #A98FE0; --c-se-bg: #241d33;
+  --c-ai: #E8756A; --c-ai-bg: #331d1a;
+  --c-iot: #5FBE86; --c-iot-bg: #172d20;
+  --c-ic: #D6A94A; --c-ic-bg: #2d2510;
+  --c-fintech: #56AEC0; --c-fintech-bg: #16292d;
+  --c-totnghiep: #C8D1E0; --c-totnghiep-bg: #202836;
+  --grad: #B79CF5; --grad-bg: #241A40;
+  --cc-req: #52D191; --cc-opt: #F0A868;
+}
+/* DARK — data-theme tường minh */
+:root[data-theme="dark"] .cflow {
+  --accent: #6E97FF;
+  --gateway: #E8985A;
+  --c-daicuong: #9AA6BE; --c-daicuong-bg: #212a38;
+  --c-toan: #5CC5DE; --c-toan-bg: #0C2A36;
+  --c-coso: #6BB6C7; --c-coso-bg: #1a2e33;
+  --c-nen: #6E97FF; --c-nen-bg: #1a2540;
+  --c-se: #A98FE0; --c-se-bg: #241d33;
+  --c-ai: #E8756A; --c-ai-bg: #331d1a;
+  --c-iot: #5FBE86; --c-iot-bg: #172d20;
+  --c-ic: #D6A94A; --c-ic-bg: #2d2510;
+  --c-fintech: #56AEC0; --c-fintech-bg: #16292d;
+  --c-totnghiep: #C8D1E0; --c-totnghiep-bg: #202836;
+  --grad: #B79CF5; --grad-bg: #241A40;
+  --cc-req: #52D191; --cc-opt: #F0A868;
+}
+/* LIGHT — data-theme tường minh (khớp :root[data-theme="light"] bản gốc) */
+:root[data-theme="light"] .cflow {
+  --accent: #2B5CE6;
+  --gateway: #D9772B;
+  --c-daicuong: #6B7A99; --c-daicuong-bg: #EEF1F6;
+  --c-toan: #0891B2; --c-toan-bg: #E0F5FB;
+  --c-coso: #3B7A8C; --c-coso-bg: #E4F0F2;
+  --c-nen: #2B5CE6; --c-nen-bg: #E5ECFD;
+  --c-se: #7A56B8; --c-se-bg: #EEE7F8;
+  --c-ai: #C0392B; --c-ai-bg: #FBE9E7;
+  --c-iot: #2E8B57; --c-iot-bg: #E4F3EA;
+  --c-ic: #B8860B; --c-ic-bg: #F7EFDA;
+  --c-fintech: #1F7A8C; --c-fintech-bg: #E0F0F3;
+  --c-totnghiep: #1B2A4A; --c-totnghiep-bg: #E7EAF0;
+  --grad: #6D28D9; --grad-bg: #F3EEFC;
+  --cc-req: #167C4A; --cc-opt: #B45309;
+}
+
+.cflow { color: var(--ink); line-height: 1.5; }
+.cflow * { box-sizing: border-box; }
+
+.cflow .cf-header { border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 8px; }
+.cflow .cf-eyebrow { font-size: 12px; letter-spacing: .11em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 6px; }
+.cflow .cf-h1 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 6px; letter-spacing: -.01em; text-wrap: balance; }
+.cflow .cf-sub { color: var(--ink-soft); font-size: 15px; margin: 0; }
+.cflow .cf-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 13px; color: var(--ink-soft); }
+.cflow .cf-meta b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.cflow .cf-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 20px 0; }
+.cflow button.cf-tool { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 7px; padding: 7px 13px; cursor: pointer; transition: border-color .15s, background .15s; }
+.cflow button.cf-tool:hover { border-color: var(--accent); }
+.cflow button.cf-tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.cflow .cf-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 4px 0 26px; font-size: 12.5px; }
+.cflow .cf-lg { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-soft); }
+.cflow .cf-sw { width: 13px; height: 13px; border-radius: 3px; flex: none; border: 1px solid rgba(0,0,0,.12); }
+.cflow .cf-lg.gate .cf-sw { background: transparent; border: 2px solid var(--gateway); }
+
+.cflow .cf-board-scroll { overflow-x: auto; padding-bottom: 8px; }
+.cflow .cf-board { display: grid; grid-template-columns: repeat(8, minmax(155px, 1fr)); gap: 12px; min-width: 1400px; }
+.cflow .cf-term { display: flex; flex-direction: column; gap: 10px; }
+.cflow .cf-term-head { position: sticky; top: 0; text-align: center; padding: 8px 6px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); z-index: 2; }
+.cflow .cf-term-head .yr { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.cflow .cf-term-head .hk { font-size: 15px; font-weight: 700; color: var(--ink); }
+.cflow .cf-term-head .tc { font-size: 11.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+.cflow .cf-course { position: relative; background: var(--surface); border: 1px solid var(--line);
+  border-left: 4px solid var(--kc, var(--line)); border-radius: 8px; padding: 6px 8px 7px;
+  box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s, border-color .12s; }
+.cflow .cf-course:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.cflow .cf-course .code { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; color: var(--kc, var(--ink)); font-variant-numeric: tabular-nums; }
+.cflow .cf-course .name { font-size: 12px; line-height: 1.28; color: var(--ink); margin-top: 1px; }
+.cflow .cf-course .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 6px; }
+.cflow .cf-course .foot .tc { font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.cflow .cf-badge { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  padding: 2px 6px; border-radius: 4px; background: var(--kbg, var(--line-soft)); color: var(--kc, var(--ink-soft)); }
+.cflow .cf-course.gate { border-color: var(--gateway); box-shadow: 0 0 0 1px var(--gateway) inset, var(--shadow); }
+.cflow .cf-course.gate::after { content: "◇ GATEWAY"; position: absolute; top: -8px; right: 8px;
+  font-size: 8.5px; font-weight: 700; letter-spacing: .05em; background: var(--gateway); color: #fff; padding: 1px 6px; border-radius: 4px; }
+.cflow .cf-course .pre { font-size: 10.5px; color: var(--ink-soft); margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); }
+.cflow .cf-course .pre b { color: var(--kc); font-weight: 600; }
+
+.cflow .cf-sec-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 4px 8px; border-radius: 5px; margin-top: 4px; }
+.cflow .cf-sec-req { background: var(--c-nen); color: #fff; }
+.cflow .cf-sec-opt { background: transparent; color: var(--c-iot); border: 1px dashed var(--c-iot); margin-top: 10px; }
+.cflow .cf-sec-summer { background: #C62828; color: #fff; margin-top: 8px; }
+.cflow .cf-course.summer { --kc: #C62828; --kbg: #FBE3E3; border-color: #E39B9B; border-left-color: #C62828; background: #FDECEC; }
+:root:not([data-theme="light"]) .cflow .cf-course.summer { --kbg:#3A1414; border-color:#5E2626; background:#2A1414; }
+:root[data-theme="dark"] .cflow .cf-course.summer { --kbg:#3A1414; border-color:#5E2626; background:#2A1414; }
+.cflow .cf-course.summer .code, .cflow .cf-course.summer .name { color: #C62828; }
+:root:not([data-theme="light"]) .cflow .cf-course.summer .code, :root:not([data-theme="light"]) .cflow .cf-course.summer .name { color:#F08E8E; }
+:root[data-theme="dark"] .cflow .cf-course.summer .code, :root[data-theme="dark"] .cflow .cf-course.summer .name { color:#F08E8E; }
+.cflow .cf-badge.summer-b { background: #C62828; color: #fff; }
+
+.cflow .cf-grad-box { border: 1.5px solid var(--grad); background: var(--grad-bg); border-radius: 9px; padding: 8px 10px 10px; margin-top: 4px; display: flex; flex-direction: column; gap: 7px; }
+.cflow .cf-grad-box .gh { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--grad); }
+.cflow .cf-grad-box .gh small { display: block; font-weight: 600; font-size: 10px; letter-spacing: 0; text-transform: none; color: var(--ink-soft); margin-top: 2px; }
+.cflow .cf-pa { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--grad); border-radius: 7px; padding: 6px 8px; }
+.cflow .cf-pa .pa-tag { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: var(--grad); padding: 1px 6px; border-radius: 4px; display: inline-block; margin-bottom: 4px; }
+.cflow .cf-pa .pa-nm { font-size: 12px; color: var(--ink); line-height: 1.3; margin-top: 1px; }
+.cflow .cf-pa .pa-nm b { color: var(--grad); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cflow .cf-pa .pa-tc { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.cflow .cf-pa .pa-cond { font-size: 10.5px; color: var(--ink-soft); margin-top: 4px; }
+.cflow .cf-grad-or { text-align: center; font-size: 10px; font-weight: 800; color: var(--grad); letter-spacing: .1em; }
+.cflow .cf-grad-rule { font-size: 10.5px; line-height: 1.42; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; display:flex; flex-direction:column; gap:2px; }
+.cflow .cf-grad-rule b { color: var(--grad); font-weight: 700; }
+
+.cflow .cf-opt-group { background: var(--c-iot-bg); border: 1px dashed var(--line); border-left: 3px solid var(--c-iot); border-radius: 7px; padding: 6px 9px; }
+.cflow .cf-opt-grp-name { font-size: 10.5px; font-weight: 700; color: var(--c-iot); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 3px; }
+.cflow .cf-opt-grp-name.gate { color: var(--gateway); }
+.cflow .cf-opt-item { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--ink); padding: 1px 0; }
+.cflow .cf-opt-item .opt-tc { color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cflow .cf-opt-item .mod { color: var(--gateway); font-weight: 700; }
+
+.cflow .cf-tag-req, .cflow .cf-tag-opt { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 1px 5px; border-radius: 3px; margin-bottom: 4px; }
+.cflow .cf-tag-req { background: var(--c-nen); color: #fff; }
+.cflow .cf-tag-opt { background: transparent; color: var(--ink-soft); border: 1px dashed var(--ink-soft); }
+
+.cflow .cf-strip { margin-top: 16px; background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); }
+.cflow .cf-strip h3 { margin: 0 0 10px; font-size: 12.5px; display: flex; align-items: center; gap: 8px; font-weight: 700; flex-wrap: wrap; }
+.cflow .cf-strip h3 span.note { font-weight: 400; color: var(--ink-soft); }
+.cflow .cf-dc-scroll { overflow-x: auto; }
+.cflow .cf-dc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.cflow .cf-dc-col { background: var(--c-daicuong-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.cflow .cf-dc-h { font-size: 11.5px; font-weight: 700; color: var(--c-daicuong); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
+.cflow .cf-dc-i { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; margin: 2px 0; }
+.cflow .cf-dc-i b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 1180px){ .cflow .cf-dc-grid { min-width: 960px; } }
+
+.cflow .cf-branches { margin-top: 40px; }
+.cflow .cf-branches > h2 { font-size: 18px; margin: 0 0 6px; letter-spacing: -.01em; text-align: center; }
+.cflow .cf-branch-scroll { overflow-x: auto; padding-bottom: 6px; }
+.cflow .cf-branch-clusters { display: grid; grid-template-columns: 2fr 3fr; gap: 22px; min-width: 1180px; align-items: start; }
+.cflow .cf-cluster { min-width: 0; }
+.cflow .cf-cluster-title { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #fff; padding: 8px 13px; border-radius: 8px; margin-bottom: 11px; line-height: 1.32; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow); }
+.cflow .cf-cluster-title .ct-badge { font-size: 9px; font-weight: 800; letter-spacing: .05em; background: rgba(255,255,255,.22); padding: 2px 7px; border-radius: 4px; white-space: nowrap; flex: none; }
+.cflow .cf-cluster-title.core { background: var(--c-nen); }
+.cflow .cf-cluster-title.gate { background: var(--gateway); }
+.cflow .cf-cluster-grid { display: grid; gap: 12px; align-items: start; }
+.cflow .cf-branch { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--bc, var(--accent)); border-radius: 10px; padding: 0; box-shadow: var(--shadow); overflow: hidden; }
+.cflow .cf-branch-head { padding: 10px 12px 9px; background: var(--bbg, var(--surface)); }
+.cflow .cf-branch-head .bn { font-size: 12px; font-weight: 700; color: var(--bc); line-height: 1.25; }
+.cflow .cf-branch-head .bd { font-size: 10px; color: var(--ink-soft); margin-top: 3px; line-height: 1.3; }
+.cflow .cf-branch table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.cflow .cf-branch td { padding: 4px 12px; border-top: 1px solid var(--line-soft); vertical-align: top; }
+.cflow .cf-branch td.c { font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; width: 1%; }
+.cflow .cf-branch td.n { color: var(--ink); line-height: 1.28; }
+.cflow .cf-branch td.u { text-align: right; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cflow .cf-branch tr.gw td { background: color-mix(in srgb, var(--gateway) 9%, transparent); }
+.cflow .cf-gwtag { display: inline-block; font-size: 8.5px; font-weight: 700; letter-spacing: .04em; background: var(--gateway); color: #fff; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+
+.cflow .cf-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 34px; }
+.cflow .cf-note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 15px 17px; box-shadow: var(--shadow); }
+.cflow .cf-note h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
+.cflow .cf-note h3 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.cflow .cf-note p, .cflow .cf-note li { font-size: 12.5px; color: var(--ink-soft); margin: 4px 0; }
+.cflow .cf-note ul { margin: 4px 0 0; padding-left: 18px; }
+.cflow .cf-note code { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 11.5px; color: var(--ink); background: var(--line-soft); padding: 1px 5px; border-radius: 4px; }
+
+.cflow .cf-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); }
+
+/* ── Hộp tích lũy tín chỉ theo khối (đóng khung rõ ràng cho SV) ─────────── */
+.cflow .cf-credits { border: 1.5px solid var(--accent); border-radius: 11px; padding: 12px 14px 13px;
+  margin: 18px 0 26px; background: color-mix(in srgb, var(--accent) 5%, var(--surface)); box-shadow: var(--shadow); }
+.cflow .cf-credits .cc-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--accent); margin: 0 0 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cflow .cf-credits .cc-total { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0; text-transform: none; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cflow .cf-credits .cc-total .cc-tot-n { color: var(--ink); font-weight: 800; }
+.cflow .cf-credits .cc-total .cc-tot-n b { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; }
+/* chú giải BB / TC ở tiêu đề */
+.cflow .cf-credits .cc-key { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; }
+.cflow .cf-credits .cc-key .kdot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+.cflow .cf-credits .cc-key.req { color: var(--cc-req); }
+.cflow .cf-credits .cc-key.req .kdot { background: var(--cc-req); }
+.cflow .cf-credits .cc-key.opt { color: var(--cc-opt); }
+.cflow .cf-credits .cc-key.opt .kdot { background: var(--cc-opt); border: 1px dashed var(--cc-opt); background: transparent; }
+.cflow .cf-cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+/* Ô tô màu theo thành phần I / II / III — nhìn ra 3 nhóm mà vẫn giữ lưới gọn */
+.cflow .cf-cc-cell { border: 1px solid var(--line); border-left: 4px solid var(--gc, var(--accent)); border-radius: 8px;
+  padding: 7px 10px 8px; background: color-mix(in srgb, var(--gc, var(--accent)) 6%, var(--surface)); }
+.cflow .cf-cc-cell .cc-code { font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--gc, var(--accent)); font-variant-numeric: tabular-nums; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.cflow .cf-cc-cell .cc-code .cc-tot { font-size: 15px; font-weight: 800; color: var(--ink); }
+.cflow .cf-cc-cell .cc-code .cc-tot small { font-size: 9px; font-weight: 600; color: var(--ink-soft); }
+.cflow .cf-cc-cell .cc-name { font-size: 11px; font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.25; }
+.cflow .cf-cc-cell .cc-split { display: flex; gap: 5px; margin-top: 6px; }
+.cflow .cf-cc-cell .cc-pill { flex: 1; border-radius: 6px; padding: 3px 6px; text-align: center; line-height: 1.1; }
+.cflow .cf-cc-cell .cc-pill .pn { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; display: block; }
+.cflow .cf-cc-cell .cc-pill .pl { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.cflow .cf-cc-cell .cc-pill.req { background: color-mix(in srgb, var(--cc-req) 16%, transparent); color: var(--cc-req); }
+.cflow .cf-cc-cell .cc-pill.opt { background: transparent; color: var(--cc-opt); border: 1px dashed var(--cc-opt); }
+.cflow .cf-cc-cell .cc-detail { font-size: 9px; color: var(--ink-soft); margin-top: 5px; line-height: 1.3; }
+
+/* ── Chỉ hiển thị khi IN (tiêu đề mỗi trang PDF) ──────────────────────── */
+.cflow .cf-print-only { display: none; }
+
+/* ── IN / XUẤT PDF — 4 kỳ / trang, A4 ngang ──────────────────────────── */
+@media print {
+  /* CHỐNG TRANG TRẮNG THỪA: visibility:hidden vẫn chiếm chiều cao -> mọi phần
+     KHÔNG chứa sơ đồ đang in đều display:none để chiều cao tài liệu co lại. */
+  body.cflow-printing *:not(:has(.cflow.cf-printing)):not(.cflow.cf-printing):not(.cflow.cf-printing *) {
+    display: none !important;
+  }
+  body.cflow-printing,
+  body.cflow-printing :has(.cflow.cf-printing) {
+    display: block !important; height: auto !important; min-height: 0 !important;
+    margin: 0 !important; padding: 0 !important; background: #fff !important;
+  }
+  body.cflow-printing .cflow.cf-printing {
+    position: static !important; width: 100% !important;
+    padding: 0 !important; margin: 0 !important; background: #fff !important;
+  }
+}
+@page { size: A4 landscape; margin: 7mm; }
+
+@media print {
+  .cflow.cf-printing { color: #000 !important; }
+  .cflow.cf-printing .cf-toolbar { display: none !important; }
+  .cflow.cf-printing .cf-print-only { display: block; }
+
+  /* Header gọn lại khi in */
+  .cflow.cf-printing .cf-header { border-color: #000; padding-bottom: 8px; margin-bottom: 6px; }
+  .cflow.cf-printing .cf-h1 { font-size: 17px; }
+  .cflow.cf-printing .cf-sub { font-size: 11px; }
+  .cflow.cf-printing .cf-meta { font-size: 10px; margin-top: 6px; gap: 4px 14px; }
+  .cflow.cf-printing .cf-legend { font-size: 9px; gap: 4px 10px; margin: 4px 0 8px; }
+
+  /* Hộp tín chỉ: nền trắng, viền in rõ */
+  .cflow.cf-printing .cf-credits { border-color: #444; background: #fff; box-shadow: none; margin: 8px 0 10px; break-inside: avoid; }
+  .cflow.cf-printing .cf-cc-cell { border-color: #999; background: #fff; box-shadow: none; }
+
+  /* BOARD: 4 cột / trang. In 2 trang, mỗi trang 4 kỳ. */
+  .cflow.cf-printing .cf-board-scroll { overflow: visible !important; }
+  .cflow.cf-printing .cf-board {
+    display: grid !important; grid-template-columns: repeat(4, 1fr) !important;
+    min-width: 0 !important; width: 100% !important; gap: 7px !important;
+    align-items: start;
+  }
+  /* Kỳ 5 (phần tử thứ 5) bắt đầu TRANG MỚI -> 1-4 ở trang 1, 5-8 ở trang 2 */
+  .cflow.cf-printing .cf-term:nth-child(5) { break-before: page; }
+  /* Nhãn "trang 2/2" chèn trước kỳ 5 */
+  .cflow.cf-printing .cf-term { break-inside: avoid; }
+
+  .cflow.cf-printing .cf-course,
+  .cflow.cf-printing .cf-term-head,
+  .cflow.cf-printing .cf-note,
+  .cflow.cf-printing .cf-branch,
+  .cflow.cf-printing .cf-strip { box-shadow: none !important; }
+  .cflow.cf-printing .cf-course { break-inside: avoid; }
+  .cflow.cf-printing .cf-term-head { position: static !important; }
+
+  /* Strip đại cương + mô đun + note: mỗi cụm sang trang mới, không cắt giữa */
+  .cflow.cf-printing .cf-strip { break-before: page; break-inside: avoid; margin-top: 0; }
+  .cflow.cf-printing .cf-branches { break-before: page; }
+  .cflow.cf-printing .cf-branch-scroll { overflow: visible !important; }
+  .cflow.cf-printing .cf-branch-clusters { min-width: 0 !important; }
+  .cflow.cf-printing .cf-dc-scroll { overflow: visible !important; }
+  .cflow.cf-printing .cf-dc-grid { min-width: 0 !important; }
+  .cflow.cf-printing .cf-notes { break-before: page; }
+}
+@media (prefers-reduced-motion: reduce) { .cflow * { transition: none !important; } }
+</style><header class="cf-header"><p class="cf-eyebrow">Sơ đồ tiến trình đào tạo · Curriculum Flowchart</p><h1 class="cf-h1">Khoa học và Kỹ thuật Máy tính — BCSE 2026</h1><p class="cf-sub">Computer Science and Engineering · Mã ngành 7480101 · Trường Đại học Việt Nhật (VJU), ĐHQGHN</p><div class="cf-meta"><span>Tổng tín chỉ tích lũy: <b>135</b></span><span>Thời gian: <b>4 năm / 8 học kỳ</b></span><span>Cấu trúc: <b>3 thành phần (QĐ 2690 / Mẫu 952)</b></span><span>Định hướng: <b>ỨNG DỤNG — khai phóng, nền SE + Data/AI, 5 mô đun</b></span></div></header><div class="cf-credits"><p class="cc-title"><span>Tích lũy tín chỉ theo khối học phần</span><span class="cc-total"><span class="cc-tot-n">Tổng: <b>135</b> TC</span><span class="cc-key req"><span class="kdot"></span> Bắt buộc 107</span><span class="cc-key opt"><span class="kdot"></span> Tự chọn 28</span></span></p><div class="cf-cc-grid"><div class="cf-cc-cell" style="--gc:var(--c-daicuong)"><div class="cc-code"><span>I.1</span><span class="cc-tot">26 <small>TC</small></span></div><div class="cc-name">Khối ĐHQGHN</div><div class="cc-split"><div class="cc-pill req"><span class="pn">26</span><span class="pl">Bắt buộc</span></div><div class="cc-pill opt"><span class="pn">0</span><span class="pl">Tự chọn</span></div></div><div class="cc-detail">Lý luận chính trị + Tiếng Anh + Nhập môn ĐHQGHN</div></div><div class="cf-cc-cell" style="--gc:var(--c-daicuong)"><div class="cc-code"><span>I.2</span><span class="cc-tot">15 <small>TC</small></span></div><div class="cc-name">Đại cương ĐHVN</div><div class="cc-split"><div class="cc-pill req"><span class="pn">7</span><span class="pl">Bắt buộc</span></div><div class="cc-pill opt"><span class="pn">8</span><span class="pl">Tự chọn</span></div></div><div class="cc-detail">Bắt buộc 7 + Tự chọn 8 (nhóm A–E, tự do)</div></div><div class="cf-cc-cell" style="--gc:var(--c-daicuong)"><div class="cc-code"><span>I.3</span><span class="cc-tot">20 <small>TC</small></span></div><div class="cc-name">Toán &amp; KH cơ bản</div><div class="cc-split"><div class="cc-pill req"><span class="pn">20</span><span class="pl">Bắt buộc</span></div><div class="cc-pill opt"><span class="pn">0</span><span class="pl">Tự chọn</span></div></div><div class="cc-detail">Giải tích, ĐSTT, Vật lý, Toán rời rạc, XS–TK, Nhập môn lập trình (cơ sở ngành II.1.1)</div></div><div class="cf-cc-cell" style="--gc:var(--c-nen)"><div class="cc-code"><span>II.1</span><span class="cc-tot">18 <small>TC</small></span></div><div class="cc-name">Cơ sở ngành</div><div class="cc-split"><div class="cc-pill req"><span class="pn">16</span><span class="pl">Bắt buộc</span></div><div class="cc-pill opt"><span class="pn">2</span><span class="pl">Tự chọn</span></div></div><div class="cc-detail">Bắt buộc 16 + Ngoại ngữ chuyên ngành 2 (chọn 1)</div></div><div class="cf-cc-cell" style="--gc:var(--c-nen)"><div class="cc-code"><span>II.2</span><span class="cc-tot">35 <small>TC</small></span></div><div class="cc-name">Cốt lõi ngành</div><div class="cc-split"><div class="cc-pill req"><span class="pn">17</span><span class="pl">Bắt buộc</span></div><div class="cc-pill opt"><span class="pn">18</span><span class="pl">Tự chọn</span></div></div><div class="cc-detail">Cốt lõi bắt buộc 17 + tự chọn 5 mô đun ≥18</div></div><div class="cf-cc-cell" style="--gc:var(--c-nen)"><div class="cc-code"><span>II.3</span><span class="cc-tot">10 <small>TC</small></span></div><div class="cc-name">Tốt nghiệp</div><div class="cc-split"><div class="cc-pill req"><span class="pn">10</span><span class="pl">Bắt buộc</span></div><div class="cc-pill opt"><span class="pn">0</span><span class="pl">Tự chọn</span></div></div><div class="cc-detail">Khóa luận hoặc Dự án TN + 2 chuyên đề</div></div><div class="cf-cc-cell" style="--gc:#C62828"><div class="cc-code"><span>III</span><span class="cc-tot">11 <small>TC</small></span></div><div class="cc-name">Thực tập &amp; trải nghiệm</div><div class="cc-split"><div class="cc-pill req"><span class="pn">11</span><span class="pl">Bắt buộc</span></div><div class="cc-pill opt"><span class="pn">0</span><span class="pl">Tự chọn</span></div></div><div class="cc-detail">Dự án I/II/III (6) + Thực tập nghề nghiệp (5)</div></div></div></div><div class="cf-toolbar"><button class="cf-tool" type="button">⎙ In / Xuất PDF</button></div><div class="cf-legend" aria-label="Chú giải màu"><span class="cf-lg"><span class="cf-sw" style="background:var(--c-daicuong)"></span>I.1–I.2 · Đại cương</span><span class="cf-lg"><span class="cf-sw" style="background:var(--c-toan)"></span>I.3 · Toán &amp; KHCB</span><span class="cf-lg"><span class="cf-sw" style="background:var(--c-coso)"></span>II.1 · Cơ sở ngành</span><span class="cf-lg"><span class="cf-sw" style="background:var(--c-nen)"></span>II.2 · Cốt lõi bắt buộc</span><span class="cf-lg"><span class="cf-sw" style="background:var(--c-ai)"></span>Mô đun DS/AI</span><span class="cf-lg"><span class="cf-sw" style="background:var(--c-se)"></span>Mô đun SE</span><span class="cf-lg"><span class="cf-sw" style="background:var(--c-iot)"></span>Mô đun AIoT</span><span class="cf-lg"><span class="cf-sw" style="background:var(--c-ic)"></span>Mô đun Vi mạch</span><span class="cf-lg"><span class="cf-sw" style="background:var(--c-fintech)"></span>Mô đun Fintech</span><span class="cf-lg"><span class="cf-sw" style="background:var(--grad)"></span>II.3 · Tốt nghiệp (2 phương án)</span><span class="cf-lg"><span class="cf-sw" style="background:#C62828"></span>III · Thực tập (kỳ hè)</span><span class="cf-lg"><span class="cf-tag-req" style="margin:0">Bắt buộc</span> mọi SV học</span><span class="cf-lg"><span class="cf-tag-opt" style="margin:0">Tự chọn</span> theo mô đun</span><span class="cf-lg gate"><span class="cf-sw"></span>Cửa ngõ (bắt buộc nếu theo mô đun)</span></div><div class="cf-board-scroll"><div class="cf-board"><div class="cf-term"><div class="cf-term-head"><div class="yr">Năm 1</div><div class="hk">Học kỳ 1</div><div class="tc">20 TC bắt buộc</div></div><div class="cf-sec-label cf-sec-req">Bắt buộc</div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">PHI1006</div><div class="name">Triết học Mác–Lênin</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">I.1</span></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">VNU1001</div><div class="name">Nhập môn công nghệ số &amp; ứng dụng AI</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">I.1</span></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">FLF1107</div><div class="name">Tiếng Anh B1</div><div class="foot"><span class="tc">5 TC</span><span class="cf-badge">I.1</span></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">VJU2031</div><div class="name">Tiếng Nhật sơ cấp 1</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">I.2</span></div></div><div class="cf-course" style="--kc:var(--c-toan);--kbg:var(--c-toan-bg)"><div class="code">VJU2002</div><div class="name">Giải tích 1</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.3</span></div></div><div class="cf-course" style="--kc:var(--c-toan);--kbg:var(--c-toan-bg)"><div class="code">VJU2005</div><div class="name">Vật lý 1</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.3</span></div></div><div class="cf-course" style="--kc:var(--c-toan);--kbg:var(--c-toan-bg)"><div class="code">CSE3080</div><div class="name">Nhập môn lập trình</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.3</span></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">—</div><div class="name">Giáo dục thể chất</div><div class="foot"><span class="tc">điều kiện</span><span class="cf-badge">ĐK</span></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">—</div><div class="name">Kỹ năng bổ trợ</div><div class="foot"><span class="tc">điều kiện</span><span class="cf-badge">ĐK</span></div></div><div class="cf-sec-label cf-sec-opt">Tự chọn</div><div class="cf-opt-group"><div class="cf-opt-grp-name">Tự chọn I.2.2 — Nhóm A–E (tự do)</div><div class="cf-opt-item"><span class="opt-nm">1 học phần (2 TC) · tự do chọn nhóm A–E</span></div></div></div><div class="cf-term"><div class="cf-term-head"><div class="yr">Năm 1</div><div class="hk">Học kỳ 2</div><div class="tc">19 TC bắt buộc</div></div><div class="cf-sec-label cf-sec-req">Bắt buộc</div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">PEC1008</div><div class="name">Kinh tế chính trị Mác–Lênin</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.1</span></div><div class="pre">Tiên quyết: <b>PHI1006</b></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">FLF1108</div><div class="name">Tiếng Anh B2</div><div class="foot"><span class="tc">5 TC</span><span class="cf-badge">I.1</span></div><div class="pre">Tiên quyết: <b>FLF1107</b></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">VJU2032</div><div class="name">Tiếng Nhật sơ cấp 2</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.2</span></div><div class="pre">Tiên quyết: <b>VJU2031</b></div></div><div class="cf-course" style="--kc:var(--c-toan);--kbg:var(--c-toan-bg)"><div class="code">CSE3001</div><div class="name">Giải tích 2</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">I.3</span></div></div><div class="cf-course" style="--kc:var(--c-toan);--kbg:var(--c-toan-bg)"><div class="code">VJU2030</div><div class="name">Đại số tuyến tính 2</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">I.3</span></div></div><div class="cf-course" style="--kc:var(--c-toan);--kbg:var(--c-toan-bg)"><div class="code">VJU2006</div><div class="name">Vật lý 2</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.3</span></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">THL1057</div><div class="name">Nhà nước và pháp luật đại cương</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.1</span></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">—</div><div class="name">Giáo dục thể chất</div><div class="foot"><span class="tc">điều kiện</span><span class="cf-badge">ĐK</span></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">—</div><div class="name">Kỹ năng bổ trợ</div><div class="foot"><span class="tc">điều kiện</span><span class="cf-badge">ĐK</span></div></div><div class="cf-sec-label cf-sec-opt">Tự chọn</div><div class="cf-opt-group"><div class="cf-opt-grp-name">Tự chọn I.2.2 — Nhóm A–E (tự do)</div><div class="cf-opt-item"><span class="opt-nm">1 học phần (2 TC)</span></div></div><div class="cf-sec-label cf-sec-summer">☀ Kỳ hè (sau HK2)</div><div class="cf-course summer"><div class="code">—</div><div class="name">Giáo dục quốc phòng – an ninh</div><div class="foot"><span class="tc">điều kiện</span><span class="cf-badge summer-b">KỲ HÈ</span></div></div></div><div class="cf-term"><div class="cf-term-head"><div class="yr">Năm 2</div><div class="hk">Học kỳ 3</div><div class="tc">14 TC bắt buộc</div></div><div class="cf-sec-label cf-sec-req">Bắt buộc</div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">PHI1002</div><div class="name">Chủ nghĩa xã hội khoa học</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.1</span></div><div class="pre">Tiên quyết: <b>PHI1006</b></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">VJU2001</div><div class="name">Phương pháp luận nghiên cứu khoa học</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.2</span></div></div><div class="cf-course" style="--kc:var(--c-toan);--kbg:var(--c-toan-bg)"><div class="code">CSE3079</div><div class="name">Toán rời rạc</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">I.3</span></div></div><div class="cf-course" style="--kc:var(--c-toan);--kbg:var(--c-toan-bg)"><div class="code">CSE3013</div><div class="name">Xác suất – Thống kê</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">I.3</span></div></div><div class="cf-course" style="--kc:var(--c-coso);--kbg:var(--c-coso-bg)"><div class="code">CSE3083</div><div class="name">Cấu trúc dữ liệu và giải thuật</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">II.1</span></div></div><div class="cf-course" style="--kc:var(--c-coso);--kbg:var(--c-coso-bg)"><div class="code">CSE3086</div><div class="name">Phương pháp số</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">II.1</span></div></div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">—</div><div class="name">Giáo dục thể chất</div><div class="foot"><span class="tc">điều kiện</span><span class="cf-badge">ĐK</span></div></div><div class="cf-sec-label cf-sec-opt">Tự chọn</div><div class="cf-opt-group"><div class="cf-opt-grp-name">Tự chọn I.2.2 — Nhóm A–E (tự do)</div><div class="cf-opt-item"><span class="opt-nm">1–2 học phần (2–4 TC)</span></div></div></div><div class="cf-term"><div class="cf-term-head"><div class="yr">Năm 2</div><div class="hk">Học kỳ 4</div><div class="tc">11 TC bắt buộc</div></div><div class="cf-sec-label cf-sec-req">Bắt buộc</div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">HIS1001</div><div class="name">Lịch sử Đảng Cộng sản Việt Nam</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.1</span></div></div><div class="cf-course" style="--kc:var(--c-coso);--kbg:var(--c-coso-bg)"><div class="code">CSE3082</div><div class="name">Lập trình hướng đối tượng</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">II.1</span></div></div><div class="cf-course" style="--kc:var(--c-coso);--kbg:var(--c-coso-bg)"><div class="code">CSE3084</div><div class="name">Kiến trúc máy tính</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">II.1</span></div></div><div class="cf-course" style="--kc:var(--c-coso);--kbg:var(--c-coso-bg)"><div class="code">CSE3081</div><div class="name">Nhập môn cơ sở dữ liệu</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">II.1</span></div></div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE3089</div><div class="name">Công nghệ phần mềm</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">II.2</span></div></div><div class="cf-sec-label cf-sec-opt">Tự chọn</div><div class="cf-opt-group"><div class="cf-opt-grp-name">Tự chọn I.2.2 — Nhóm A–E (tự do)</div><div class="cf-opt-item"><span class="opt-nm">1–2 học phần (2–4 TC)</span></div></div><div class="cf-opt-group"><div class="cf-opt-grp-name">Tự chọn — Ngoại ngữ chuyên ngành (II.1) · chọn 1 học phần</div><div class="cf-opt-item"><span class="opt-nm">CSE3016 Tiếng Anh chuyên ngành</span><span class="opt-tc">2 TC</span></div><div class="cf-opt-item"><span class="opt-nm">CSE3017 Tiếng Nhật chuyên ngành</span><span class="opt-tc">2 TC</span></div></div><div class="cf-opt-group"><div class="cf-opt-grp-name gate">◇ Cửa ngõ mô đun định hướng — chọn 1–2 học phần</div><div class="cf-opt-item"><span class="opt-nm">◇ CSE3110 Phát triển ứng dụng IoT · <span class="mod">AIoT</span></span><span class="opt-tc">3 TC</span></div><div class="cf-opt-item"><span class="opt-nm">◇ CSE3115 Mạch logic và kỹ thuật số · <span class="mod">Vi mạch</span></span><span class="opt-tc">3 TC</span></div><div class="cf-opt-item"><span class="opt-nm">◇ CSE3119 Công nghệ tài chính · <span class="mod">Fintech</span></span><span class="opt-tc">3 TC</span></div></div></div><div class="cf-term"><div class="cf-term-head"><div class="yr">Năm 3</div><div class="hk">Học kỳ 5</div><div class="tc">13 TC bắt buộc</div></div><div class="cf-sec-label cf-sec-req">Bắt buộc</div><div class="cf-course" style="--kc:var(--c-daicuong);--kbg:var(--c-daicuong-bg)"><div class="code">POL1001</div><div class="name">Tư tưởng Hồ Chí Minh</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">I.1</span></div></div><div class="cf-course" style="--kc:var(--c-coso);--kbg:var(--c-coso-bg)"><div class="code">CSE3030</div><div class="name">Mạng máy tính và truyền thông</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">II.1</span></div></div><div class="cf-course" style="--kc:var(--c-coso);--kbg:var(--c-coso-bg)"><div class="code">CSE3085</div><div class="name">Nguyên lý hệ điều hành</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">II.1</span></div></div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE3087</div><div class="name">Lập trình nâng cao</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">II.2</span></div></div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE3090</div><div class="name">Trí tuệ nhân tạo</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">II.2</span></div></div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE4003</div><div class="name">Dự án I — củng cố nền tảng chung</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">III</span></div></div><div class="cf-sec-label cf-sec-opt">Tự chọn</div><div class="cf-opt-group"><div class="cf-opt-grp-name">Tự chọn cốt lõi — (3–6 TC)</div><div class="cf-opt-item"><span class="opt-nm">Hướng SE (Web, Mobile, Cloud…)</span></div></div><div class="cf-opt-group"><div class="cf-opt-grp-name gate">◇ Cửa ngõ mô đun định hướng — chọn 1–2 học phần</div><div class="cf-opt-item"><span class="opt-nm">◇ CSE3110 Phát triển ứng dụng IoT · <span class="mod">AIoT</span></span><span class="opt-tc">3 TC</span></div><div class="cf-opt-item"><span class="opt-nm">◇ CSE3115 Mạch logic và kỹ thuật số · <span class="mod">Vi mạch</span></span><span class="opt-tc">3 TC</span></div><div class="cf-opt-item"><span class="opt-nm">◇ CSE3119 Công nghệ tài chính · <span class="mod">Fintech</span></span><span class="opt-tc">3 TC</span></div></div></div><div class="cf-term"><div class="cf-term-head"><div class="yr">Năm 3</div><div class="hk">Học kỳ 6</div><div class="tc">13 TC bắt buộc</div></div><div class="cf-sec-label cf-sec-req">Bắt buộc</div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE3088</div><div class="name">Khoa học dữ liệu</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">II.2</span></div></div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE3091</div><div class="name">Học máy</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">II.2</span></div></div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE3093</div><div class="name">Phân tích và thiết kế hệ thống</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">II.2</span></div></div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE4004</div><div class="name">Dự án II — đào sâu định hướng (SE / DS·AI)</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">III</span></div></div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE3092</div><div class="name">An ninh thông tin</div><div class="foot"><span class="tc">3 TC</span><span class="cf-badge">II.2</span></div></div><div class="cf-sec-label cf-sec-opt">Tự chọn</div><div class="cf-opt-group"><div class="cf-opt-grp-name">Tự chọn cốt lõi — (3–6 TC)</div><div class="cf-opt-item"><span class="opt-nm">Hướng AI (Thị giác MT, NLP, Học tăng cường…)</span></div><div class="cf-opt-item"><span class="opt-nm">Trong 5 mô đun, tùy định hướng</span></div></div><div class="cf-sec-label cf-sec-summer">☀ Kỳ hè (sau HK6)</div><div class="cf-course summer"><div class="code">CSE4006</div><div class="name">Thực tập nghề nghiệp</div><div class="foot"><span class="tc">5 TC</span><span class="cf-badge summer-b">KỲ HÈ</span></div></div></div><div class="cf-term"><div class="cf-term-head"><div class="yr">Năm 4</div><div class="hk">Học kỳ 7</div><div class="tc">2 TC bắt buộc</div></div><div class="cf-sec-label cf-sec-req">Bắt buộc</div><div class="cf-course" style="--kc:var(--c-nen);--kbg:var(--c-nen-bg)"><div class="code">CSE4005</div><div class="name">Dự án III — bước đệm tốt nghiệp</div><div class="foot"><span class="tc">2 TC</span><span class="cf-badge">III</span></div></div><div class="cf-sec-label cf-sec-opt">Tự chọn</div><div class="cf-opt-group"><div class="cf-opt-grp-name">Tự chọn cốt lõi — 12 TC (4 học phần)</div><div class="cf-opt-item"><span class="opt-nm">Chọn 4 học phần trong 5 mô đun định hướng</span></div></div></div><div class="cf-term"><div class="cf-term-head"><div class="yr">Năm 4</div><div class="hk">Học kỳ 8</div><div class="tc">10 TC · tốt nghiệp</div></div><div class="cf-grad-box"><div class="gh">Tốt nghiệp · 10 TC</div><div class="cf-grad-rule"><div><b>GPA tích lũy 6 kỳ ≥ 3,0:</b> chọn Phương án 1 hoặc 2</div><div><b>GPA < 3,0:</b> chọn Phương án 2</div></div><div class="cf-pa"><span class="pa-tag">Phương án 1</span><div class="pa-nm"><b>CSE4050</b><br/>Khóa luận tốt nghiệp <span class="pa-tc">(10 TC)</span></div></div><div class="cf-grad-or">— HOẶC —</div><div class="cf-pa"><span class="pa-tag">Phương án 2</span><div class="pa-nm"><b>CSE4051</b><br/>Dự án tốt nghiệp<span class="pa-tc"> (4 TC)</span></div><div class="pa-nm"><b>CSE4007</b><br/>Chuyên đề TN: Phát triển phần mềm<span class="pa-tc"> (3 TC)</span></div><div class="pa-nm"><b>CSE4008</b><br/>Chuyên đề TN: Dữ liệu và trí tuệ nhân tạo<span class="pa-tc"> (3 TC)</span></div><div class="pa-cond">Hai chuyên đề tốt nghiệp có tên cố định (QA chốt 07/9)</div></div></div></div></div></div><div class="cf-strip"><h3><span class="cf-sw" style="width:13px;height:13px;border-radius:3px;background:var(--c-daicuong)"></span> Tự chọn I.2.2 — Đại cương VJU (Nhóm A–E) <span class="note">· tích lũy 8 TC (4 học phần × 2 TC), rải Năm 1–2 · tự do chọn nhóm A–E</span></h3><div class="cf-dc-scroll"><div class="cf-dc-grid"><div class="cf-dc-col"><div class="cf-dc-h">A · Khoa học bền vững</div><div class="cf-dc-i"><b>VJU2011</b> Khoa học Trái đất</div><div class="cf-dc-i"><b>VJU2012</b> KH toàn cầu &amp; môi trường</div><div class="cf-dc-i"><b>VJU2013</b> Phát triển &amp; Năng lượng ở Châu Á</div><div class="cf-dc-i"><b>VJU2014</b> KH cơ bản về biến đổi khí hậu</div><div class="cf-dc-i"><b>VJU2015</b> Thực phẩm, nước &amp; sức khỏe</div><div class="cf-dc-i"><b>VJU2016</b> An ninh &amp; phát triển bền vững</div><div class="cf-dc-i"><b>VJU2017</b> KH, Công nghệ &amp; Xã hội</div></div><div class="cf-dc-col"><div class="cf-dc-h">B · Toàn cầu hóa &amp; Khoa học xã hội</div><div class="cf-dc-i"><b>VJU2018</b> Toàn cầu hóa &amp; Khu vực hóa</div><div class="cf-dc-i"><b>VJU2019</b> Phát triển quốc tế &amp; Khu vực</div><div class="cf-dc-i"><b>VJU2020</b> Tôn giáo, Văn hóa &amp; Xã hội</div><div class="cf-dc-i"><b>VJU2021</b> Luật &amp; Xã hội</div><div class="cf-dc-i"><b>VJU2022</b> Quản trị kinh doanh</div><div class="cf-dc-i"><b>VJU2033</b> Hệ thống pháp luật Việt Nam</div><div class="cf-dc-i"><b>VJU2035</b> Nhập môn kinh tế học</div><div class="cf-dc-i"><b>VJU2036</b> Xã hội học đại cương</div><div class="cf-dc-i"><b>MNS2006</b> Khoa học quản lý</div></div><div class="cf-dc-col"><div class="cf-dc-h">C · Nghiên cứu Nhật Bản</div><div class="cf-dc-i"><b>VJU2024</b> Văn hóa &amp; lịch sử Nhật Bản</div><div class="cf-dc-i"><b>VJU2025</b> Kinh doanh Nhật–Việt</div><div class="cf-dc-i"><b>VJU2026</b> Hệ thống pháp luật Nhật Bản</div><div class="cf-dc-i"><b>VJU2027</b> So sánh xã hội Nhật–Việt</div><div class="cf-dc-i"><b>VJU2028</b> So sánh Việt–Nhật</div><div class="cf-dc-i"><b>VJU2029</b> Giảng dạy tiếng Nhật</div><div class="cf-dc-i"><b>VJU2044</b> Các vấn đề đương đại ở Đông Á</div></div><div class="cf-dc-col"><div class="cf-dc-h">D · Khoa học thông tin</div><div class="cf-dc-i"><b>AET2013</b> Phân tích dữ liệu khoa học</div><div class="cf-dc-i"><b>INE1052</b> Kinh tế lượng</div><div class="cf-dc-i"><b>VJU2050</b> Thuật toán</div><div class="cf-dc-i"><b>VJU2051</b> Mô phỏng toán học</div><div class="cf-dc-i"><b>VJU2052</b> Khoa học thông tin</div></div><div class="cf-dc-col"><div class="cf-dc-h">E · Tư duy học thuật &amp; nghiên cứu</div><div class="cf-dc-i"><b>VJU2034</b> Viết học thuật</div><div class="cf-dc-i"><b>VJU2045</b> Giới thiệu về thí nghiệm trong KH&amp;KT</div><div class="cf-dc-i"><b>VJU2046</b> AI, tri thức &amp; đạo đức học thuật</div><div class="cf-dc-i"><b>VJU2047</b> Phân tích dữ liệu liên ngành</div><div class="cf-dc-i"><b>VJU2048</b> Tư duy tính toán &amp; lập trình</div><div class="cf-dc-i"><b>VJU2049</b> Khám phá liên ngành</div></div></div></div></div><section class="cf-branches"><h2>Khối tự chọn cốt lõi — 5 mô đun định hướng</h2><div class="cf-branch-scroll"><div class="cf-branch-clusters"><div class="cf-cluster"><div class="cf-cluster-title core"><span>SE &amp; DS/AI — mở tiếp từ nền</span><span class="ct-badge">KHÔNG cửa ngõ</span></div><div class="cf-cluster-grid" style="grid-template-columns:repeat(2, minmax(0,1fr))"><div class="cf-branch" style="--bc:var(--c-ai);--bbg:var(--c-ai-bg)"><div class="cf-branch-head"><div class="bn">DS / AI — Khoa học dữ liệu &amp; Trí tuệ nhân tạo</div><div class="bd">Mở tiếp từ nền bắt buộc — không cần cửa ngõ.</div></div><table><tbody><tr class=""><td class="c">CSE3094</td><td class="n">Kỹ nghệ AI và MLOps</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3096</td><td class="n">Thị giác máy tính</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3098</td><td class="n">Xử lý ngôn ngữ tự nhiên</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3099</td><td class="n">Học tăng cường</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3100</td><td class="n">Học máy trên đồ thị</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3095</td><td class="n">Tính toán song song</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3097</td><td class="n">Vận trù học</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3101</td><td class="n">Khoa học nhận thức</td><td class="u">3 TC</td></tr></tbody></table></div><div class="cf-branch" style="--bc:var(--c-se);--bbg:var(--c-se-bg)"><div class="cf-branch-head"><div class="bn">SE — Công nghệ phần mềm</div><div class="bd">Mở tiếp từ nền bắt buộc — không cần cửa ngõ.</div></div><table><tbody><tr class=""><td class="c">CSE3102</td><td class="n">Phát triển ứng dụng Web</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3103</td><td class="n">Phát triển ứng dụng di động</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3104</td><td class="n">Phát triển ứng dụng nâng cao</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3105</td><td class="n">Điện toán đám mây</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3106</td><td class="n">Tương tác người – máy</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3107</td><td class="n">Đánh giá hiệu năng hệ thống</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3108</td><td class="n">Đảm bảo chất lượng phần mềm</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3109</td><td class="n">Lập trình với trí tuệ nhân tạo</td><td class="u">3 TC</td></tr></tbody></table></div></div></div><div class="cf-cluster"><div class="cf-cluster-title gate"><span>AIoT · Vi mạch · Fintech — Kỹ thuật máy tính &amp; liên ngành</span><span class="ct-badge">◇ QUA CỬA NGÕ</span></div><div class="cf-cluster-grid" style="grid-template-columns:repeat(3, minmax(0,1fr))"><div class="cf-branch" style="--bc:var(--c-iot);--bbg:var(--c-iot-bg)"><div class="cf-branch-head"><div class="bn">AIoT — Trí tuệ nhân tạo vạn vật</div><div class="bd">Qua cửa ngõ CSE3110 trước khi học chuyên sâu.</div></div><table><tbody><tr class="gw"><td class="c">CSE3110</td><td class="n">Phát triển ứng dụng IoT<span class="cf-gwtag">◇ CỬA NGÕ</span></td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3111</td><td class="n">Mạng cảm biến không dây</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3112</td><td class="n">Lập trình nhúng nâng cao (RTOS/STM32)</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3113</td><td class="n">Điện toán biên và AIoT (Edge AI)</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3114</td><td class="n">An toàn hệ thống nhúng và IoT</td><td class="u">3 TC</td></tr></tbody></table></div><div class="cf-branch" style="--bc:var(--c-ic);--bbg:var(--c-ic-bg)"><div class="cf-branch-head"><div class="bn">Vi mạch — Thiết kế vi mạch (IC Design)</div><div class="bd">Qua cửa ngõ CSE3115 trước khi học chuyên sâu.</div></div><table><tbody><tr class="gw"><td class="c">CSE3115</td><td class="n">Mạch logic và kỹ thuật số<span class="cf-gwtag">◇ CỬA NGÕ</span></td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3116</td><td class="n">Thiết kế luận lý số (FPGA)</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3117</td><td class="n">Thiết kế hệ thống số với HDL</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3118</td><td class="n">Thiết kế hệ thống SoC</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3078</td><td class="n">Thiết kế vi mạch số</td><td class="u">3 TC</td></tr></tbody></table></div><div class="cf-branch" style="--bc:var(--c-fintech);--bbg:var(--c-fintech-bg)"><div class="cf-branch-head"><div class="bn">Fintech — Công nghệ tài chính</div><div class="bd">Qua cửa ngõ CSE3119 trước khi học chuyên sâu.</div></div><table><tbody><tr class="gw"><td class="c">CSE3119</td><td class="n">Công nghệ tài chính<span class="cf-gwtag">◇ CỬA NGÕ</span></td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3120</td><td class="n">Quản lý và phân tích dữ liệu tài chính</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3055</td><td class="n">Công nghệ tài chính và ứng dụng</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3121</td><td class="n">Học máy trong kinh tế và tài chính</td><td class="u">3 TC</td></tr><tr class=""><td class="c">CSE3122</td><td class="n">Mật mã ứng dụng và an toàn giao dịch</td><td class="u">3 TC</td></tr></tbody></table></div></div></div></div></div></section><div class="cf-notes"><div class="cf-note"><h3><span class="dot" style="background:var(--c-nen)"></span>Nền bắt buộc phủ 2 trụ (mọi sinh viên)</h3><p>Mọi cử nhân BCSE bắt buộc học <b>cả hai trụ</b>: <b>Công nghệ phần mềm (SE)</b> và <b>Khoa học dữ liệu / Trí tuệ nhân tạo (DS/AI)</b>. Cốt lõi bắt buộc phủ hai trụ: <code>CSE3088</code> Khoa học dữ liệu, <code>CSE3090</code> Trí tuệ nhân tạo, <code>CSE3091</code> Học máy, <code>CSE3089</code> Công nghệ phần mềm, cùng ba học phần Project. <b>Dự án II</b> sinh viên thực hiện theo hướng đã chọn — <b>SE hoặc DS/AI</b>. Học sâu tích hợp trong Học máy; Thị giác máy tính &amp; NLP ở tự chọn mô đun DS/AI.</p></div><div class="cf-note"><h3><span class="dot" style="background:var(--gateway)"></span>Khai phóng có kỷ luật</h3><p>Sinh viên tự do chọn sâu trong 5 mô đun (không ép). Ba mô đun Kỹ thuật máy tính (AIoT, Vi mạch, Fintech) phải qua <b>học phần cửa ngõ ◇</b> trước khi học chuyên sâu; hai mô đun SE và DS/AI mở tiếp từ nền — không cần cửa ngõ.</p></div><div class="cf-note"><h3><span class="dot" style="background:var(--gateway)"></span>Cửa ngõ (gateway) từng mô đun</h3><ul><li><b>AIoT:</b> <code>CSE3110</code> Phát triển ứng dụng IoT ◇ → Mạng cảm biến, LT nhúng nâng cao, Edge AI, An toàn IoT</li><li><b>Vi mạch:</b> <code>CSE3115</code> Mạch logic và kỹ thuật số ◇ → Luận lý số → HDL → SoC → Vi mạch số</li><li><b>Fintech:</b> <code>CSE3119</code> Công nghệ tài chính ◇ → nâng cao</li></ul></div><div class="cf-note"><h3><span class="dot" style="background:var(--grad)"></span>Đỉnh tích hợp năng lực (Master)</h3><p>Năng lực làm chủ hội tụ dần: <b>Dự án I → II → III (HK5–6–7) → Thực tập nghề nghiệp 5 TC (kỳ hè sau HK6) → Khóa luận / Dự án tốt nghiệp (HK8)</b>. Thực tập đặt ở kỳ hè để trải nghiệm nghề sớm. Mỗi Project neo hai tiêu chí bắt buộc (tác động xã hội–môi trường–bền vững; đạo đức &amp; bảo vệ dữ liệu) → PLO14, PLO15 cho 100% sinh viên (constructive alignment, AUN-QA).</p></div></div><footer class="cf-footer">Khung điều chỉnh 2026 — <b>135 tín chỉ</b>, ban hành theo <b>Quyết định số 1278/QĐ-ĐHVN ngày 03/9/2026</b> của Hiệu trưởng Trường Đại học Việt Nhật (mã học phần theo Phụ lục Quyết định). Học phần tự chọn hiển thị đại diện theo mô đun; danh mục đầy đủ xem Phụ lục. Lộ trình là <b>gợi ý chuẩn</b> — sinh viên điều chỉnh theo tư vấn học tập.</footer></div></main></body></html>

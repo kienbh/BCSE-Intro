@@ -1,0 +1,8 @@
+:root{color-scheme:dark;--bg:8 15 28;--surface:17 29 46;--surface-2:24 39 57;--ink:237 243 250;--ink-5:172 187 205;--line:220 231 242;--fill:255 255 255}
+:root[data-theme=light]{color-scheme:light;--bg:248 250 252;--surface:255 255 255;--surface-2:239 244 249;--ink:15 23 42;--ink-5:71 85 105;--line:15 23 42;--fill:15 23 42}
+*{box-sizing:border-box}body{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font:16px/1.6 'Segoe UI',Arial,sans-serif}main{max-width:1600px;margin:auto;padding:32px}a{color:inherit;text-underline-offset:4px}.flow-nav{padding:18px 32px;border-bottom:1px solid rgb(var(--line)/.2);display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:14px}.flow-nav span{font-size:11px;letter-spacing:1px;color:rgb(var(--ink-5))}.flow-nav button{font:inherit;padding:10px 16px;background:rgb(var(--surface));color:inherit;border:1px solid rgb(var(--line)/.4);border-radius:5px;cursor:pointer}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #dba952;outline-offset:4px}.cflow .cf-board-scroll,.cflow152 .cf-board-scroll{max-width:100%}.cflow .cf-tool,.cflow152 .cf-tool{min-height:44px}
+/* Bridge RGB channel tokens to component colors without self-referential variables. */
+main{--bridge-surface:rgb(var(--surface));--bridge-ink:rgb(var(--ink));--bridge-line:rgb(var(--line)/.14);--bridge-line-soft:rgb(var(--line)/.08)}
+main .cflow,main .cflow152{--surface:var(--bridge-surface);--ink:var(--bridge-ink);--line:var(--bridge-line);--line-soft:var(--bridge-line-soft)}
+@media(max-width:650px){main{padding:22px 14px}.flow-nav{padding:14px;gap:14px;flex-wrap:wrap}.flow-nav span{order:3;width:100%}}
+@media print{.flow-nav{display:none}body{background:white}main{max-width:none;padding:0}}
