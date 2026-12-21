@@ -123,16 +123,11 @@ export const terms: Term[] = [
       { code: 'FLF1107', name: 'Tiếng Anh B1', tc: 5, k: 'dc' },
       { code: 'VJU2031', name: 'Tiếng Nhật sơ cấp 1', tc: 3, k: 'dc' },
       { code: 'VJU2002', name: 'Giải tích 1', tc: 2, k: 'toan' },
+      { code: 'VJU2030', name: 'Đại số tuyến tính 2', tc: 3, k: 'toan' },
       { code: 'VJU2005', name: 'Vật lý 1', tc: 2, k: 'toan' },
       { code: 'CSE3080', name: 'Nhập môn lập trình', tc: 2, k: 'toan' },
       { code: '—', name: 'Giáo dục thể chất', tc: 'ĐK', k: 'dc' },
       { code: '—', name: 'Kỹ năng bổ trợ', tc: 'ĐK', k: 'dc' },
-    ],
-    opt: [
-      {
-        grp: 'Tự chọn I.2.2 — Nhóm A–E (tự do)',
-        items: [{ mark: '', name: '1 học phần (2 TC) · tự do chọn nhóm A–E', tc: '' }],
-      },
     ],
   },
   {
@@ -140,19 +135,18 @@ export const terms: Term[] = [
     hk: 'Học kỳ 2',
     req: [
       { code: 'PEC1008', name: 'Kinh tế chính trị Mác–Lênin', tc: 2, k: 'dc', pre: 'PHI1006' },
+      { code: 'THL1057', name: 'Nhà nước và pháp luật đại cương', tc: 2, k: 'dc' },
       { code: 'FLF1108', name: 'Tiếng Anh B2', tc: 5, k: 'dc', pre: 'FLF1107' },
       { code: 'VJU2032', name: 'Tiếng Nhật sơ cấp 2', tc: 2, k: 'dc', pre: 'VJU2031' },
       { code: 'CSE3001', name: 'Giải tích 2', tc: 3, k: 'toan' },
-      { code: 'VJU2030', name: 'Đại số tuyến tính 2', tc: 3, k: 'toan' },
       { code: 'VJU2006', name: 'Vật lý 2', tc: 2, k: 'toan' },
-      { code: 'THL1057', name: 'Nhà nước và pháp luật đại cương', tc: 2, k: 'dc' },
       { code: '—', name: 'Giáo dục thể chất', tc: 'ĐK', k: 'dc' },
       { code: '—', name: 'Kỹ năng bổ trợ', tc: 'ĐK', k: 'dc' },
     ],
     opt: [
       {
         grp: 'Tự chọn I.2.2 — Nhóm A–E (tự do)',
-        items: [{ mark: '', name: '1 học phần (2 TC)', tc: '' }],
+        items: [{ mark: '', name: '1–2 học phần (2–4 tín chỉ)', tc: '' }],
       },
     ],
     summerLabel: '☀ Kỳ hè (sau HK2)',
@@ -166,8 +160,9 @@ export const terms: Term[] = [
       { code: 'VJU2001', name: 'Phương pháp luận nghiên cứu khoa học', tc: 2, k: 'dc' },
       { code: 'CSE3079', name: 'Toán rời rạc', tc: 3, k: 'toan' },
       { code: 'CSE3013', name: 'Xác suất – Thống kê', tc: 3, k: 'toan' },
-      { code: 'CSE3083', name: 'Cấu trúc dữ liệu và giải thuật', tc: 2, k: 'cs' },
       { code: 'CSE3086', name: 'Phương pháp số', tc: 2, k: 'cs' },
+      { code: 'CSE3083', name: 'Cấu trúc dữ liệu và giải thuật', tc: 2, k: 'cs' },
+      { code: 'CSE3082', name: 'Lập trình hướng đối tượng', tc: 2, k: 'cs' },
       { code: '—', name: 'Giáo dục thể chất', tc: 'ĐK', k: 'dc' },
     ],
     opt: [
@@ -182,7 +177,7 @@ export const terms: Term[] = [
     hk: 'Học kỳ 4',
     req: [
       { code: 'HIS1001', name: 'Lịch sử Đảng Cộng sản Việt Nam', tc: 2, k: 'dc' },
-      { code: 'CSE3082', name: 'Lập trình hướng đối tượng', tc: 2, k: 'cs' },
+
       { code: 'CSE3084', name: 'Kiến trúc máy tính', tc: 3, k: 'cs' },
       { code: 'CSE3081', name: 'Nhập môn cơ sở dữ liệu', tc: 2, k: 'cs' },
       { code: 'CSE3089', name: 'Công nghệ phần mềm', tc: 2, k: 'nen' },
@@ -193,14 +188,14 @@ export const terms: Term[] = [
         items: [{ mark: '', name: '1–2 học phần (2–4 TC)', tc: '' }],
       },
       {
-        grp: 'Tự chọn — Ngoại ngữ chuyên ngành (II.1) · chọn 1 học phần',
+        grp: 'Tự chọn — Ngoại ngữ chuyên ngành (II.1.2) · chọn 1 học phần',
         items: [
           { mark: 'CSE3016', name: 'Tiếng Anh chuyên ngành', tc: '2 TC' },
           { mark: 'CSE3017', name: 'Tiếng Nhật chuyên ngành', tc: '2 TC' },
         ],
       },
       {
-        grp: '◇ Cửa ngõ mô đun định hướng — chọn 1–2 học phần',
+        grp: '◇ Cửa ngõ mô đun II.2.2 — chọn 1–2 học phần',
         items: [
           { mark: '◇ CSE3110', name: 'Phát triển ứng dụng IoT · ', mod: 'AIoT', tc: '3 TC' },
           { mark: '◇ CSE3115', name: 'Mạch logic và kỹ thuật số · ', mod: 'Vi mạch', tc: '3 TC' },
@@ -222,11 +217,11 @@ export const terms: Term[] = [
     ],
     opt: [
       {
-        grp: 'Tự chọn cốt lõi — (3–6 TC)',
+        grp: 'Tự chọn II.2.2 — (3–6 TC)',
         items: [{ mark: '', name: 'Hướng SE (Web, Mobile, Cloud…)', tc: '' }],
       },
       {
-        grp: '◇ Cửa ngõ mô đun định hướng — chọn 1–2 học phần',
+        grp: '◇ Cửa ngõ mô đun II.2.2 — chọn 1–2 học phần',
         items: [
           { mark: '◇ CSE3110', name: 'Phát triển ứng dụng IoT · ', mod: 'AIoT', tc: '3 TC' },
           { mark: '◇ CSE3115', name: 'Mạch logic và kỹ thuật số · ', mod: 'Vi mạch', tc: '3 TC' },
@@ -248,7 +243,7 @@ export const terms: Term[] = [
     summer: [{ code: 'CSE4006', name: 'Thực tập nghề nghiệp', tc: 5 }],
     opt: [
       {
-        grp: 'Tự chọn cốt lõi — (3–6 TC)',
+        grp: 'Tự chọn II.2.2 — (3–6 TC)',
         items: [
           { mark: '', name: 'Hướng AI (Thị giác MT, NLP, Học tăng cường…)', tc: '' },
           { mark: '', name: 'Trong 5 mô đun, tùy định hướng', tc: '' },
@@ -262,7 +257,7 @@ export const terms: Term[] = [
     req: [{ code: 'CSE4005', name: 'Dự án III — bước đệm tốt nghiệp', tc: 2, k: 'nen' }],
     opt: [
       {
-        grp: 'Tự chọn cốt lõi — 12 TC (4 học phần)',
+        grp: 'Tự chọn II.2.2 — 12 TC (4 học phần)',
         items: [{ mark: '', name: 'Chọn 4 học phần trong 5 mô đun định hướng', tc: '' }],
       },
     ],
@@ -386,7 +381,7 @@ export const branches: Branch[] = [
   {
     key: 'ai',
     name: 'DS / AI — Khoa học dữ liệu & Trí tuệ nhân tạo',
-    desc: 'Mở tiếp từ nền bắt buộc — không cần cửa ngõ.',
+    desc: 'Không cần học phần cửa ngõ.',
     gate: null,
     courses: [
       ['CSE3094', 'Kỹ nghệ AI và MLOps', '3 TC'],
@@ -402,7 +397,7 @@ export const branches: Branch[] = [
   {
     key: 'se',
     name: 'SE — Công nghệ phần mềm',
-    desc: 'Mở tiếp từ nền bắt buộc — không cần cửa ngõ.',
+    desc: 'Không cần học phần cửa ngõ.',
     gate: null,
     courses: [
       ['CSE3102', 'Phát triển ứng dụng Web', '3 TC'],
@@ -418,7 +413,7 @@ export const branches: Branch[] = [
   {
     key: 'iot',
     name: 'AIoT — Trí tuệ nhân tạo vạn vật',
-    desc: 'Qua cửa ngõ CSE3110 trước khi học chuyên sâu.',
+    desc: 'Cửa ngõ: CSE3110.',
     gate: 'CSE3110',
     courses: [
       ['CSE3110', 'Phát triển ứng dụng IoT', '3 TC'],
@@ -431,7 +426,7 @@ export const branches: Branch[] = [
   {
     key: 'ic',
     name: 'Vi mạch — Thiết kế vi mạch (IC Design)',
-    desc: 'Qua cửa ngõ CSE3115 trước khi học chuyên sâu.',
+    desc: 'Cửa ngõ: CSE3115.',
     gate: 'CSE3115',
     courses: [
       ['CSE3115', 'Mạch logic và kỹ thuật số', '3 TC'],
@@ -444,7 +439,7 @@ export const branches: Branch[] = [
   {
     key: 'ft',
     name: 'Fintech — Công nghệ tài chính',
-    desc: 'Qua cửa ngõ CSE3119 trước khi học chuyên sâu.',
+    desc: 'Cửa ngõ: CSE3119.',
     gate: 'CSE3119',
     courses: [
       ['CSE3119', 'Công nghệ tài chính', '3 TC'],
@@ -469,37 +464,37 @@ export const BLK: Record<string, string> = {
   VNU1001: 'I.1',
   FLF1107: 'I.1',
   FLF1108: 'I.1',
-  VJU2031: 'I.2',
-  VJU2032: 'I.2',
-  VJU2001: 'I.2',
-  VJU2002: 'I.3',
-  CSE3001: 'I.3',
-  VJU2030: 'I.3',
-  CSE3079: 'I.3',
-  CSE3013: 'I.3',
-  VJU2005: 'I.3',
-  VJU2006: 'I.3',
-  CSE3080: 'I.3',
-  CSE3081: 'II.1',
-  CSE3082: 'II.1',
-  CSE3083: 'II.1',
-  CSE3030: 'II.1',
-  CSE3084: 'II.1',
-  CSE3085: 'II.1',
-  CSE3086: 'II.1',
-  CSE3016: 'II.1',
-  CSE3017: 'II.1',
-  CSE3087: 'II.2',
-  CSE3088: 'II.2',
-  CSE3089: 'II.2',
-  CSE3090: 'II.2',
-  CSE3091: 'II.2',
-  CSE3092: 'II.2',
-  CSE3093: 'II.2',
-  CSE4003: 'III',
-  CSE4004: 'III',
-  CSE4005: 'III',
-  CSE4006: 'III',
+  VJU2031: 'I.2.1',
+  VJU2032: 'I.2.1',
+  VJU2001: 'I.2.1',
+  VJU2002: 'II.1.1',
+  CSE3001: 'II.1.1',
+  VJU2030: 'II.1.1',
+  CSE3079: 'II.1.1',
+  CSE3013: 'II.1.1',
+  VJU2005: 'II.1.1',
+  VJU2006: 'II.1.1',
+  CSE3080: 'II.1.1',
+  CSE3081: 'II.1.2',
+  CSE3082: 'II.1.2',
+  CSE3083: 'II.1.2',
+  CSE3030: 'II.1.2',
+  CSE3084: 'II.1.2',
+  CSE3085: 'II.1.2',
+  CSE3086: 'II.1.2',
+  CSE3016: 'II.1.2',
+  CSE3017: 'II.1.2',
+  CSE3087: 'II.2.1',
+  CSE3088: 'II.2.1',
+  CSE3089: 'II.2.1',
+  CSE3090: 'II.2.1',
+  CSE3091: 'II.2.1',
+  CSE3092: 'II.2.1',
+  CSE3093: 'II.2.1',
+  CSE4003: 'III.1',
+  CSE4004: 'III.1',
+  CSE4005: 'III.1',
+  CSE4006: 'III.1',
 };
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -552,7 +547,7 @@ export const headerContent = {
 
 /** Một mục chú giải. `swatch` = biến màu (var) hoặc hex; hoặc dạng tag/gate. */
 export interface LegendItem {
-  kind: 'swatch' | 'tagReq' | 'tagOpt' | 'gate';
+  kind: 'swatch' | 'tagReq' | 'tagOpt' | 'gate' | 'summer';
   /** màu ô (chỉ dùng cho kind 'swatch') */
   color?: string;
   /** phần văn bản trước (label chính) */
@@ -563,16 +558,16 @@ export interface LegendItem {
 
 export const legendItems: LegendItem[] = [
   { kind: 'swatch', color: 'var(--c-daicuong)', text: 'I.1–I.2 · Đại cương' },
-  { kind: 'swatch', color: 'var(--c-toan)', text: 'I.3 · Toán & KHCB' },
-  { kind: 'swatch', color: 'var(--c-coso)', text: 'II.1 · Cơ sở ngành' },
-  { kind: 'swatch', color: 'var(--c-nen)', text: 'II.2 · Cốt lõi bắt buộc' },
+  { kind: 'swatch', color: 'var(--c-toan)', text: 'II.1.1 · Toán & KHCB' },
+  { kind: 'swatch', color: 'var(--c-coso)', text: 'II.1.2 · Cơ sở ngành' },
+  { kind: 'swatch', color: 'var(--c-nen)', text: 'II.2.1 · Cốt lõi bắt buộc' },
   { kind: 'swatch', color: 'var(--c-ai)', text: 'Mô đun DS/AI' },
   { kind: 'swatch', color: 'var(--c-se)', text: 'Mô đun SE' },
   { kind: 'swatch', color: 'var(--c-iot)', text: 'Mô đun AIoT' },
   { kind: 'swatch', color: 'var(--c-ic)', text: 'Mô đun Vi mạch' },
   { kind: 'swatch', color: 'var(--c-fintech)', text: 'Mô đun Fintech' },
-  { kind: 'swatch', color: 'var(--grad)', text: 'II.3 · Tốt nghiệp (2 phương án)' },
-  { kind: 'swatch', color: '#C62828', text: 'III · Thực tập (kỳ hè)' },
+  { kind: 'swatch', color: 'var(--grad)', text: 'III.2 · Tốt nghiệp (2 phương án)' },
+  { kind: 'summer', text: 'III.1 · Thực tập (kỳ hè)' },
   { kind: 'tagReq', text: 'Bắt buộc', suffix: 'mọi SV học' },
   { kind: 'tagOpt', text: 'Tự chọn', suffix: 'theo mô đun' },
   { kind: 'gate', text: 'Cửa ngõ (bắt buộc nếu theo mô đun)' },
@@ -583,11 +578,11 @@ export const stripHeading = {
   swatchColor: 'var(--c-daicuong)',
   main: 'Tự chọn I.2.2 — Đại cương VJU (Nhóm A–E)',
   note:
-    '· tích lũy 8 TC (4 học phần × 2 TC), rải Năm 1–2 · tự do chọn nhóm A–E',
+    '· tích lũy đủ 8 TC toàn khóa; bổ sung phần còn thiếu ở các kỳ sau',
 };
 
 export const branchesSection = {
-  h2: 'Khối tự chọn cốt lõi — 5 mô đun định hướng',
+  h2: 'II.2.2 · Tự chọn cốt lõi — 5 mô đun định hướng',
 };
 
 /** Note card. `bodyHtml` giữ inline <b>/<code> để render qua dangerouslySetInnerHTML. */
@@ -603,23 +598,23 @@ export interface NoteCard {
 export const noteCards: NoteCard[] = [
   {
     dotColor: 'var(--c-nen)',
-    title: 'Nền tảng chung — hai trụ cho mọi sinh viên',
+    title: 'Hai trụ kiến thức chung',
     paragraphs: [
-      'Mọi cử nhân BCSE đều học vững <b>cả hai trụ</b>: <b>Công nghệ phần mềm (SE)</b> và <b>Khoa học dữ liệu / Trí tuệ nhân tạo (DS/AI)</b>.',
-      'Cốt lõi bắt buộc: <code>CSE3088</code> Khoa học dữ liệu, <code>CSE3090</code> Trí tuệ nhân tạo, <code>CSE3091</code> Học máy, <code>CSE3089</code> Công nghệ phần mềm, cùng ba học phần Project. Ở <b>Dự án II</b>, sinh viên làm theo hướng đã chọn — SE hoặc DS/AI. Học sâu nằm trong Học máy; Thị giác máy tính và NLP ở phần tự chọn của mô đun DS/AI.',
+      'Mọi sinh viên học cả <b>Công nghệ phần mềm (SE)</b> và <b>Khoa học dữ liệu &amp; AI (DS/AI)</b> trong khối II.2.1.',
+      'Dự án I–III thuộc III.1. Ở Dự án II, chọn hướng SE hoặc DS/AI. Học sâu nằm trong Học máy; Thị giác máy tính và NLP là tự chọn.',
     ],
   },
   {
     dotColor: 'var(--gateway)',
-    title: 'Chọn hướng chuyên sâu linh hoạt',
+    title: 'Chọn mô đun',
     paragraphs: [
-      'Từ nền tảng chung, sinh viên tự chọn đi sâu vào 5 mô đun định hướng.',
-      'Hai mô đun <b>SE</b> và <b>DS/AI</b> học tiếp thẳng từ nền. Ba mô đun Kỹ thuật máy tính — <b>AIoT, Vi mạch, Fintech</b> — bắt đầu bằng một <b>học phần cửa ngõ ◇</b> trước khi vào chuyên sâu.',
+      'Tích lũy ít nhất <b>18 TC tự chọn</b> từ 5 mô đun (II.2.2).',
+      'SE và DS/AI không có cửa ngõ. AIoT, Vi mạch và Fintech cần học môn cửa ngõ trước khi học chuyên sâu.',
     ],
   },
   {
     dotColor: 'var(--gateway)',
-    title: 'Học phần cửa ngõ của mỗi mô đun',
+    title: 'Ba học phần cửa ngõ',
     list: [
       '<b>AIoT</b> — <code>CSE3110</code> Phát triển ứng dụng IoT ◇<br/><span class="cf-chain">→ Mạng cảm biến · Lập trình nhúng nâng cao · Edge AI · An toàn IoT</span>',
       '<b>Vi mạch</b> — <code>CSE3115</code> Mạch logic và kỹ thuật số ◇<br/><span class="cf-chain">→ Luận lý số → HDL → SoC → Vi mạch số</span>',
@@ -628,13 +623,13 @@ export const noteCards: NoteCard[] = [
   },
   {
     dotColor: 'var(--grad)',
-    title: 'Tích hợp năng lực đến tốt nghiệp',
+    title: 'Từ dự án đến tốt nghiệp',
     paragraphs: [
-      'Năng lực làm chủ hội tụ dần qua chuỗi dự án: <b>Dự án I → II → III</b> (HK5–6–7) → <b>Thực tập nghề nghiệp</b> 5 TC (kỳ hè sau HK6) → <b>Khóa luận / Dự án tốt nghiệp</b> (HK8). Thực tập đặt ở kỳ hè để sinh viên trải nghiệm nghề sớm.',
-      'Mỗi Project gắn hai tiêu chí bắt buộc — tác động xã hội, môi trường, bền vững; đạo đức và bảo vệ dữ liệu — bảo đảm <b>PLO14</b> và <b>PLO15</b> cho 100% sinh viên (constructive alignment, chuẩn AUN-QA).',
+      '<b>HK5–7:</b> Dự án I–III. <b>Hè sau HK6:</b> thực tập 5 TC. <b>HK8:</b> khóa luận hoặc dự án tốt nghiệp kèm 2 chuyên đề.',
+      'Mỗi dự án đánh giá tác động xã hội, môi trường và tính bền vững, cùng đạo đức và bảo vệ dữ liệu (PLO14–15).',
     ],
   },
 ];
 
 export const footerHtml =
-  'Khung điều chỉnh 2026 — <b>135 tín chỉ</b>, ban hành theo <b>Quyết định số 1278/QĐ-ĐHVN ngày 03/9/2026</b> của Hiệu trưởng Trường Đại học Việt Nhật (mã học phần theo Phụ lục Quyết định). Học phần tự chọn hiển thị đại diện theo mô đun; danh mục đầy đủ xem Phụ lục. Lộ trình là <b>gợi ý chuẩn</b> — sinh viên điều chỉnh theo tư vấn học tập.';
+  '<p><b>Căn cứ:</b> Khung 135 TC theo Quyết định 1278/QĐ-ĐHVN ngày 03/9/2026 của Hiệu trưởng Trường Đại học Việt Nhật. Mã học phần và danh mục tự chọn đầy đủ xem tại Phụ lục.</p><p><b>Cách đọc:</b> Sơ đồ gợi ý lộ trình và minh họa học phần tự chọn theo mô đun. Sinh viên điều chỉnh theo tư vấn học tập.</p>';

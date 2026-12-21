@@ -137,25 +137,27 @@ const CFLOW_CSS = `
 .cflow .cf-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 4px 0 26px; font-size: 12.5px; }
 .cflow .cf-lg { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-soft); }
 .cflow .cf-sw { width: 13px; height: 13px; border-radius: 3px; flex: none; border: 1px solid rgba(0,0,0,.12); }
-.cflow .cf-lg.gate .cf-sw { background: transparent; border: 2px solid var(--gateway); }
+.cflow .cf-lg .cf-lg-diamond { display: inline-grid; width: 13px; place-items: center; color: var(--gateway); font-size: 17px; font-weight: 800; line-height: 13px; }
+.cflow .cf-lg .cf-lg-summer { display: inline-grid; place-items: center; font-size: 10px; line-height: 1; margin: 0; }
+.cflow .cf-lg .cf-tag-opt { background: var(--c-iot-bg); color: var(--c-iot); border-color: var(--c-iot); }
 
 .cflow .cf-board-scroll { overflow-x: auto; padding-bottom: 8px; }
-.cflow .cf-board { display: grid; grid-template-columns: repeat(8, minmax(155px, 1fr)); gap: 12px; min-width: 1400px; }
+.cflow .cf-board { display: grid; grid-template-columns: repeat(8, minmax(200px, 1fr)); gap: 14px; min-width: 1720px; }
 .cflow .cf-term { display: flex; flex-direction: column; gap: 10px; }
 .cflow .cf-term-head { position: sticky; top: 0; text-align: center; padding: 8px 6px; border-radius: 8px;
   background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); z-index: 2; }
 .cflow .cf-term-head .yr { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 .cflow .cf-term-head .hk { font-size: 15px; font-weight: 700; color: var(--ink); }
-.cflow .cf-term-head .tc { font-size: 11.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.cflow .cf-term-head .tc { font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; margin-top: 2px; }
 
 .cflow .cf-course { position: relative; background: var(--surface); border: 1px solid var(--line);
   border-left: 4px solid var(--kc, var(--line)); border-radius: 8px; padding: 6px 8px 7px;
   box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s, border-color .12s; }
 .cflow .cf-course:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
 .cflow .cf-course .code { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; color: var(--kc, var(--ink)); font-variant-numeric: tabular-nums; }
-.cflow .cf-course .name { font-size: 12px; line-height: 1.28; color: var(--ink); margin-top: 1px; }
+.cflow .cf-course .name { font-size: 12.5px; line-height: 1.32; color: var(--ink); font-weight: 500; margin-top: 1px; }
 .cflow .cf-course .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 6px; }
-.cflow .cf-course .foot .tc { font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.cflow .cf-course .foot .tc { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .cflow .cf-badge { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
   padding: 2px 6px; border-radius: 4px; background: var(--kbg, var(--line-soft)); color: var(--kc, var(--ink-soft)); }
 .cflow .cf-course.gate { border-color: var(--gateway); box-shadow: 0 0 0 1px var(--gateway) inset, var(--shadow); }
@@ -163,6 +165,15 @@ const CFLOW_CSS = `
   font-size: 8.5px; font-weight: 700; letter-spacing: .05em; background: var(--gateway); color: #fff; padding: 1px 6px; border-radius: 4px; }
 .cflow .cf-course .pre { font-size: 10.5px; color: var(--ink-soft); margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); }
 .cflow .cf-course .pre b { color: var(--kc); font-weight: 600; }
+
+/* Match the 152-credit desktop board without shrinking the text. */
+@media screen and (max-width: 740px) {
+  .cflow .cf-board { min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .cflow .cf-board .cf-term { min-width: 0; overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 410px) {
+  .cflow .cf-board { grid-template-columns: minmax(0, 1fr); }
+}
 
 .cflow .cf-sec-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 4px 8px; border-radius: 5px; margin-top: 4px; }
 .cflow .cf-sec-req { background: var(--c-nen); color: #fff; }
@@ -190,9 +201,10 @@ const CFLOW_CSS = `
 .cflow .cf-grad-rule b { color: var(--grad); font-weight: 700; }
 
 .cflow .cf-opt-group { background: var(--c-iot-bg); border: 1px dashed var(--line); border-left: 3px solid var(--c-iot); border-radius: 7px; padding: 6px 9px; }
-.cflow .cf-opt-grp-name { font-size: 10.5px; font-weight: 700; color: var(--c-iot); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 3px; }
+.cflow .cf-opt-grp-name { font-size: 10.5px; font-weight: 700; color: var(--c-iot); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 5px; line-height: 1.32; }
 .cflow .cf-opt-grp-name.gate { color: var(--gateway); }
-.cflow .cf-opt-item { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--ink); padding: 1px 0; }
+.cflow .cf-opt-item { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; line-height: 1.4; color: var(--ink); padding: 1px 0; }
+.cflow .cf-opt-item + .cf-opt-item { margin-top: 3px; }
 .cflow .cf-opt-item .opt-tc { color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cflow .cf-opt-item .mod { color: var(--gateway); font-weight: 700; }
 
@@ -208,23 +220,24 @@ const CFLOW_CSS = `
 .cflow .cf-dc-col { background: var(--c-daicuong-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 .cflow .cf-dc-h { font-size: 11.5px; font-weight: 700; color: var(--c-daicuong); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
 .cflow .cf-dc-i { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; margin: 2px 0; }
+.cflow .cf-dc-i .cf-dc-badge { display: inline-block; margin-inline-start: 4px; vertical-align: baseline; white-space: nowrap; background: var(--line-soft); color: var(--ink); }
 .cflow .cf-dc-i b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 1180px){ .cflow .cf-dc-grid { min-width: 960px; } }
 
 .cflow .cf-branches { margin-top: 40px; }
 .cflow .cf-branches > h2 { font-size: 18px; margin: 0 0 6px; letter-spacing: -.01em; text-align: center; }
 .cflow .cf-branch-scroll { overflow-x: auto; padding-bottom: 6px; }
-.cflow .cf-branch-clusters { display: grid; grid-template-columns: 2fr 3fr; gap: 22px; min-width: 1180px; align-items: start; }
-.cflow .cf-cluster { min-width: 0; }
-.cflow .cf-cluster-title { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #fff; padding: 8px 13px; border-radius: 8px; margin-bottom: 11px; line-height: 1.32; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow); }
+.cflow .cf-branch-clusters { display: grid; grid-template-columns: 2fr 3fr; gap: 22px; min-width: 1180px; align-items: stretch; }
+.cflow .cf-cluster { min-width: 0; display: grid; grid-template-rows: auto 1fr; }
+.cflow .cf-cluster-title { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #fff; padding: 8px 13px; border-radius: 8px; margin-bottom: 11px; min-height: 48px; line-height: 1.32; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow); }
 .cflow .cf-cluster-title .ct-badge { font-size: 9px; font-weight: 800; letter-spacing: .05em; background: rgba(255,255,255,.22); padding: 2px 7px; border-radius: 4px; white-space: nowrap; flex: none; }
 .cflow .cf-cluster-title.core { background: var(--c-nen); }
 .cflow .cf-cluster-title.gate { background: var(--gateway); }
 .cflow .cf-cluster-grid { display: grid; gap: 12px; align-items: start; }
 .cflow .cf-branch { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--bc, var(--accent)); border-radius: 10px; padding: 0; box-shadow: var(--shadow); overflow: hidden; }
-.cflow .cf-branch-head { padding: 10px 12px 9px; background: var(--bbg, var(--surface)); }
-.cflow .cf-branch-head .bn { font-size: 12px; font-weight: 700; color: var(--bc); line-height: 1.25; }
-.cflow .cf-branch-head .bd { font-size: 10px; color: var(--ink-soft); margin-top: 3px; line-height: 1.3; }
+.cflow .cf-branch-head { display: grid; font-size: 12px; grid-template-rows: minmax(2.5em, auto) auto; row-gap: 3px; padding: 10px 12px 9px; background: var(--bbg, var(--surface)); text-align: left; }
+.cflow .cf-branch-head .bn { font-weight: 700; color: var(--bc); line-height: 1.25; font-size: inherit; min-width: 0; overflow-wrap: anywhere; }
+.cflow .cf-branch-head .bd { font-size: 10px; color: var(--ink-soft); margin-top: 0; line-height: 1.3; }
 .cflow .cf-branch table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
 .cflow .cf-branch td { padding: 4px 12px; border-top: 1px solid var(--line-soft); vertical-align: top; }
 .cflow .cf-branch td.c { font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; width: 1%; }
@@ -234,19 +247,21 @@ const CFLOW_CSS = `
 .cflow .cf-gwtag { display: inline-block; font-size: 8.5px; font-weight: 700; letter-spacing: .04em; background: var(--gateway); color: #fff; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
 
 .cflow .cf-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 34px; align-items: stretch; }
-.cflow .cf-note { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; box-shadow: var(--shadow); }
+.cflow .cf-note { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-align: left; box-shadow: var(--shadow); }
 /* Tiêu đề: chấm canh theo dòng đầu (align-items: baseline-ish qua flex-start + nudge), 2 dòng vẫn thẳng */
-.cflow .cf-note h3 { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; line-height: 1.35; letter-spacing: .01em; color: var(--ink); display: flex; align-items: flex-start; gap: 9px; text-wrap: balance; }
+.cflow .cf-note h3 { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; line-height: 1.35; letter-spacing: .01em; color: var(--ink); display: flex; align-items: flex-start; gap: 9px; text-wrap: pretty; }
 .cflow .cf-note h3 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; margin-top: 5px; }
 .cflow .cf-note p, .cflow .cf-note li { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 8px; text-align: left; }
 .cflow .cf-note p:last-child, .cflow .cf-note li:last-child { margin-bottom: 0; }
 .cflow .cf-note ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .cflow .cf-note li { margin: 0; padding-left: 0; }
 /* dòng chuỗi học phần nối tiếp — thụt vào + chữ nhạt hơn cho dễ quét */
-.cflow .cf-note .cf-chain { display: block; margin-top: 3px; padding-left: 2px; color: var(--ink-soft); opacity: .88; font-size: 12px; }
+.cflow .cf-note .cf-chain { display: block; margin-top: 3px; padding-left: 0; color: var(--ink-soft); opacity: .88; font-size: 12px; }
 .cflow .cf-note code { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 11.5px; color: var(--ink); background: var(--line-soft); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
 
-.cflow .cf-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); }
+.cflow .cf-footer { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.45; color: var(--ink-soft); }
+.cflow .cf-footer p { flex: 1 1 340px; margin: 0; max-width: 65ch; }
+.cflow .cf-footer b { color: var(--ink); }
 
 /* ── Hộp tích lũy tín chỉ theo khối (đóng khung rõ ràng cho SV) ─────────── */
 .cflow .cf-credits { border: 1.5px solid var(--accent); border-radius: 11px; padding: 12px 14px 13px;
@@ -263,21 +278,26 @@ const CFLOW_CSS = `
 .cflow .cf-credits .cc-key.req .kdot { background: var(--cc-req); }
 .cflow .cf-credits .cc-key.opt { color: var(--cc-opt); }
 .cflow .cf-credits .cc-key.opt .kdot { background: var(--cc-opt); border: 1px dashed var(--cc-opt); background: transparent; }
-.cflow .cf-cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.cflow .cf-cc-parents { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 7px; color: var(--ink-soft); font-size: 11px; }
+.cflow .cf-cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 146px), 1fr)); gap: 8px; }
 /* Ô tô màu theo thành phần I / II / III — nhìn ra 3 nhóm mà vẫn giữ lưới gọn */
 .cflow .cf-cc-cell { border: 1px solid var(--line); border-left: 4px solid var(--gc, var(--accent)); border-radius: 8px;
-  padding: 7px 10px 8px; background: color-mix(in srgb, var(--gc, var(--accent)) 6%, var(--surface)); }
+  min-width: 0; padding: 8px 9px; background: color-mix(in srgb, var(--gc, var(--accent)) 6%, var(--surface)); }
+@supports (grid-template-rows: subgrid) {
+  .cflow .cf-cc-cell { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 4px; }
+}
 .cflow .cf-cc-cell .cc-code { font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--gc, var(--accent)); font-variant-numeric: tabular-nums; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
 .cflow .cf-cc-cell .cc-code .cc-tot { font-size: 15px; font-weight: 800; color: var(--ink); }
 .cflow .cf-cc-cell .cc-code .cc-tot small { font-size: 9px; font-weight: 600; color: var(--ink-soft); }
-.cflow .cf-cc-cell .cc-name { font-size: 11px; font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.25; }
-.cflow .cf-cc-cell .cc-split { display: flex; gap: 5px; margin-top: 6px; }
-.cflow .cf-cc-cell .cc-pill { flex: 1; border-radius: 6px; padding: 3px 6px; text-align: center; line-height: 1.1; }
-.cflow .cf-cc-cell .cc-pill .pn { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; display: block; }
-.cflow .cf-cc-cell .cc-pill .pl { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.cflow .cf-cc-cell .cc-name { font-size: 11px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.cflow .cf-cc-cell .cc-split { display: flex; gap: 5px; align-items: stretch; }
+.cflow .cf-cc-cell .cc-pill { flex: 1; min-width: 0; display: grid; grid-template-rows: 12px auto auto; align-content: start; border-radius: 6px; border: 1px solid transparent; padding: 3px 4px 5px; text-align: center; line-height: 1.1; }
+.cflow .cf-cc-cell .cc-pill .cc-subcode { display: block; font-size: 10px; font-weight: 800; text-align: start; }
+.cflow .cf-cc-cell .cc-pill .pn { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; display: block; grid-row: 2; }
+.cflow .cf-cc-cell .cc-pill .pl { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; grid-row: 3; }
 .cflow .cf-cc-cell .cc-pill.req { background: color-mix(in srgb, var(--cc-req) 16%, transparent); color: var(--cc-req); }
 .cflow .cf-cc-cell .cc-pill.opt { background: transparent; color: var(--cc-opt); border: 1px dashed var(--cc-opt); }
-.cflow .cf-cc-cell .cc-detail { font-size: 9px; color: var(--ink-soft); margin-top: 5px; line-height: 1.3; }
+.cflow .cf-cc-cell .cc-detail { font-size: 9px; color: var(--ink-soft); line-height: 1.35; }
 
 /* ── Chỉ hiển thị khi IN (tiêu đề mỗi trang PDF) ──────────────────────── */
 .cflow .cf-print-only { display: none; }
@@ -407,7 +427,7 @@ function SummerCard({ c }: { c: SummerCourse }) {
       <div className="name">{c.name}</div>
       <div className="foot">
         <span className="tc">{c.tc === 'ĐK' ? 'điều kiện' : `${c.tc} TC`}</span>
-        <span className="cf-badge summer-b">KỲ HÈ</span>
+        <span className="cf-badge summer-b">{BLK[c.code] ?? 'KỲ HÈ'}</span>
       </div>
     </div>
   );
@@ -416,7 +436,7 @@ function SummerCard({ c }: { c: SummerCourse }) {
 function GradBoxBlock({ g }: { g: GradBox }) {
   return (
     <div className="cf-grad-box">
-      <div className="gh">Tốt nghiệp · {g.tc}</div>
+      <div className="gh">III.2 · Tốt nghiệp · {g.tc}</div>
       <div className="cf-grad-rule">
         {g.rule.map((r, i) => (
           <div key={i} dangerouslySetInnerHTML={{ __html: r }} />
@@ -534,6 +554,10 @@ export interface CreditBlock {
   credits: number;
   reqCredits?: number;
   optCredits?: number;
+  reqCode?: string;
+  optCode?: string;
+  reqLabel?: string;
+  fullName?: string;
   detail?: string;
 }
 interface CurriculumFlowProps {
@@ -578,6 +602,7 @@ function compKey(code: string): CompKey {
 function CreditBox({ blocks, total }: { blocks: CreditBlock[]; total?: number }) {
   const sumReq = blocks.reduce((s, b) => s + (b.reqCredits ?? 0), 0);
   const sumOpt = blocks.reduce((s, b) => s + (b.optCredits ?? 0), 0);
+  const subtotal = (code: string) => blocks.reduce((sum, b) => sum + (b.code.startsWith(code + '.') ? b.credits : 0), 0);
   const hasSplit = blocks.some((b) => b.reqCredits != null || b.optCredits != null);
   return (
     <div className="cf-credits">
@@ -599,6 +624,10 @@ function CreditBox({ blocks, total }: { blocks: CreditBlock[]; total?: number })
           )}
         </span>
       </p>
+      <div className="cf-cc-parents">
+        <span><b>II.1</b> Cơ sở ngành: <b>{subtotal('II.1')} TC</b> (II.1.1 + II.1.2)</span>
+        <span><b>III</b> Thực tập, trải nghiệm và tốt nghiệp: <b>{subtotal('III')} TC</b> (III.1 + III.2)</span>
+      </div>
       <div className="cf-cc-grid">
         {blocks.map((b) => {
           const req = b.reqCredits ?? 0;
@@ -615,17 +644,19 @@ function CreditBox({ blocks, total }: { blocks: CreditBlock[]; total?: number })
                   {b.credits} <small>TC</small>
                 </span>
               </div>
-              <div className="cc-name">{b.name}</div>
+              <div className="cc-name" title={b.fullName}>{b.name}</div>
               {hasSplit && (
                 <div className="cc-split">
                   <div className="cc-pill req">
+                    {b.reqCode && <span className="cc-subcode">{b.reqCode}</span>}
                     <span className="pn">{req}</span>
-                    <span className="pl">Bắt buộc</span>
+                    <span className="pl">{b.reqLabel ?? 'Bắt buộc'}</span>
                   </div>
-                  <div className="cc-pill opt">
+                  {(opt > 0 || b.code === 'I.1') && <div className="cc-pill opt">
+                    {b.optCode && <span className="cc-subcode">{b.optCode}</span>}
                     <span className="pn">{opt}</span>
                     <span className="pl">Tự chọn</span>
-                  </div>
+                  </div>}
                 </div>
               )}
               {b.detail && <div className="cc-detail">{b.detail}</div>}
@@ -702,10 +733,17 @@ export default function CurriculumFlow({ creditBlocks, totalCredits }: Curriculu
               </span>
             );
           }
-          // gate
+          if (lg.kind === 'summer') {
+            return (
+              <span className="cf-lg" key={i}>
+                <span aria-hidden="true" className="cf-sw cf-sec-summer cf-lg-summer">☀</span>
+                {lg.text}
+              </span>
+            );
+          }
           return (
             <span className="cf-lg gate" key={i}>
-              <span className="cf-sw" />
+              <span className="cf-lg-diamond" aria-hidden="true">◇</span>
               {lg.text}
             </span>
           );
@@ -740,6 +778,7 @@ export default function CurriculumFlow({ creditBlocks, totalCredits }: Curriculu
                   return (
                     <div className="cf-dc-i" key={i}>
                       <b>{x.slice(0, sp)}</b> {x.slice(sp + 1)}
+                      <span className="cf-badge cf-dc-badge">I.2.2</span>
                     </div>
                   );
                 })}
