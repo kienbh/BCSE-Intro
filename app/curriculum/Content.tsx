@@ -81,8 +81,13 @@ export default function CurriculumContent() {
                 />
               </div>
 
-              <h3 className="text-xl font-bold text-ink mb-2">{t('curriculum.core135')}</h3>
-              <div className="flex flex-wrap gap-2 mb-16">
+              <MobileFold
+                id="core135-fold"
+                title={t('curriculum.core135')}
+                summary={`${coreRequired135.length} học phần · ${coreRequired135.reduce((a, c) => a + c.credits, 0)} TC`}
+              >
+              <h3 className="hidden sm:block text-xl font-bold text-ink mb-2">{t('curriculum.core135')}</h3>
+              <div className="flex flex-wrap gap-2 mb-6 sm:mb-16">
                 {coreRequired135.map((c) => (
                   <span key={c.code} className="px-3 py-1.5 text-sm rounded-lg bg-surface-2/60 border border-line/[0.06] text-ink-3">
                     <span className="font-mono text-sky-400 mr-1.5">{c.code}</span>
@@ -91,10 +96,16 @@ export default function CurriculumContent() {
                   </span>
                 ))}
               </div>
+              </MobileFold>
 
-              <h3 className="text-xl font-bold text-ink mb-2">{t('curriculum.modules135')}</h3>
-              <p className="text-sm text-ink-4 mb-4">{t('curriculum.modules135Note')}</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">
+              <MobileFold
+                id="modules135-fold"
+                title={t('curriculum.modules135')}
+                summary="KHDL & AI · CNPM · AIoT · Vi mạch · FinTech"
+              >
+              <h3 className="hidden sm:block text-xl font-bold text-ink mb-2">{t('curriculum.modules135')}</h3>
+              <p className="px-4 sm:px-0 text-sm text-ink-4 mb-4">{t('curriculum.modules135Note')}</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 sm:mb-16">
                 {modules135.map((m) => (
                   <div key={m.id} className="p-5 rounded-xl bg-surface-2/40 border border-line/[0.06]">
                     <h4 className="text-base font-bold text-ink mb-1">{m.name}</h4>
@@ -122,9 +133,15 @@ export default function CurriculumContent() {
                   </div>
                 ))}
               </div>
+              </MobileFold>
 
-              <h3 className="text-xl font-bold text-ink mb-6">{t('curriculum.projects135')}</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16">
+              <MobileFold
+                id="projects135-fold"
+                title={t('curriculum.projects135')}
+                summary={`${projects135.length} dự án · ` + projects135.map((p) => p.sem).join(', ')}
+              >
+              <h3 className="hidden sm:block text-xl font-bold text-ink mb-6">{t('curriculum.projects135')}</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 sm:mb-16">
                 {projects135.map((p) => (
                   <div key={p.code} className="p-5 rounded-xl bg-surface-2/40 border border-purple-500/20">
                     <div className="flex items-center justify-between mb-2">
@@ -136,9 +153,15 @@ export default function CurriculumContent() {
                   </div>
                 ))}
               </div>
+              </MobileFold>
 
-              <h3 className="text-xl font-bold text-ink mb-6">{t('curriculum.grad135')}</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
+              <MobileFold
+                id="grad135-fold"
+                title={t('curriculum.grad135')}
+                summary={`${graduation135.length} phương án tốt nghiệp`}
+              >
+              <h3 className="hidden sm:block text-xl font-bold text-ink mb-6">{t('curriculum.grad135')}</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 sm:mb-16">
                 {graduation135.map((g) => (
                   <div key={g.code} className="p-5 rounded-xl bg-surface-2/40 border border-emerald-500/20">
                     <div className="flex items-center justify-between mb-2">
@@ -149,6 +172,7 @@ export default function CurriculumContent() {
                   </div>
                 ))}
               </div>
+              </MobileFold>
             </>
           ) : (
             <>

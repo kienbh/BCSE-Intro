@@ -15,6 +15,7 @@
 
 import { useRef } from 'react';
 import TermAccordion, { TERM_ACCORDION_CSS } from './TermAccordion';
+import MobileFold from '@/components/shared/MobileFold';
 import {
   KIND,
   BLK,
@@ -344,8 +345,15 @@ const CFLOW_CSS = `
 }
 @page { size: A4 landscape; margin: 7mm; }
 
+/* Mobile: tiêu đề đã nằm trên hàng gấp (MobileFold) -> ẩn tiêu đề trùng bên trong */
+@media screen and (max-width: 639px) {
+  .cflow .mfold .cf-strip > h3, .cflow .mfold .cf-branches > h2 { display: none; }
+  .cflow .mfold { border-bottom-color: color-mix(in srgb, currentColor 12%, transparent); }
+}
 @media print {
   .cflow.cf-printing { color: #000 !important; }
+  .cflow.cf-printing .mfold-body { display: block !important; }
+  .cflow.cf-printing .mfold > h3 { display: none !important; }
   .cflow.cf-printing .cf-toolbar { display: none !important; }
   .cflow.cf-printing .cf-print-only { display: block; }
 
@@ -792,6 +800,11 @@ export default function CurriculumFlow({ creditBlocks, totalCredits }: Curriculu
         </div>
       </div>
 
+      <MobileFold
+        id="cf-daicuong-fold"
+        title={stripHeading.main}
+        summary={`${daicuongGroups.length} nhóm · tích lũy đủ 8 TC toàn khóa`}
+      >
       <div className="cf-strip">
         <h3>
           <span
@@ -822,6 +835,13 @@ export default function CurriculumFlow({ creditBlocks, totalCredits }: Curriculu
         </div>
       </div>
 
+      </MobileFold>
+
+      <MobileFold
+        id="cf-branches-fold"
+        title={branchesSection.h2}
+        summary="Danh sách học phần theo từng mô đun"
+      >
       <section className="cf-branches">
         <h2>{branchesSection.h2}</h2>
         <div className="cf-branch-scroll">
@@ -846,6 +866,9 @@ export default function CurriculumFlow({ creditBlocks, totalCredits }: Curriculu
         </div>
       </section>
 
+      </MobileFold>
+
+      <MobileFold id="cf-notes-fold" title="Ghi chú quan trọng" summary={`${noteCards.length} ghi chú về cách tích lũy`}>
       <div className="cf-notes">
         {noteCards.map((n, i) => (
           <div className="cf-note" key={i}>
@@ -866,6 +889,8 @@ export default function CurriculumFlow({ creditBlocks, totalCredits }: Curriculu
           </div>
         ))}
       </div>
+
+      </MobileFold>
 
       <footer className="cf-footer" dangerouslySetInnerHTML={{ __html: footerHtml }} />
     </div>
