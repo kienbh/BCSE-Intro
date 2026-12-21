@@ -5,7 +5,6 @@ import {
   programStructure152,
   programStructure135,
   coreRequired135,
-  modules135,
   projects135,
   graduation135,
   teachingMethods,
@@ -26,7 +25,7 @@ const SPEC_COLOR: Record<string, Flow152Color> = {
 };
 import SectionTitle from '@/components/shared/SectionTitle';
 import MobileFold from '@/components/shared/MobileFold';
-import { Briefcase, GraduationCap, BookOpen, KeyRound } from 'lucide-react';
+import { Briefcase, GraduationCap, BookOpen } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import { pickLocalized } from '@/lib/localized';
 
@@ -94,43 +93,6 @@ export default function CurriculumContent() {
                     {c.name}
                     <span className="text-ink-5"> · {c.credits} TC</span>
                   </span>
-                ))}
-              </div>
-              </MobileFold>
-
-              <MobileFold
-                id="modules135-fold"
-                title={t('curriculum.modules135')}
-                summary="KHDL & AI · CNPM · AIoT · Vi mạch · FinTech"
-              >
-              <h3 className="hidden sm:block text-xl font-bold text-ink mb-2">{t('curriculum.modules135')}</h3>
-              <p className="px-4 sm:px-0 text-sm text-ink-4 mb-4">{t('curriculum.modules135Note')}</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 sm:mb-16">
-                {modules135.map((m) => (
-                  <div key={m.id} className="p-5 rounded-xl bg-surface-2/40 border border-line/[0.06]">
-                    <h4 className="text-base font-bold text-ink mb-1">{m.name}</h4>
-                    <p className="text-xs text-sky-400 font-mono mb-2">{m.nameEN}</p>
-                    <p className="text-sm text-ink-4 mb-3">{m.desc}</p>
-                    <ul className="space-y-1 border-t border-line/[0.04] pt-3">
-                      {m.courses.map((course) => {
-                        const isGate = m.gateway === course.code;
-                        return (
-                          <li key={course.code} className="text-sm flex items-start gap-1.5 leading-snug">
-                            <span className={`w-1 h-1 rounded-full ${isGate ? 'bg-amber-400' : 'bg-emerald-400'} mt-1.5 flex-shrink-0`} />
-                            <span className={`flex-1 ${isGate ? 'text-amber-300' : 'text-ink-3'}`}>
-                              <span className="font-mono text-ink-5">{course.code}</span> {course.name}
-                              {isGate && (
-                                <span className="inline-flex items-center gap-0.5 text-xs text-amber-400 ml-1">
-                                  <KeyRound className="w-3 h-3" aria-hidden="true" /> {t('curriculum.gateway')}
-                                </span>
-                              )}
-                              <span className="text-ink-6"> · {course.credits} TC</span>
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
                 ))}
               </div>
               </MobileFold>
