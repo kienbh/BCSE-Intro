@@ -117,3 +117,24 @@ Nhận xét của thầy: **số cổng SV thật sự dùng được không nhi
 
 ## 6. Đo lại
 Chạy lại bộ chụp + chấm sau mỗi đợt (script `shot.py` + thang `RUBRIC.md` trong thư mục rà soát) để so điểm trước/sau. Mục tiêu hết HK2 2026-27: **6 cổng Nâng cấp đều ≥ B (≥70), 100% cổng phục vụ SV có widget #5.7, không còn chữ <12px trên mobile.**
+
+## 7. Kết quả thực hiện 4 đợt (21/12/2026, 7 agent song song)
+
+Tất cả đã deploy, verify lại trên live, commit + push lên `origin` (repo private, không đổi cài đặt, không force-push). Báo cáo từng phần: `D:\files\_audits\ui-2026-12\upgrade\`.
+
+| Cổng | Đợt | Nhánh · commit live | Kết quả chính (mobile, đo live trước → sau) |
+|---|---|---|---|
+| id | 0+1 | `main` · `c056a0f` | Hết phản chiếu `?error=` + vá open-redirect `returnTo`; **BCSE KIT** live (`/kit/bcse-kit.js`, `POST /api/feedback` CORS *.bcse-vju.com, bảng `FeedbackReport`, admin `/admin/feedback`); thương hiệu navy/amber; gỡ sv15 khỏi dashboard SV; pulse.ts trung thực |
+| sv09 | 0+2 | `security/audit-20261118` · `07608ad` | Gỡ mật khẩu mặc định (deploy riêng trước); SSO `sv09-career` chạy; `/gioi-thieu` cho khách; menu mobile; 268 chỗ chữ <12px; tải 5,1s → 1,9s |
+| sv10 | 0 | `main` · `db70871` | Gỡ "Demo nhanh"; đổi mật khẩu admin/mod (lưu `vm_inventory.json`); bundle sạch |
+| sv08 | 2 | `security/audit-20261118` | Trang chủ mobile 19.018 → 3.836px; chữ <12px 108 → 0 (/curriculum 601 → 0); /services 4,1 → 2,4s; khối "Cho SV đang học" ngay sau hero |
+| sv02 | 2 | `master` · `94bf449` | 6 → 5 tab (gộp Lịch học theo Umami), tab lên URL, 72 chỗ chữ <12px → 0 |
+| sv01 | 3 | `main` · `3d21b0e` | Chữ <12px 341 → 0; trang 22.511 → 7.528px; thanh nhảy nhanh; thẻ môn dùng bàn phím |
+| sv03 | 3 | platform `master` · `4ddae1b`; landing `feature/robotics-page` · `9a5ac6a` | Chữ <12px 115 → 0; chạm <40px 57 → 0; menu mobile; sửa dữ liệu theo nguồn (Crossref, slide 3/2026); 15 mục cần thầy xác nhận |
+| sv06 | 3 | `main` · `8f82113` | Tương phản tab 2,5 → 5,8:1; nút emoji có nhãn; chữ <12px 8 → 0 |
+| sv18 | 1 | `main` · `df6b995` | Tên môn chạm được; input 16px; form góp ý có nhãn + báo lỗi; cầu nối Compass vẫn 200 |
+| sv20 | 1 | `fix/qr-diemdanh-30-09` | Chỉ trang login (7 input có nhãn, h1, bỏ "CSE3062") — code container/host/git lệch 3 phía, KHÔNG build lại |
+
+Widget "Báo lỗi / góp ý" nay chạy trên sv01, sv02, sv03, sv06, sv08, sv09, sv18, id (+ widget riêng sv20). Mọi cổng nâng cấp có `:focus-visible`.
+
+**Việc còn treo / cần thầy quyết:** SV20 hợp nhất code container vào git trước lần build tới; SV08 + SV09 deploy từ nhánh `security/audit-20261118` (chưa về `main`/`master`); SV03 bảng 15 mục dữ liệu; Cloudflare RUM 404 (`/cdn-cgi/rum`) trên mọi cổng — tắt trong dashboard CF; cache kit 4h do CF (thêm Cache Rule hoặc `?v=`); thông báo email khi có góp ý mới.
