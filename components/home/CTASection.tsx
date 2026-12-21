@@ -9,16 +9,16 @@ import { pickLocalized } from '@/lib/localized';
 export default function CTASection() {
   const { t, lang } = useLang();
   return (
-    <section className="py-24 px-4 relative overflow-hidden">
+    <section className="py-12 sm:py-24 px-4 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-sky-600/20 to-indigo-600/20" />
       <div className="absolute inset-0 bg-bg/80" />
 
       <div className="relative z-10 max-w-6xl mx-auto animate-fade-in">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-ink mb-4">
+        <div className="text-center md:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink mb-4">
             {t('cta.title')}
           </h2>
-          <p className="text-lg text-ink-4 mb-2">
+          <p className="hidden sm:block text-lg text-ink-4 mb-2">
             {t('cta.subtitle')}
           </p>
           <p className="text-sm text-ink-5">
@@ -32,20 +32,21 @@ export default function CTASection() {
               href={contactInfo.admissionUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+              className="min-h-[48px] px-8 py-3.5 text-base font-semibold bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
             >
               <GraduationCap className="w-4 h-4" /> {t('cta.register')} {admissionInfo.year}
             </a>
             <Link
               href="/contact"
-              className="px-8 py-3.5 text-sm font-medium border border-line/20 hover:bg-fill/10 text-ink rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+              className="min-h-[48px] px-8 py-3.5 text-base font-medium border border-line/20 hover:bg-fill/10 text-ink rounded-xl transition-colors inline-flex items-center justify-center gap-2"
             >
               <Mail className="w-4 h-4" /> {t('cta.contact')}
             </Link>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Thẻ liên hệ chi tiết: ẩn trên mobile (đã có ở footer + /contact) */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-5 rounded-2xl bg-surface-2/40 border border-line/[0.06]">
             <div className="flex items-center gap-2 mb-3">
               <Phone className="w-4 h-4 text-sky-400" />
@@ -64,7 +65,7 @@ export default function CTASection() {
             <a href={`mailto:${contactInfo.emails.admission}`} className="block text-sm text-ink-3 hover:text-sky-400 transition-colors truncate">
               {contactInfo.emails.admission}
             </a>
-            <p className="text-[10px] text-ink-5 mt-2 truncate">{t('contact.emailAdm')}</p>
+            <p className="text-xs text-ink-5 mt-2 truncate">{t('contact.emailAdm')}</p>
           </div>
 
           {contactInfo.campuses.map((campus, idx) => (

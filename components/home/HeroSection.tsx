@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useLang } from '@/lib/i18n';
 
@@ -35,7 +34,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative min-h-screen overflow-hidden bg-bg"
+      className="relative min-h-[88svh] sm:min-h-screen overflow-hidden bg-bg"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -79,18 +78,18 @@ export default function HeroSection() {
         }}
       />
 
-      <div className="on-media relative z-10 flex min-h-screen items-center px-5 sm:px-8 lg:px-12">
-        <div className="w-full max-w-7xl mx-auto pt-24 pb-24 animate-fade-in">
+      <div className="on-media relative z-10 flex min-h-[88svh] sm:min-h-screen items-center px-5 sm:px-8 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto pt-24 pb-16 sm:pb-24 motion-safe:animate-fade-in">
           <div className="max-w-3xl">
             <div className="mb-6 inline-flex items-center gap-3">
               <span className="h-px w-10 bg-amber-300/70" />
-              <p className="font-mono text-[10px] uppercase text-amber-200/90" style={{ letterSpacing: '0.22em' }}>
+              <p className="font-mono text-xs uppercase text-amber-200/90" style={{ letterSpacing: '0.22em' }}>
                 Vietnam Japan University · Hà Nội
               </p>
             </div>
 
             <h1
-              className="mb-5 font-sans text-[4.6rem] font-extrabold leading-[0.86] text-ink drop-shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:text-[6.2rem] md:text-[7.4rem] lg:text-[8.2rem]"
+              className="mb-4 sm:mb-5 font-sans text-[4.2rem] font-extrabold leading-[0.86] text-ink drop-shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:text-[6.2rem] md:text-[7.4rem] lg:text-[8.2rem]"
               style={{ letterSpacing: '0' }}
             >
               <span className="gold-shine-text" data-text="BCSE">
@@ -118,48 +117,55 @@ export default function HeroSection() {
               )}
             </p>
 
-            <p className="mt-5 max-w-2xl text-base font-normal leading-8 text-ink-3 md:text-lg">
+            <p className="mt-4 sm:mt-5 max-w-2xl text-base font-normal leading-7 sm:leading-8 text-ink-3 md:text-lg">
               {t('hero.tagline')}
             </p>
 
-            <div className="mt-6 flex max-w-2xl flex-wrap gap-2">
+            {/* Mobile ít chữ: ẩn dải bullet (thông tin có ở khối số liệu + "Tìm hiểu chương trình") */}
+            <div className="mt-6 hidden max-w-2xl flex-wrap gap-2 sm:flex">
               {t('hero.bullets').split('•').map((item) => (
                 <span
                   key={item.trim()}
-                  className="rounded-full border border-line/10 bg-fill/[0.045] px-3 py-1.5 text-xs font-medium text-ink-3 backdrop-blur-sm"
+                  className="rounded-full border border-line/10 bg-fill/[0.045] px-3 py-1.5 text-sm font-medium text-ink-3 backdrop-blur-sm"
                 >
                   {item.trim()}
                 </span>
               ))}
             </div>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            {/* 2 lối rõ ràng (12/2026): SV đang học → khối dịch vụ; người tìm hiểu → giới thiệu chương trình */}
+            <div className="mt-8 sm:mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <a
-                href="#philosophy"
-                className="px-8 py-3.5 text-sm font-bold text-slate-950 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 transition-all shadow-[0_18px_55px_rgba(245,158,11,0.28)] hover:brightness-110 hover:shadow-[0_20px_70px_rgba(245,158,11,0.38)]"
+                href="#gioi-thieu"
+                className="inline-flex min-h-[48px] items-center justify-center px-8 text-base font-bold text-slate-950 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 transition-all shadow-[0_18px_55px_rgba(245,158,11,0.28)] hover:brightness-110"
               >
-                {t('hero.ctaPrimary')}
+                {lang === 'vi' ? 'Tìm hiểu chương trình' : lang === 'ja' ? 'プログラムを知る' : 'Explore the program'}
               </a>
-              <Link
-                href="/contact"
-                className="px-8 py-3.5 text-sm font-semibold rounded-xl border border-line/15 bg-fill/[0.035] text-ink/90 backdrop-blur-md transition-all hover:border-amber-300/50 hover:bg-amber-300/[0.08] hover:text-amber-100"
+              <a
+                href="#sv-dang-hoc"
+                className="inline-flex min-h-[48px] items-center justify-center px-8 text-base font-semibold rounded-xl border border-sky-300/60 bg-slate-950/55 text-white backdrop-blur-md transition-all hover:border-sky-300 hover:bg-sky-400/15"
               >
-                {t('hero.ctaSecondary')}
-              </Link>
+                {lang === 'vi' ? 'Tôi là SV đang học' : lang === 'ja' ? '在学生の方' : "I'm a current student"}
+              </a>
             </div>
 
             {/* Slide indicators */}
-            <div className="mt-12 flex gap-2">
+            <div className="mt-10 hidden sm:flex gap-1">
               {HERO_SLIDES.map((_, i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => setIdx(i)}
-                  aria-label={`Slide ${i + 1}`}
-                  className={`h-1 rounded-full transition-all ${
-                    i === idx ? 'w-9 bg-gradient-to-r from-amber-300 to-sky-300' : 'w-1.5 bg-fill/20 hover:bg-fill/40'
-                  }`}
-                />
+                  aria-label={`Ảnh ${i + 1}`}
+                  aria-pressed={i === idx}
+                  className="group flex h-11 items-center px-1"
+                >
+                  <span
+                    className={`block h-1 rounded-full transition-all ${
+                      i === idx ? 'w-9 bg-gradient-to-r from-amber-300 to-sky-300' : 'w-2 bg-fill/30 group-hover:bg-fill/50'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           </div>

@@ -9,10 +9,10 @@ import { pickLocalized } from '@/lib/localized';
 export default function HighlightsSection() {
   const { lang } = useLang();
   return (
-    <section className="section-padding">
+    <section className="py-10 sm:py-20 px-4 sm:px-6 lg:px-8" aria-label="Số liệu chương trình">
       <div className="container-max">
         <ScrollReveal>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-6 sm:gap-8">
             {stats.map((stat, i) => (
               <StatCounter
                 key={i}

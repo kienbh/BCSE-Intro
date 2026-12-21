@@ -17,14 +17,14 @@ export default function SectionTitle({
 }: SectionTitleProps) {
   const isCenter = align === 'center';
   return (
-    <div className={`mb-16 ${isCenter ? 'text-center' : ''} ${className}`}>
+    <div className={`section-title mb-8 sm:mb-16 ${isCenter ? 'text-center' : ''} ${className}`}>
       {eyebrow && (
-        <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-ink-5 mb-3">
+        <p className="font-mono text-xs tracking-[0.18em] uppercase text-ink-5 mb-3">
           {eyebrow}
         </p>
       )}
       {/* Fraunces serif — academic editorial, không còn generic Inter Bold */}
-      <h2 className="text-3xl md:text-4xl font-serif font-semibold text-ink mb-4 tracking-tight leading-tight">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-semibold text-ink mb-4 tracking-tight leading-tight">
         {title}
       </h2>
       {subtitle && (
