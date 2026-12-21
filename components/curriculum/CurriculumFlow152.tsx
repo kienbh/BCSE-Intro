@@ -142,7 +142,7 @@ const CSS = `
 .cflow152 .cf-meta b { color: var(--ink); font-variant-numeric: tabular-nums; }
 
 .cflow152 .cf-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 20px 0; }
-.cflow152 button.cf-tool { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface);
+.cflow152 button.cf-tool { font: inherit; font-size: 14px; min-height: 44px; font-weight: 600; color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 7px; padding: 7px 13px; cursor: pointer; transition: border-color .15s; }
 .cflow152 button.cf-tool:hover { border-color: var(--accent); }
 
@@ -155,49 +155,49 @@ const CSS = `
 .cflow152 .cf-term { display: flex; flex-direction: column; gap: 9px; }
 .cflow152 .cf-term-head { position: sticky; top: 0; text-align: center; padding: 8px 6px; border-radius: 8px;
   background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); z-index: 2; }
-.cflow152 .cf-term-head .yr { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.cflow152 .cf-term-head .yr { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 .cflow152 .cf-term-head .hk { font-size: 15px; font-weight: 700; color: var(--ink); }
-.cflow152 .cf-term-head .tc { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.cflow152 .cf-term-head .tc { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
 
 .cflow152 .cf-course { position: relative; background: var(--surface); border: 1px solid var(--line);
   border-left: 4px solid var(--kc, var(--line)); border-radius: 8px; padding: 8px 11px 9px;
   box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s; display: flex;
   flex-direction: column; gap: 3px; }
 .cflow152 .cf-course:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
-.cflow152 .cf-course .code { font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
+.cflow152 .cf-course .code { font-size: 12px; font-weight: 700; letter-spacing: .04em;
   font-variant-numeric: tabular-nums; color: var(--kc, var(--accent)); }
 .cflow152 .cf-course .name { font-size: 12.5px; line-height: 1.32; color: var(--ink); font-weight: 500; }
 .cflow152 .cf-course .foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px; }
-.cflow152 .cf-course .tc { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.cflow152 .cf-course .pre { font-size: 9.5px; color: var(--ink-soft); line-height: 1.3; margin-top: 1px; }
+.cflow152 .cf-course .tc { font-size: 12px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.cflow152 .cf-course .pre { font-size: 12px; color: var(--ink-soft); line-height: 1.3; margin-top: 1px; }
 .cflow152 .cf-course .pre b { color: var(--kc, var(--accent)); font-variant-numeric: tabular-nums; font-weight: 700; }
-.cflow152 .cf-badge { font-size: 9px; font-weight: 700; letter-spacing: .04em; padding: 2px 6px;
+.cflow152 .cf-badge { font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 2px 6px;
   border-radius: 4px; background: var(--kbg, var(--line-soft)); color: var(--kc, var(--ink-soft)); flex: none; }
 
-.cflow152 .cf-sec-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 4px 8px; border-radius: 5px; margin-top: 4px; }
+.cflow152 .cf-sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 4px 8px; border-radius: 5px; margin-top: 4px; }
 .cflow152 .cf-sec-req { background: var(--c-nen); color: #fff; }
 .cflow152 .cf-sec-opt { background: transparent; color: var(--c-coso); border: 1px dashed var(--c-coso); margin-top: 10px; }
 .cflow152 .cf-sec-summer { background: var(--summer); color: #fff; margin-top: 8px; }
-.cflow152 .cf-cond { margin-top: 8px; padding: 6px 9px; border: 1px dashed var(--line); border-radius: 7px; background: var(--surface); font-size: 10.5px; color: var(--ink-soft); line-height: 1.4; }
-.cflow152 .cf-cond-lb { display: block; font-family: "IBM Plex Mono", monospace; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 2px; }
+.cflow152 .cf-cond { margin-top: 8px; padding: 6px 9px; border: 1px dashed var(--line); border-radius: 7px; background: var(--surface); font-size: 12px; color: var(--ink-soft); line-height: 1.4; }
+.cflow152 .cf-cond-lb { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 2px; }
 
 .cflow152 .cf-opt-group { background: var(--c-coso-bg); border: 1px dashed var(--line); border-left: 3px solid var(--c-coso); border-radius: 7px; padding: 7px 10px 8px; }
 .cflow152 .cf-opt-group + .cf-opt-group { margin-top: 7px; }
-.cflow152 .cf-opt-gtitle { font-size: 10.5px; font-weight: 800; letter-spacing: .02em; color: var(--c-coso); margin-bottom: 5px; }
-.cflow152 .cf-opt-gnote { font-size: 9.5px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0; text-transform: none; }
-.cflow152 .cf-opt-item { display: flex; align-items: baseline; gap: 6px; font-size: 11px; color: var(--ink); padding: 2px 0; line-height: 1.32; }
-.cflow152 .cf-opt-item .oc { font-size: 9.5px; font-weight: 700; letter-spacing: .03em; font-variant-numeric: tabular-nums; color: var(--c-coso); flex: none; min-width: 52px; }
+.cflow152 .cf-opt-gtitle { font-size: 12px; font-weight: 800; letter-spacing: .02em; color: var(--c-coso); margin-bottom: 5px; }
+.cflow152 .cf-opt-gnote { font-size: 12px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0; text-transform: none; }
+.cflow152 .cf-opt-item { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--ink); padding: 2px 0; line-height: 1.32; }
+.cflow152 .cf-opt-item .oc { font-size: 12px; font-weight: 700; letter-spacing: .03em; font-variant-numeric: tabular-nums; color: var(--c-coso); flex: none; min-width: 52px; }
 .cflow152 .cf-opt-item .on { flex: 1; }
-.cflow152 .cf-opt-item .ot { font-size: 9.5px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; flex: none; }
+.cflow152 .cf-opt-item .ot { font-size: 12px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; flex: none; }
 
-.cflow152 .cf-note-inline { font-size: 10.5px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
+.cflow152 .cf-note-inline { font-size: 12px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 6px; padding: 4px 7px; margin-top: 4px; line-height: 1.35; }
 
 /* Con trỏ gọn tự chọn trong cột kỳ (không lặp danh mục) */
-.cflow152 .cf-opt-hint { font-size: 10.5px; color: var(--c-coso); background: var(--c-coso-bg);
+.cflow152 .cf-opt-hint { font-size: 12px; color: var(--c-coso); background: var(--c-coso-bg);
   border: 1px dashed var(--c-coso); border-radius: 7px; padding: 6px 9px; line-height: 1.4; }
 .cflow152 .cf-opt-hint b { color: var(--c-coso); font-weight: 800; display: block; margin-bottom: 2px; }
-.cflow152 .cf-opt-hint span { color: var(--ink-soft); font-size: 9.5px; }
+.cflow152 .cf-opt-hint span { color: var(--ink-soft); font-size: 12px; }
 
 /* Danh mục tự chọn theo định hướng — hiển thị MỘT LẦN dưới bảng */
 .cflow152 .cf-catalog { margin-top: 34px; }
@@ -207,29 +207,29 @@ const CSS = `
 @media (max-width: 1100px) { .cflow152 .cf-cat-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } }
 .cflow152 .cf-cat-col { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--cat, var(--c-se)); border-radius: 10px; padding: 0 0 12px; box-shadow: var(--shadow); overflow: hidden; }
 .cflow152 .cf-cat-col h4 { font-size: 12.5px; font-weight: 800; color: var(--cat, var(--c-se)); margin: 0; padding: 10px 13px 9px; letter-spacing: .01em; background: var(--cat-bg, var(--c-se-bg)); border-bottom: 1px solid var(--line-soft); }
-.cflow152 .cf-cat-note { font-size: 10.5px; color: var(--ink-soft); margin: 8px 13px 4px; line-height: 1.4; }
+.cflow152 .cf-cat-note { font-size: 12px; color: var(--ink-soft); margin: 8px 13px 4px; line-height: 1.4; }
 /* Chú giải loại học phần + sao cốt lõi */
-.cflow152 .cf-cat-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 14px; font-size: 11.5px; color: var(--ink-soft); }
+.cflow152 .cf-cat-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 14px; font-size: 12px; color: var(--ink-soft); }
 .cflow152 .cf-cat-legend .lg { display: inline-flex; align-items: center; gap: 6px; }
 .cflow152 .cf-cat-legend .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .cflow152 .cf-cat-legend .star, .cflow152 .cf-cat-item .star { color: #E8A93A; font-weight: 700; }
 .cflow152 .dot.req, .cflow152 .cf-cat-item.t-required .dot { background: #8B7CD8; }
 .cflow152 .dot.opt, .cflow152 .cf-cat-item.t-elective .dot { background: #3FB984; }
 .cflow152 .dot.prac, .cflow152 .cf-cat-item.t-practice .dot { background: #E36A88; }
-.cflow152 .cf-cat-en { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--cat, var(--c-se)); padding: 5px 13px 0; }
+.cflow152 .cf-cat-en { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--cat, var(--c-se)); padding: 5px 13px 0; }
 .cflow152 .cf-cat-careers { display: flex; flex-wrap: wrap; gap: 4px; padding: 7px 13px 3px; }
-.cflow152 .cf-cat-careers .chip { font-size: 9px; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--cat, var(--c-se)) 12%, transparent); color: var(--cat, var(--c-se)); font-weight: 600; }
+.cflow152 .cf-cat-careers .chip { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--cat, var(--c-se)) 12%, transparent); color: var(--cat, var(--c-se)); font-weight: 600; }
 .cflow152 .cf-cat-list { margin-top: 7px; }
-.cflow152 .cf-cat-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 11.5px; color: var(--ink); padding: 4px 13px; line-height: 1.35; border-top: 1px solid var(--line-soft); }
+.cflow152 .cf-cat-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 12px; color: var(--ink); padding: 4px 13px; line-height: 1.35; border-top: 1px solid var(--line-soft); }
 .cflow152 .cf-cat-item:first-child { border-top: none; }
 .cflow152 .cf-cat-item .dot { width: 6px; height: 6px; border-radius: 50%; flex: none; position: relative; top: 4px; }
-.cflow152 .cf-cat-item .oc { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 700; letter-spacing: .02em; color: var(--cat, var(--c-se)); flex: none; }
+.cflow152 .cf-cat-item .oc { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--cat, var(--c-se)); flex: none; }
 .cflow152 .cf-cat-item .on { flex: 1 1 55%; min-width: 0; }
-.cflow152 .cf-cat-item .tc2 { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 700; color: var(--ink); flex: none; }
-.cflow152 .cf-cat-item .sem { font-family: "IBM Plex Mono", monospace; font-size: 9px; color: var(--ink-soft); flex: none; white-space: nowrap; }
+.cflow152 .cf-cat-item .tc2 { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; color: var(--ink); flex: none; }
+.cflow152 .cf-cat-item .sem { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); flex: none; white-space: nowrap; }
 
 .cflow152 .cf-grad-box { border: 1.5px solid var(--grad); background: var(--grad-bg); border-radius: 9px; padding: 8px 10px 10px; margin-top: 4px; }
-.cflow152 .cf-grad-box .gh { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--grad); margin-bottom: 5px; }
+.cflow152 .cf-grad-box .gh { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--grad); margin-bottom: 5px; }
 .cflow152 .cf-grad-box .gn { font-size: 12px; color: var(--ink); line-height: 1.3; }
 
 .cflow152 .cf-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
@@ -238,12 +238,12 @@ const CSS = `
 /* ── Hộp tích lũy tín chỉ theo khối (đóng khung rõ ràng cho SV) ─────────── */
 .cflow152 .cf-credits { border: 1.5px solid var(--accent); border-radius: 11px; padding: 12px 14px 13px;
   margin: 18px 0 26px; background: color-mix(in srgb, var(--accent) 5%, var(--surface)); box-shadow: var(--shadow); }
-.cflow152 .cf-credits .cc-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+.cflow152 .cf-credits .cc-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
   color: var(--accent); margin: 0 0 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .cflow152 .cf-credits .cc-total { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0; text-transform: none; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .cflow152 .cf-credits .cc-total .cc-tot-n { color: var(--ink); font-weight: 800; }
 .cflow152 .cf-credits .cc-total .cc-tot-n b { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; }
-.cflow152 .cf-credits .cc-key { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; }
+.cflow152 .cf-credits .cc-key { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; }
 .cflow152 .cf-credits .cc-key .kdot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
 .cflow152 .cf-credits .cc-key.req { color: var(--cc-req); }
 .cflow152 .cf-credits .cc-key.req .kdot { background: var(--cc-req); }
@@ -252,19 +252,35 @@ const CSS = `
 .cflow152 .cf-cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
 .cflow152 .cf-cc-cell { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px;
   padding: 7px 10px 8px; background: var(--surface); }
-.cflow152 .cf-cc-cell .cc-code { font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--accent); font-variant-numeric: tabular-nums; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.cflow152 .cf-cc-cell .cc-code { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--accent); font-variant-numeric: tabular-nums; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
 .cflow152 .cf-cc-cell .cc-code .cc-tot { font-size: 15px; font-weight: 800; color: var(--ink); }
-.cflow152 .cf-cc-cell .cc-code .cc-tot small { font-size: 9px; font-weight: 600; color: var(--ink-soft); }
-.cflow152 .cf-cc-cell .cc-name { font-size: 11px; font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.25; }
+.cflow152 .cf-cc-cell .cc-code .cc-tot small { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.cflow152 .cf-cc-cell .cc-name { font-size: 12px; font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.25; }
 .cflow152 .cf-cc-cell .cc-split { display: flex; gap: 5px; margin-top: 6px; }
 .cflow152 .cf-cc-cell .cc-pill { flex: 1; border-radius: 6px; padding: 3px 6px; text-align: center; line-height: 1.1; }
 .cflow152 .cf-cc-cell .cc-pill .pn { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; display: block; }
-.cflow152 .cf-cc-cell .cc-pill .pl { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.cflow152 .cf-cc-cell .cc-pill .pl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
 .cflow152 .cf-cc-cell .cc-pill.req { background: color-mix(in srgb, var(--cc-req) 16%, transparent); color: var(--cc-req); }
 .cflow152 .cf-cc-cell .cc-pill.opt { background: transparent; color: var(--cc-opt); border: 1px dashed var(--cc-opt); }
-.cflow152 .cf-cc-cell .cc-detail { font-size: 9px; color: var(--ink-soft); margin-top: 5px; line-height: 1.3; }
+.cflow152 .cf-cc-cell .cc-detail { font-size: 12px; color: var(--ink-soft); margin-top: 5px; line-height: 1.3; }
 
 /* ── IN / XUẤT PDF — 4 kỳ / trang, A4 ngang ──────────────────────────── */
+
+/* ── 12/2026 Chuẩn B: chữ thân 14px, không gì < 12px; mobile: lưới kỳ → thẻ dọc ── */
+.cflow152 .cf-course .name { font-size: 14px; line-height: 1.35; }
+.cflow152 .cf-opt-item { font-size: 13px; }
+.cflow152 .cf-cat-item { font-size: 13px; }
+.cflow152 .cf-catalog > .lead { font-size: 14px; }
+.cflow152 .cf-cat-col h4 { font-size: 14px; }
+.cflow152 .cf-footer { font-size: 13px; }
+@media screen and (max-width: 740px) {
+  .cflow152 .cf-board { min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .cflow152 .cf-board .cf-term { min-width: 0; overflow-wrap: anywhere; }
+  .cflow152 .cf-term-head { position: static; }
+}
+@media screen and (max-width: 410px) {
+  .cflow152 .cf-board { grid-template-columns: minmax(0, 1fr); }
+}
 @media print {
   /* CHỐNG TRANG TRẮNG THỪA: visibility:hidden vẫn chiếm chiều cao -> mọi phần
      KHÔNG chứa sơ đồ đang in đều display:none để chiều cao tài liệu co lại.

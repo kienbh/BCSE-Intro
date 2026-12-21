@@ -49,8 +49,10 @@ export default function CurriculumContent() {
             {(['152', '135'] as Framework[]).map((key) => (
               <button
                 key={key}
+                type="button"
+                aria-pressed={fw === key}
                 onClick={() => setFw(key)}
-                className={`px-4 py-2 text-xs font-semibold rounded-xl border transition-colors ${
+                className={`min-h-[44px] px-4 py-2 text-sm font-semibold rounded-xl border transition-colors ${
                   fw === key
                     ? 'bg-sky-500/15 border-sky-500/40 text-sky-300'
                     : 'bg-surface-2/40 border-line/[0.06] text-ink-5 hover:text-ink-3'
@@ -60,11 +62,11 @@ export default function CurriculumContent() {
               </button>
             ))}
           </div>
-          <p className="text-xs text-ink-5 text-center mb-8">
+          <p className="text-sm text-ink-4 text-center mb-6">
             {fw === '135' ? t('curriculum.fwNewNote') : t('curriculum.fwOldNote')}
           </p>
 
-          <p className="text-xs text-ink-6 text-center mb-12">{ps.partnerNote} · {ps.englishLevel}</p>
+          <p className="text-sm text-ink-4 text-center mb-10">{ps.partnerNote} · {ps.englishLevel}</p>
 
           {fw === '135' ? (
             <>
@@ -81,7 +83,7 @@ export default function CurriculumContent() {
               <h3 className="text-xl font-bold text-ink mb-2">{t('curriculum.core135')}</h3>
               <div className="flex flex-wrap gap-2 mb-16">
                 {coreRequired135.map((c) => (
-                  <span key={c.code} className="px-3 py-1.5 text-xs rounded-lg bg-surface-2/60 border border-line/[0.06] text-ink-3">
+                  <span key={c.code} className="px-3 py-1.5 text-sm rounded-lg bg-surface-2/60 border border-line/[0.06] text-ink-3">
                     <span className="font-mono text-sky-400 mr-1.5">{c.code}</span>
                     {c.name}
                     <span className="text-ink-5"> · {c.credits} TC</span>
@@ -90,24 +92,24 @@ export default function CurriculumContent() {
               </div>
 
               <h3 className="text-xl font-bold text-ink mb-2">{t('curriculum.modules135')}</h3>
-              <p className="text-xs text-ink-5 mb-4">{t('curriculum.modules135Note')}</p>
+              <p className="text-sm text-ink-4 mb-4">{t('curriculum.modules135Note')}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">
                 {modules135.map((m) => (
                   <div key={m.id} className="p-5 rounded-xl bg-surface-2/40 border border-line/[0.06]">
-                    <h4 className="text-sm font-bold text-ink mb-1">{m.name}</h4>
+                    <h4 className="text-base font-bold text-ink mb-1">{m.name}</h4>
                     <p className="text-xs text-sky-400 font-mono mb-2">{m.nameEN}</p>
-                    <p className="text-xs text-ink-5 mb-3">{m.desc}</p>
+                    <p className="text-sm text-ink-4 mb-3">{m.desc}</p>
                     <ul className="space-y-1 border-t border-line/[0.04] pt-3">
                       {m.courses.map((course) => {
                         const isGate = m.gateway === course.code;
                         return (
-                          <li key={course.code} className="text-[11px] flex items-start gap-1.5 leading-snug">
+                          <li key={course.code} className="text-sm flex items-start gap-1.5 leading-snug">
                             <span className={`w-1 h-1 rounded-full ${isGate ? 'bg-amber-400' : 'bg-emerald-400'} mt-1.5 flex-shrink-0`} />
                             <span className={`flex-1 ${isGate ? 'text-amber-300' : 'text-ink-3'}`}>
                               <span className="font-mono text-ink-5">{course.code}</span> {course.name}
                               {isGate && (
-                                <span className="inline-flex items-center gap-0.5 text-[9px] text-amber-400 ml-1">
-                                  <KeyRound className="w-2.5 h-2.5" /> {t('curriculum.gateway')}
+                                <span className="inline-flex items-center gap-0.5 text-xs text-amber-400 ml-1">
+                                  <KeyRound className="w-3 h-3" aria-hidden="true" /> {t('curriculum.gateway')}
                                 </span>
                               )}
                               <span className="text-ink-6"> · {course.credits} TC</span>
@@ -126,10 +128,10 @@ export default function CurriculumContent() {
                   <div key={p.code} className="p-5 rounded-xl bg-surface-2/40 border border-purple-500/20">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-bold text-ink">{p.title}</span>
-                      <span className="text-[11px] font-mono text-purple-400">{p.sem}</span>
+                      <span className="text-xs font-mono text-purple-400">{p.sem}</span>
                     </div>
-                    <p className="text-xs text-ink-5">{p.desc}</p>
-                    <p className="text-[10px] font-mono text-ink-6 mt-2">{p.code}</p>
+                    <p className="text-sm text-ink-4">{p.desc}</p>
+                    <p className="text-xs font-mono text-ink-4 mt-2">{p.code}</p>
                   </div>
                 ))}
               </div>
@@ -140,9 +142,9 @@ export default function CurriculumContent() {
                   <div key={g.code} className="p-5 rounded-xl bg-surface-2/40 border border-emerald-500/20">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-bold text-ink">{g.title}</span>
-                      <span className="text-[11px] font-mono text-emerald-400">{g.credits}</span>
+                      <span className="text-xs font-mono text-emerald-400">{g.credits}</span>
                     </div>
-                    <p className="text-xs text-ink-5">{g.condition}</p>
+                    <p className="text-sm text-ink-4">{g.condition}</p>
                   </div>
                 ))}
               </div>
@@ -182,7 +184,7 @@ export default function CurriculumContent() {
                 <GraduationCap className="w-6 h-6 text-sky-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-semibold text-ink">{m.title}</h4>
-                  <p className="text-xs text-ink-5 mt-1">{m.description}</p>
+                  <p className="text-sm text-ink-4 mt-1">{m.description}</p>
                 </div>
               </div>
             ))}
