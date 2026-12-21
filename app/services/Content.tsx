@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ExternalLink, Search, X, ChevronDown } from 'lucide-react';
+import { ExternalLink, Search, X, ChevronDown, SlidersHorizontal } from 'lucide-react';
 
 import {
   CATEGORY_META,
@@ -47,6 +47,9 @@ export default function ServicesContent() {
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('category');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const activeFilterCount =
+    (statusFilter !== 'all' ? 1 : 0) + (categoryFilter !== 'all' ? 1 : 0) + (viewMode !== 'category' ? 1 : 0);
 
   // Counts per category and status (for filter chip badges)
   const counts = useMemo(() => {
@@ -76,7 +79,7 @@ export default function ServicesContent() {
         .join(' ')
         .toLowerCase();
       return hay.includes(q);
-    });
+    }).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1));
   }, [query, statusFilter, categoryFilter, lang]);
 
   // Group by category for display when "all" is selected, otherwise show flat grid
@@ -111,113 +114,138 @@ export default function ServicesContent() {
             subtitle={t('services.pageSubtitle')}
           />
 
-          {/* Chuyển chế độ xem: 2D (trang này) / 3D (dải ngân hà tương tác) */}
-          <div className="mb-4 flex justify-center">
-            <div className="inline-flex rounded-xl border border-line/10 bg-surface/60 p-0.5 text-sm">
-              <span className="rounded-lg bg-gradient-to-r from-teal-400 to-emerald-500 px-5 py-1.5 font-semibold text-slate-950">
-                2D
-              </span>
-              <a
-                href="/services-3d/"
-                className="rounded-lg px-5 py-1.5 font-semibold text-ink-4 transition hover:text-ink-2"
-                title={lang === 'vi' ? 'Xem dạng 3D tương tác' : lang === 'ja' ? '3Dインタラクティブ表示' : 'Interactive 3D view'}
-              >
-                3D ✦
-              </a>
-            </div>
-          </div>
-
-          {/* View mode: theo nhóm tiện ích (mặc định) / bản đồ hành trình 4 năm */}
-          <div className="mb-6 flex justify-center">
-            <div className="inline-flex rounded-lg border border-line/10 bg-surface/60 p-0.5 text-xs">
-              {(['category', 'journey'] as ViewMode[]).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setViewMode(m)}
-                  className={`rounded-md px-4 py-1.5 font-semibold transition ${
-                    viewMode === m ? 'bg-amber-400 text-slate-950' : 'text-ink-4 hover:text-ink-2'
-                  }`}
-                >
-                  {m === 'journey'
-                    ? lang === 'vi' ? '🗺 Bản đồ 4 năm' : lang === 'ja' ? '🗺 4年間マップ' : '🗺 4-year map'
-                    : lang === 'vi' ? 'Dịch vụ' : lang === 'ja' ? 'サービス' : 'Services'}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Toolbar: search + status filter */}
-          <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          {/* 12/2026: danh sách hiện NGAY; lọc là tùy chọn (gom vào nút "Lọc").
+              Trước đây phải qua 2D/3D → Dịch vụ/Bản đồ → tìm → 3 tab trạng thái → 8 chip nhóm. */}
+          <div className="mb-4 flex items-stretch gap-2">
             <div className="relative flex-1 md:max-w-md">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-5" />
+              <label htmlFor="svc-search" className="sr-only">
+                {lang === 'vi' ? 'Tìm dịch vụ' : lang === 'ja' ? 'サービス検索' : 'Search services'}
+              </label>
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-5" aria-hidden="true" />
               <input
-                type="text"
+                id="svc-search"
+                type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={lang === 'vi' ? 'Tìm dịch vụ…' : lang === 'ja' ? 'サービス検索…' : 'Search services…'}
-                className="w-full rounded-lg border border-line/10 bg-surface/60 py-2 pl-9 pr-9 text-sm text-ink placeholder:text-ink-5 focus:border-sky-500/40 focus:outline-none"
+                className="h-12 w-full rounded-xl border border-line/15 bg-surface/60 pl-9 pr-11 text-base text-ink placeholder:text-ink-5 focus:border-sky-500/50 focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-ink-5 hover:text-ink-3"
-                  aria-label="clear"
+                  className="absolute right-0.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-ink-5 hover:text-ink-3"
+                  aria-label={lang === 'vi' ? 'Xóa từ khóa' : 'Clear search'}
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((v) => !v)}
+              aria-expanded={filtersOpen}
+              aria-controls="svc-filters"
+              className={`inline-flex h-12 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition ${
+                filtersOpen || activeFilterCount > 0
+                  ? 'border-sky-400/60 bg-sky-500/10 text-sky-300'
+                  : 'border-line/15 bg-surface/60 text-ink-3 hover:text-ink'
+              }`}
+            >
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              {lang === 'vi' ? 'Lọc' : lang === 'ja' ? '絞り込み' : 'Filter'}
+              {activeFilterCount > 0 && (
+                <span className="rounded-full bg-sky-500 px-1.5 text-xs text-slate-950">{activeFilterCount}</span>
+              )}
+            </button>
+          </div>
 
-            <div className="inline-flex rounded-lg border border-line/10 bg-surface/60 p-0.5 text-xs">
-              {(['all', 'active', 'coming-soon'] as StatusFilter[]).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setStatusFilter(s)}
-                  className={`rounded-md px-3 py-1.5 font-semibold transition ${
-                    statusFilter === s
-                      ? 'bg-sky-500 text-ink'
-                      : 'text-ink-4 hover:text-ink-2'
-                  }`}
-                >
-                  {s === 'all'
-                    ? lang === 'vi' ? 'Tất cả' : lang === 'ja' ? 'すべて' : 'All'
-                    : s === 'active'
-                      ? t('label.active')
-                      : t('label.comingSoon')}
-                  <span className="ml-1 opacity-60">({counts.stat[s] ?? 0})</span>
-                </button>
-              ))}
+          {filtersOpen && (
+            <div id="svc-filters" className="mb-6 space-y-4 rounded-2xl border border-line/10 bg-surface/50 p-4">
+              <fieldset>
+                <legend className="mb-2 text-sm font-semibold text-ink-3">
+                  {lang === 'vi' ? 'Cách xem' : lang === 'ja' ? '表示' : 'View'}
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  {(['category', 'journey'] as ViewMode[]).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      aria-pressed={viewMode === m}
+                      onClick={() => setViewMode(m)}
+                      className={`min-h-[44px] rounded-lg px-4 text-sm font-semibold transition ${
+                        viewMode === m ? 'bg-amber-400 text-slate-950' : 'border border-line/10 text-ink-3 hover:text-ink'
+                      }`}
+                    >
+                      {m === 'journey'
+                        ? lang === 'vi' ? 'Bản đồ 4 năm' : lang === 'ja' ? '4年間マップ' : '4-year map'
+                        : lang === 'vi' ? 'Theo nhóm' : lang === 'ja' ? 'グループ別' : 'By group'}
+                    </button>
+                  ))}
+                  <a
+                    href="/services-3d/"
+                    className="inline-flex min-h-[44px] items-center rounded-lg border border-line/10 px-4 text-sm font-semibold text-ink-3 hover:text-ink"
+                  >
+                    {lang === 'vi' ? 'Xem dạng 3D' : lang === 'ja' ? '3D 表示' : '3D view'}
+                  </a>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend className="mb-2 text-sm font-semibold text-ink-3">
+                  {lang === 'vi' ? 'Trạng thái' : lang === 'ja' ? '状態' : 'Status'}
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  {(['all', 'active', 'coming-soon'] as StatusFilter[]).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      aria-pressed={statusFilter === st}
+                      onClick={() => setStatusFilter(st)}
+                      className={`min-h-[44px] rounded-lg px-3 text-sm font-semibold transition ${
+                        statusFilter === st ? 'bg-sky-500 text-slate-950' : 'border border-line/10 text-ink-3 hover:text-ink'
+                      }`}
+                    >
+                      {st === 'all'
+                        ? lang === 'vi' ? 'Tất cả' : lang === 'ja' ? 'すべて' : 'All'
+                        : st === 'active'
+                          ? t('label.active')
+                          : t('label.comingSoon')}
+                      <span className="ml-1 opacity-70">({counts.stat[st] ?? 0})</span>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend className="mb-2 text-sm font-semibold text-ink-3">
+                  {lang === 'vi' ? 'Nhóm' : lang === 'ja' ? 'グループ' : 'Group'}
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  <CategoryChip
+                    active={categoryFilter === 'all'}
+                    onClick={() => setCategoryFilter('all')}
+                    label={lang === 'vi' ? 'Tất cả nhóm' : lang === 'ja' ? '全グループ' : 'All groups'}
+                    count={counts.cat.all}
+                    activeClass="bg-slate-200 text-slate-900 border-slate-200"
+                  />
+                  {(Object.keys(CATEGORY_META) as ServiceCategory[]).map((c) => (
+                    <CategoryChip
+                      key={c}
+                      active={categoryFilter === c}
+                      onClick={() => setCategoryFilter(c)}
+                      label={CATEGORY_META[c][lang]}
+                      count={counts.cat[c] ?? 0}
+                      activeClass={`${CATEGORY_META[c].chipActive} text-slate-950`}
+                    />
+                  ))}
+                </div>
+              </fieldset>
             </div>
-          </div>
-
-          {/* Category chip row */}
-          <div className="mb-8 flex flex-wrap gap-2">
-            <CategoryChip
-              active={categoryFilter === 'all'}
-              onClick={() => setCategoryFilter('all')}
-              label={lang === 'vi' ? 'Tất cả nhóm' : lang === 'ja' ? '全グループ' : 'All groups'}
-              count={counts.cat.all}
-              activeClass="bg-slate-200 text-slate-900 border-slate-200"
-            />
-            {(Object.keys(CATEGORY_META) as ServiceCategory[]).map((c) => (
-              <CategoryChip
-                key={c}
-                active={categoryFilter === c}
-                onClick={() => setCategoryFilter(c)}
-                label={CATEGORY_META[c][lang]}
-                count={counts.cat[c] ?? 0}
-                activeClass={`${CATEGORY_META[c].chipActive} text-ink`}
-              />
-            ))}
-          </div>
+          )}
 
           {/* Result counter */}
-          <p className="mb-4 text-xs text-ink-5">
+          <p className="mb-4 text-sm text-ink-4" aria-live="polite">
             {filtered.length === 0
-              ? lang === 'vi' ? 'Không tìm thấy dịch vụ phù hợp.' : lang === 'ja' ? '該当するサービスがありません。' : 'No services found.'
+              ? lang === 'vi' ? 'Không tìm thấy dịch vụ phù hợp — thử từ khóa khác hoặc bỏ bộ lọc.' : lang === 'ja' ? '該当するサービスがありません。' : 'No services found — try another keyword or clear filters.'
               : lang === 'vi'
                 ? `Hiển thị ${filtered.length} / ${counts.cat.all} dịch vụ`
                 : lang === 'ja'
@@ -352,10 +380,11 @@ function CategoryChip({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${base}`}
+      aria-pressed={active}
+      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition ${base}`}
     >
       {label}
-      <span className="rounded-full bg-black/20 px-1.5 py-0.5 text-[10px] font-mono">
+      <span className="rounded-full bg-black/20 px-1.5 py-0.5 text-xs font-mono">
         {count}
       </span>
     </button>
@@ -400,17 +429,17 @@ function ServiceCard({
           <Icon className={`h-5 w-5 ${iconText}`} />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className={`truncate text-sm font-bold leading-tight ${titleClass}`} title={name}>
+          <h3 className={`line-clamp-2 text-base font-bold leading-snug ${titleClass}`} title={name}>
             {name}
           </h3>
           <div className="mt-1 flex items-center gap-1.5">
             {isActive ? (
-              <span className="inline-flex items-center gap-1 text-[10px] text-emerald-400">
+              <span className="inline-flex items-center gap-1 text-xs text-emerald-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 {t('label.active')}
               </span>
             ) : (
-              <span className="rounded-full bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-400">
+              <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs text-amber-400">
                 {t('label.comingSoon')}
               </span>
             )}
@@ -420,7 +449,7 @@ function ServiceCard({
 
       {/* Description — clamped to 2 lines */}
       <p
-        className="mt-3 text-xs leading-snug text-ink-4"
+        className="mt-3 text-sm leading-snug text-ink-4"
         style={{
           display: '-webkit-box',
           WebkitLineClamp: 2,
@@ -435,7 +464,7 @@ function ServiceCard({
       {expanded && (
         <ul className="mt-3 space-y-1 border-t border-line/5 pt-3">
           {features.map((f) => (
-            <li key={f} className="flex items-start gap-2 text-[11px] leading-snug text-ink-5">
+            <li key={f} className="flex items-start gap-2 text-sm leading-snug text-ink-4">
               <span className={`mt-1 h-1 w-1 flex-shrink-0 rounded-full ${bullet}`} />
               <span>{f}</span>
             </li>
@@ -448,9 +477,10 @@ function ServiceCard({
         <button
           type="button"
           onClick={onToggleExpand}
-          className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-5 hover:text-ink-3"
+          aria-expanded={expanded}
+          className="-ml-2 inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 text-sm font-medium text-ink-4 hover:text-ink-2"
         >
-          <ChevronDown className={`h-3 w-3 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+          <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
           {expanded
             ? lang === 'vi' ? 'Thu gọn' : lang === 'ja' ? '閉じる' : 'Less'
             : lang === 'vi' ? 'Chi tiết' : lang === 'ja' ? '詳細' : 'Details'}
@@ -460,13 +490,14 @@ function ServiceCard({
             href={service.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1 rounded-md ${iconBg} px-2.5 py-1 text-[11px] font-semibold ${iconText} ring-1 ${iconRing} transition hover:brightness-125`}
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg ${iconBg} px-4 text-sm font-semibold ${iconText} ring-1 ${iconRing} transition hover:brightness-125`}
           >
             {t('label.access')}
-            <ExternalLink className="h-3 w-3" />
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">: {name}</span>
           </a>
         ) : (
-          <span className="text-[11px] text-ink-6">—</span>
+          <span className="text-xs text-ink-5">—</span>
         )}
       </div>
     </div>
