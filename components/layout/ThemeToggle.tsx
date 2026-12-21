@@ -24,8 +24,9 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label="Toggle theme"
-      className="p-2 rounded-lg text-ink-3 hover:text-ink hover:bg-fill/5 transition-colors"
+      type="button"
+      aria-label={theme === 'dark' ? 'Chuyển giao diện sáng' : 'Chuyển giao diện tối'}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-3 hover:text-ink hover:bg-fill/5 transition-colors"
     >
       {/* Trước khi mounted: giữ ổn định icon Sun (khớp default dark) để không nháy */}
       {!mounted || theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}

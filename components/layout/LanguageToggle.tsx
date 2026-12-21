@@ -28,9 +28,12 @@ export default function LanguageToggle() {
   return (
     <div ref={ref} className="relative">
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label="Language"
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-ink-3 hover:text-ink hover:bg-fill/5 transition-colors"
+        aria-label="Ngôn ngữ / Language"
+        aria-expanded={open}
+        aria-haspopup="true"
+        className="flex h-11 min-w-[44px] items-center justify-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold text-ink-3 hover:text-ink hover:bg-fill/5 transition-colors"
       >
         <Globe className="w-4 h-4" />
         <span>{current.label}</span>
@@ -39,16 +42,17 @@ export default function LanguageToggle() {
         <div className="absolute right-0 mt-2 min-w-[110px] rounded-lg bg-surface/95 backdrop-blur-xl border border-line/[0.08] shadow-xl py-1 z-50">
           {LANGS.map((l) => (
             <button
+              type="button"
               key={l.code}
               onClick={() => {
                 setLang(l.code);
                 setOpen(false);
               }}
-              className={`w-full flex items-center gap-2 px-3 py-2 text-xs text-left transition-colors ${
+              className={`w-full flex min-h-[44px] items-center gap-2 px-3 py-2 text-sm text-left transition-colors ${
                 l.code === lang ? 'text-sky-400 bg-sky-500/10' : 'text-ink-3 hover:text-ink hover:bg-fill/5'
               }`}
             >
-              <span>{l.flag}</span>
+              <span aria-hidden="true">{l.flag}</span>
               <span className="font-semibold">{l.label}</span>
             </button>
           ))}
